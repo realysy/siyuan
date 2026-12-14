@@ -1,28 +1,15 @@
 {
 	"ID": "20230805232636-zh0adz2",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f451",
 		"id": "20230805232636-zh0adz2",
 		"title": "會員特權",
-		"updated": "20230805232803"
+		"type": "doc",
+		"updated": "20261024161440"
 	},
 	"Children": [
-		{
-			"ID": "20230805232747-clx5a75",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805232747-clx5a75",
-				"updated": "20230805232747"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "會員特權分為兩個部分："
-				}
-			]
-		},
 		{
 			"ID": "20230805232747-qg8pf8q",
 			"Type": "NodeList",
@@ -54,7 +41,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "年付訂閱"
+									"Data": "按年訂閱"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -62,6 +49,10 @@
 									"TextMarkBlockRefID": "20211226121232-23s79xr",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "雲端服務"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，訂閱期間也能使用付費功能"
 								}
 							]
 						}
@@ -89,32 +80,22 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一次性付費"
+									"Data": "一次購買"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805232719-04mqbcx",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "功能特性"
+									"TextMarkTextContent": "付費功能"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，不含雲端服務"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230805232747-m6ck3ps",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805232747-m6ck3ps",
-				"updated": "20230805232747"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "這兩部分需要分別購買，其中年付訂閱包含了一次性付費功能特性，即在訂閱期內可以使用所有付費功能特性。"
 				}
 			]
 		}

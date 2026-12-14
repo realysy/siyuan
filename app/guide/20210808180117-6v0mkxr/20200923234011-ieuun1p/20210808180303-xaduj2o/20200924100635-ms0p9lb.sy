@@ -1,20 +1,35 @@
 {
 	"ID": "20200924100635-ms0p9lb",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924100635-ms0p9lb",
 		"title": "Bookmark and Tag",
 		"type": "doc",
-		"updated": "20240220134701"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-xk9ukjw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-xk9ukjw",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Bookmark a block you often return to. Use tags to group related blocks across notes."
+				}
+			]
+		},
 		{
 			"ID": "20210104091414-c8862yg",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091414-c8862yg"
+				"id": "20210104091414-c8862yg",
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -37,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to \"favorite\" content blocks, please open the attribute panel through the block icon menu, and then you can set bookmarks in the attribute panel."
+					"Data": "Open the properties panel from the block icon menu and enter a bookmark name."
 				}
 			]
 		},
@@ -46,30 +61,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-b6lifws",
-				"updated": "20240220134656"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "All favorite content blocks will be listed in the bookmark tab ("
+					"Data": "Bookmarked blocks appear in the bookmark panel ("
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt+3"
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ / "
+					"Data": "+"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃3"
+					"TextMarkType": "code",
+					"TextMarkTextContent": "3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). If you want to cancel the collection, select Delete in the drop-down menu of the content block ID."
+					"Data": ", or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Control"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS). To remove a bookmark, clear the block’s bookmark attribute or use the delete action in the bookmark panel. This removes the bookmark and leaves the block intact."
 				}
 			]
 		},
@@ -78,7 +111,8 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091414-qp10fn0"
+				"id": "20210104091414-qp10fn0",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -92,6 +126,20 @@
 			]
 		},
 		{
+			"ID": "20261128142011-733ztwa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-733ztwa",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To type tags directly, enable inline tag syntax in the editor settings."
+				}
+			]
+		},
+		{
 			"ID": "20210104091414-x7yerg6",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -100,7 +148,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The tag is used to mark the block in the content block. The syntax is to wrap the tag identifier with two "
+					"Data": "Put a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -109,16 +157,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the first and one after the other, like this "
+					"Data": " on each side of the tag name. For example, type "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#Tag#"
+					"TextMarkTextContent": "#Reading#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to add the Reading tag to a block."
 				}
 			]
 		},
@@ -131,7 +179,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tag support hierarchical levels, so that content blocks can be sorted more easily. Use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -140,16 +188,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to separate different levels, like this "
+					"Data": " to nest tags. For example, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#A/B/C#"
+					"TextMarkTextContent": "#Reading/Literature#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " places Literature under Reading."
 				}
 			]
 		},
@@ -158,30 +206,94 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-s3vdbdu",
-				"updated": "20240220134701"
+				"updated": "20260810212846"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "All tagged content blocks will be listed in the tag tab ("
+					"Data": "Open the tag panel ("
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt+4"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ / "
+					"Data": "​+"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃4"
+					"TextMarkTextContent": "4"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). If you need to cancel the tag, just delete the tag in the content block."
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​). On desktop, click a tag to find matching blocks in global search. To remove a tag from a content block, delete it in the block."
+				}
+			]
+		},
+		{
+			"ID": "20261124191611-a6d0w2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261124191611-a6d0w2k",
+				"updated": "20261124191611"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On mobile, tap "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " at the top of a document to tag the whole document."
+				}
+			]
+		},
+		{
+			"ID": "20261116215152-c63f941",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261116215152-c63f941",
+				"updated": "20261116220110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tag panel menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rename"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to rename a tag and its subtags across documents. Undo the rename from any affected document, and redo it from that same document. Existing database entries and their field values are preserved."
 				}
 			]
 		},
@@ -215,7 +327,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please do not use special symbols in bookmarks or tags, otherwise you will not be able to search globally, and you will not be able to rename and delete them in the bookmarks/tags panel. The \"special symbols\" here include: "
+					"Data": "Some characters can prevent global search from finding bookmarks and tags or stop you from renaming or deleting them in their panels. Avoid "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -224,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,7 +345,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -242,7 +354,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -251,7 +363,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,7 +372,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,7 +381,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -278,43 +390,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ , "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "\u0026lt;"
+					"TextMarkTextContent": "&lt;"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "\u0026gt;"
+					"TextMarkTextContent": "&gt;"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "\u0026amp;"
+					"TextMarkTextContent": "&amp;"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "~ "
+					"TextMarkTextContent": "~"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -323,7 +435,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -332,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -341,7 +453,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -350,7 +462,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -359,7 +471,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -368,7 +480,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -377,7 +489,86 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": " in names."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-5x06mo6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-5x06mo6",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tag sorting reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261118205131-c06a361",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118205131-c06a361",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tag panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sort"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom Sorting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reorder sibling tags by dragging their rows. On mobile, touch and hold a row before dragging it. The custom order is saved with your workspace data. If you delete a tag from the tag panel and later recreate it, it appears after sibling tags with a saved position. Clear the tag filter before reordering."
+				}
+			]
+		},
+		{
+			"ID": "20261118220329-d6b4aaa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118220329-d6b4aaa",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tag panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sort"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Recently added"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to order tags at each level by their latest addition to a document or content block. Tags with no recorded addition time appear last."
 				}
 			]
 		}

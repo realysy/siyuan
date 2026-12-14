@@ -1,21 +1,50 @@
+import {openInputDialog} from "../../dialog/inputDialog";
+import {toggleMenu} from "../../menus/menuToggle";
+import {markMenuInnerScroll} from "../../menus/Menu";
 import {hasClosestByClassName} from "../util/hasClosest";
 import {getRandom, isMobile} from "../../util/functions";
 import {hideElements} from "../ui/hideElements";
 import {uploadFiles} from "../upload";
-import {fetchPost} from "../../util/fetch";
-import {getRandomEmoji, openEmojiPanel, unicode2Emoji, updateFileTreeEmoji, updateOutlineEmoji} from "../../emoji";
+import {fetchPost, fetchSyncPost} from "../../util/fetch";
+import {openEmojiPanel, unicode2Emoji} from "../../emoji";
 import {upDownHint} from "../../util/upDownHint";
 /// #if !MOBILE
 import {openGlobalSearch} from "../../search/util";
 /// #else
 import {popSearch} from "../../mobile/menu/search";
 /// #endif
-import {getEventName} from "../util/compatibility";
 import {Dialog} from "../../dialog";
 import {Constants} from "../../constants";
 import {assetMenu} from "../../menus/protyle";
-import {previewImage} from "../preview/image";
+import {previewImages} from "../preview/image";
 import {Menu} from "../../plugin/Menu";
+import {escapeHtml} from "../../util/escape";
+import {openCoverPicker} from "./coverPicker";
+import {fetchCoverData} from "./coverData";
+import {getAssetUploadSuccesses} from "../upload/uploadResult";
+import {hasDataTransferFiles} from "../upload/localDropFiles";
+import {showMessage} from "../../dialog/message";
+import {transaction} from "../wysiwyg/transaction";
+import {captureUploadDocument, isUploadDocumentAvailable} from "../upload/insertPosition";
+import {isProtyleUploadDisabled} from "../runtimeCapabilities";
+/// #if !MOBILE && !BROWSER
+import {webUtils} from "electron";
+import {getHostCapabilities} from "../../util/hostCapabilities";
+import {isEncryptedBox, originalPath} from "../../util/pathName";
+/// #endif
+/// #if !MOBILE
+import {openDocTagMenu} from "./openDocTagMenu";
+/// #endif
+
+const bindPopoverDialog = (dialog: Dialog, ownerElement: HTMLElement) => {
+    const popoverElement = ownerElement.closest<HTMLElement>(".block__popover");
+    const popoverOID = popoverElement?.dataset.oid;
+    const popoverLevel = popoverElement?.dataset.level;
+    if (popoverOID && popoverLevel) {
+        dialog.element.dataset.popoverOid = popoverOID;
+        dialog.element.dataset.popoverLevel = popoverLevel;
+    }
+};
 
 const bgs = [
     "background:radial-gradient(black 3px, transparent 4px),radial-gradient(black 3px, transparent 4px),linear-gradient(#fff 4px, transparent 0),linear-gradient(45deg, transparent 74px, transparent 75px, #a4a4a4 75px, #a4a4a4 76px, transparent 77px, transparent 109px),linear-gradient(-45deg, transparent 75px, transparent 76px, #a4a4a4 76px, #a4a4a4 77px, transparent 78px, transparent 109px),#fff;background-size: 109px 109px, 109px 109px,100% 6px, 109px 109px, 109px 109px;background-position: 54px 55px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;",
@@ -96,24 +125,28 @@ const bgs = [
 
 export class Background {
     public element: HTMLElement;
-    public ial: IObject;
+    public ial: Record<string, string>;
     private imgElement: HTMLImageElement;
     private iconElement: HTMLElement;
+    private actionElements: NodeListOf<Element>;
     private tagsElement: HTMLElement;
     private transparentData = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+    private dragOccurred = false;
+    private coverDropRequest = 0;
 
     constructor(protyle: IProtyle) {
         this.element = document.createElement("div");
         this.element.className = "protyle-background";
         this.element.innerHTML = `<div class="protyle-background__img">
-    <img class="fn__none">
+    <img src="${this.transparentData}">
     <div class="protyle-icons">
-        <span class="protyle-icon protyle-icon--first b3-tooltips b3-tooltips__sw" style="position: relative" aria-label="${window.siyuan.languages.upload}"><input type="file" style="position: absolute;width: 22px;height: 100%;top: 0;left: 0;opacity: .001;overflow: hidden;cursor: pointer;"><svg><use xlink:href="#iconUpload"></use></svg></span>
-        <span class="protyle-icon b3-tooltips b3-tooltips__sw" data-type="link" aria-label="${window.siyuan.languages.link}"><svg><use xlink:href="#iconLink"></use></svg></span>
-        <span class="protyle-icon b3-tooltips b3-tooltips__sw" data-type="asset" aria-label="${window.siyuan.languages.assets}"><svg><use xlink:href="#iconImage"></use></svg></span>
-        <span class="protyle-icon b3-tooltips b3-tooltips__sw" data-type="show-random" aria-label="${window.siyuan.languages.random}"><svg><use xlink:href="#iconRefresh"></use></svg></span>
-        <span class="protyle-icon b3-tooltips b3-tooltips__sw fn__none" data-type="position" aria-label="${window.siyuan.languages.dragPosition}"><svg><use xlink:href="#iconMove"></use></svg></span>
-        <span class="protyle-icon protyle-icon--last b3-tooltips b3-tooltips__sw" data-type="remove" aria-label="${window.siyuan.languages.remove}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
+        <span class="protyle-icon protyle-icon--first" style="position: relative;overflow: hidden"><input aria-label="${window.siyuan.languages.upload}" class="ariaLabel b3-form__upload" type="file"><svg><use xlink:href="#iconUpload"></use></svg></span>
+        <span class="protyle-icon ariaLabel" data-type="link" aria-label="${window.siyuan.languages.link}"><svg><use xlink:href="#iconLink"></use></svg></span>
+        <span class="protyle-icon ariaLabel" data-type="asset" aria-label="${window.siyuan.languages.assets}"><svg><use xlink:href="#iconImage"></use></svg></span>
+        <span class="protyle-icon ariaLabel" data-type="show-random" aria-label="${window.siyuan.languages.builtIn}"><svg><use xlink:href="#iconGallery"></use></svg></span>
+        <span class="protyle-icon ariaLabel" data-type="random-cover" aria-label="${window.siyuan.languages.random}"><svg><use xlink:href="#iconDices"></use></svg></span>
+        <span class="protyle-icon ariaLabel fn__none" data-type="position" aria-label="${window.siyuan.languages.dragPosition}"><svg><use xlink:href="#iconMove"></use></svg></span>
+        <span class="protyle-icon protyle-icon--last ariaLabel" data-type="remove" aria-label="${window.siyuan.languages.remove}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
     </div>
     <div class="protyle-icons fn__none"><span class="protyle-icon protyle-icon--text">${window.siyuan.languages.dragPosition}</span></div>
     <div class="protyle-icons fn__none" style="opacity: .86;">
@@ -121,36 +154,33 @@ export class Background {
         <span class="protyle-icon protyle-icon--last" data-type="confirm">${window.siyuan.languages.confirm}</span>
     </div>
 </div>
-<div class="b3-chips"></div>
-<div class="protyle-background__iconw">
+<div class="protyle-background__ia">
     <div class="protyle-background__icon" data-menu="true" data-type="open-emoji"></div>
-    <div class="protyle-icons fn__flex-center">
-        <span class="protyle-icon protyle-icon--first b3-tooltips b3-tooltips__s" data-menu="true" data-type="tag" aria-label="${window.siyuan.languages.addTag}"><svg><use xlink:href="#iconTags"></use></svg></span>
-        <span class="protyle-icon b3-tooltips b3-tooltips__s" data-type="icon" aria-label="${window.siyuan.languages.randomIcon}"><svg><use xlink:href="#iconEmoji"></use></svg></span>
-        <span class="protyle-icon protyle-icon--last b3-tooltips b3-tooltips__s" data-type="random" aria-label="${window.siyuan.languages.titleBg}"><svg><use xlink:href="#iconImage"></use></svg></span>
+    <div class="b3-chips b3-chips__doctag fn__none"></div>
+    <div class="protyle-background__action">
+        <button class="b3-button b3-button--cancel" data-menu="true" data-type="tag">
+            <svg><use xlink:href="#iconTags"></use></svg>
+            ${window.siyuan.languages.addTag}
+        </button>
+        <button class="b3-button b3-button--cancel" data-type="icon">
+            <svg><use xlink:href="#iconEmoji"></use></svg>
+            ${window.siyuan.languages.addIcon}
+        </button>
+        <button class="b3-button b3-button--cancel" data-type="random">
+            <svg><use xlink:href="#iconImage"></use></svg>
+            ${window.siyuan.languages.titleBg}
+        </button>
     </div>
 </div>`;
         this.tagsElement = this.element.querySelector(".b3-chips") as HTMLElement;
         this.iconElement = this.element.querySelector(".protyle-background__icon") as HTMLElement;
-        this.imgElement = this.element.firstElementChild.firstElementChild as HTMLImageElement;
+        this.imgElement = this.element.querySelector(".protyle-background__img img") as HTMLImageElement;
+        this.actionElements = this.element.querySelectorAll(".protyle-background__action:not(.fn__flex-center) .b3-button");
 
         this.element.addEventListener("dragover", async (event) => {
             event.preventDefault();
         });
-        this.element.addEventListener("drop", async (event: DragEvent & { target: HTMLElement }) => {
-            if (event.dataTransfer.types[0] === "Files" && event.dataTransfer.files[0].type.indexOf("image") !== -1) {
-                uploadFiles(protyle, [event.dataTransfer.files[0]], undefined, (responseText) => {
-                    const response = JSON.parse(responseText);
-                    const style = `background-image:url("${response.data.succMap[Object.keys(response.data.succMap)[0]]}")`;
-                    this.ial["title-img"] = style;
-                    this.render(this.ial, protyle.block.rootID);
-                    fetchPost("/api/attr/setBlockAttrs", {
-                        id: protyle.block.rootID,
-                        attrs: {"title-img": style}
-                    });
-                });
-            }
-        });
+        this.element.addEventListener("drop", (event) => { void this.dropCover(protyle, event); });
         this.imgElement.addEventListener("mousedown", (event: MouseEvent & { target: HTMLElement }) => {
             event.preventDefault();
             if (!this.element.firstElementChild.querySelector(".protyle-icons").classList.contains("fn__none")) {
@@ -184,17 +214,22 @@ export class Background {
             }
             uploadFiles(protyle, event.target.files, event.target, (responseText) => {
                 const response = JSON.parse(responseText);
-                const style = `background-image:url("${response.data.succMap[Object.keys(response.data.succMap)[0]]}")`;
+                const assetPath = getAssetUploadSuccesses(response.data)[0]?.path;
+                if (!assetPath) {
+                    return;
+                }
+                const style = `background-image:url("${assetPath}")`;
                 this.ial["title-img"] = style;
                 this.render(this.ial, protyle.block.rootID);
                 fetchPost("/api/attr/setBlockAttrs", {
                     id: protyle.block.rootID,
                     attrs: {"title-img": style}
                 });
-            });
+            }, undefined, {source: "file-picker", target: "background"});
         });
-        this.element.addEventListener(getEventName(), (event) => {
-            if (protyle.disabled) {
+        this.element.addEventListener("click", (event) => {
+            if (this.dragOccurred) {
+                this.dragOccurred = false;
                 return;
             }
             let target = event.target as HTMLElement;
@@ -205,14 +240,14 @@ export class Background {
                 if (target.tagName === "IMG" && target.parentElement.classList.contains("protyle-background__img")) {
                     const imgSrc = target.getAttribute("src");
                     if (event.detail > 1 && !imgSrc.startsWith("data:image/png;base64")) {
-                        previewImage(imgSrc);
+                        previewImages([imgSrc]);
+                        event.preventDefault();
+                        event.stopPropagation();
                     }
                     // 点击题头图菜单无法消失
                     window.siyuan.menus.menu.remove();
-                    event.preventDefault();
-                    event.stopPropagation();
                     break;
-                } else if (type === "position") {
+                } else if (type === "position" && !protyle.disabled) {
                     const iconElements = this.element.firstElementChild.querySelectorAll(".protyle-icons");
                     iconElements[0].classList.add("fn__none");
                     iconElements[1].classList.remove("fn__none");
@@ -240,75 +275,38 @@ export class Background {
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "open-emoji") {
+                } else if (type === "open-emoji" && !protyle.disabled) {
                     const rect = this.iconElement.getBoundingClientRect();
                     openEmojiPanel(protyle.block.rootID, "doc", {
                         x: rect.left,
                         y: rect.bottom,
                         h: rect.height,
                         w: rect.width
-                    });
+                    }, undefined, target.querySelector("img"), {ownerElement: protyle.element});
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "show-random") {
-                    let html = "";
-                    bgs.forEach((item: string, index: number) => {
-                        html += `<div data-index="${index}" style="height: 128px;${item}" class="b3-card b3-card--wrap"></div>`;
-                    });
-                    const dialog = new Dialog({
-                        title: window.siyuan.languages.random,
-                        content: `<div class="b3-cards">${html}</div>`,
-                        width: isMobile() ? "92vw" : "912px",
-                        height: isMobile() ? "80vh" : "70vh",
-                    });
-                    dialog.element.setAttribute("data-key", Constants.DIALOG_BACKGROUNDRANDOM);
-                    dialog.element.addEventListener("click", (event) => {
-                        const target = event.target as HTMLElement;
-                        if (target.classList.contains("b3-card")) {
-                            this.ial["title-img"] = bgs[parseInt(target.getAttribute("data-index"))];
-                            this.render(this.ial, protyle.block.rootID);
-                            fetchPost("/api/attr/setBlockAttrs", {
-                                id: protyle.block.rootID,
-                                attrs: {"title-img": this.ial["title-img"]}
-                            });
-                            dialog.destroy();
-                        }
-                    });
+                } else if (type === "show-random" && !protyle.disabled) {
+                    this.openBuiltInPicker(protyle);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "random") {
-                    this.ial["title-img"] = bgs[getRandom(0, bgs.length - 1)];
-                    this.render(this.ial, protyle.block.rootID);
-                    fetchPost("/api/attr/setBlockAttrs", {
-                        id: protyle.block.rootID,
-                        attrs: {"title-img": this.ial["title-img"]}
-                    });
+                } else if (type === "random" && !protyle.disabled) {
+                    this.openBackgroundMenu(protyle, target);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "asset") {
-                    const rect = target.getBoundingClientRect();
-                    assetMenu(protyle, {
-                        x: target.parentElement.getBoundingClientRect().right,
-                        y: rect.bottom + 8,
-                        isLeft: true,
-                    }, (url) => {
-                        this.ial["title-img"] = `background-image:url("${url}")`;
-                        this.render(this.ial, protyle.block.rootID);
-                        fetchPost("/api/attr/setBlockAttrs", {
-                            id: protyle.block.rootID,
-                            attrs: {"title-img": this.ial["title-img"]}
-                        });
-                        /// #if MOBILE
-                        window.siyuan.menus.menu.remove();
-                        /// #endif
-                    }, Constants.SIYUAN_ASSETS_IMAGE);
+                } else if (type === "random-cover" && !protyle.disabled) {
+                    void this.setRandomBackground(protyle);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "remove") {
+                } else if (type === "asset" && !protyle.disabled) {
+                    this.openAssetMenu(protyle, target);
+                    event.preventDefault();
+                    event.stopPropagation();
+                    break;
+                } else if (type === "remove" && !protyle.disabled) {
                     delete this.ial["title-img"];
                     this.render(this.ial, protyle.block.rootID);
                     fetchPost("/api/attr/setBlockAttrs", {
@@ -318,67 +316,32 @@ export class Background {
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "icon") {
-                    const emoji = getRandomEmoji();
-                    if (emoji) {
-                        updateFileTreeEmoji(emoji, protyle.block.rootID);
-                        updateOutlineEmoji(emoji, protyle.block.rootID);
-                        fetchPost("/api/attr/setBlockAttrs", {
-                            id: protyle.block.rootID,
-                            attrs: {"icon": emoji}
-                        });
-                        if (protyle.model) {
-                            protyle.model.parent.setDocIcon(emoji);
-                        }
-                    }
+                } else if (type === "icon" && !protyle.disabled) {
+                    const rect = target.getBoundingClientRect();
+                    openEmojiPanel(protyle.block.rootID, "doc", {
+                        x: rect.left,
+                        y: rect.bottom,
+                        h: rect.height,
+                        w: rect.width
+                    }, undefined, undefined, {ownerElement: protyle.element});
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "tag") {
-                    this.openTag(protyle);
+                } else if (type === "tag" && !protyle.disabled) {
+                    this.openTag(protyle, target);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "link") {
-                    const dialog = new Dialog({
-                        title: window.siyuan.languages.link,
-                        width: isMobile() ? "92vw" : "520px",
-                        content: `<div class="b3-dialog__content">
-        <input class="b3-text-field fn__block" value="${this.imgElement.src.startsWith("data:") ? "" : this.imgElement.getAttribute("src")}">
-</div>
-<div class="b3-dialog__action">
-    <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
-</div>`,
-                    });
-                    dialog.element.setAttribute("data-key", Constants.DIALOG_BACKGROUNDLINK);
-                    const btnsElement = dialog.element.querySelectorAll(".b3-button");
-                    btnsElement[0].addEventListener("click", () => {
-                        dialog.destroy();
-                    });
-                    btnsElement[1].addEventListener("click", () => {
-                        const style = `background-image:url("${dialog.element.querySelector("input").value}");`;
-                        this.ial["title-img"] = style;
-                        this.render(this.ial, protyle.block.rootID);
-                        fetchPost("/api/attr/setBlockAttrs", {
-                            id: protyle.block.rootID,
-                            attrs: {"title-img": this.ial["title-img"]}
-                        });
-                        dialog.destroy();
-                    });
-                    dialog.element.querySelector("input").focus();
+                } else if (type === "link" && !protyle.disabled) {
+                    this.openLinkDialog(protyle);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
                 } else if (type === "open-search") {
                     /// #if !MOBILE
-                    openGlobalSearch(protyle.app, `#${target.textContent}#`, !window.siyuan.ctrlIsPressed);
+                    openGlobalSearch(protyle.app, `#${target.textContent}#`, !window.siyuan.ctrlIsPressed, {method: 0});
                     /// #else
-                    const searchOption = window.siyuan.storage[Constants.LOCAL_SEARCHDATA];
                     popSearch(protyle.app, {
-                        removed: searchOption.removed,
-                        sort: searchOption.sort,
-                        group: searchOption.group,
                         hasReplace: false,
                         method: 0,
                         hPath: "",
@@ -386,14 +349,12 @@ export class Background {
                         k: `#${target.textContent}#`,
                         r: "",
                         page: 1,
-                        types: Object.assign({}, searchOption.types),
-                        replaceTypes: Object.assign({}, searchOption.replaceTypes)
                     });
                     /// #endif
                     event.preventDefault();
                     event.stopPropagation();
                     break;
-                } else if (type === "remove-tag") {
+                } else if (type === "remove-tag" && !protyle.disabled) {
                     target.parentElement.remove();
                     this.removeTag(protyle);
                     event.preventDefault();
@@ -403,23 +364,435 @@ export class Background {
                 target = target.parentElement;
             }
         });
+
+        /// #if !MOBILE
+        this.tagsElement.addEventListener("contextmenu", (event: MouseEvent) => {
+            if (event.shiftKey || protyle.disabled) {
+                return;
+            }
+            const tagElement = (event.target as HTMLElement).closest(".b3-chip") as HTMLElement;
+            if (!tagElement || !this.tagsElement.contains(tagElement)) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            const tagName = tagElement.textContent.trim();
+            openDocTagMenu({
+                protyle,
+                tagElement,
+                position: {x: event.clientX, y: event.clientY},
+                update: (tag) => {
+                    this.updateTag(protyle, tagName, tag);
+                },
+                remove: () => {
+                    this.removeTagByName(protyle, tagName);
+                }
+            });
+        });
+        /// #endif
+
+        this.element.addEventListener("mousedown", (event: MouseEvent) => {
+            this.dragOccurred = false;
+            if (protyle.disabled || event.button !== 0) return;
+
+            const target = event.target as HTMLElement;
+            let chipElement = target.closest(".b3-chip") as HTMLElement;
+
+            // 自动定位最近的标签逻辑
+            if (!chipElement && target.closest(".b3-chips__doctag")) {
+                const rects = Array.from(this.element.querySelectorAll(".b3-chip")).map(el => ({
+                    el: el as HTMLElement,
+                    rect: el.getBoundingClientRect()
+                }));
+                if (rects.length > 0) {
+                    chipElement = rects.reduce((prev, curr) => {
+                        return Math.abs(curr.rect.left + curr.rect.width / 2 - event.clientX) <
+                        Math.abs(prev.rect.left + prev.rect.width / 2 - event.clientX) ? curr : prev;
+                    }).el;
+                }
+            }
+
+            if (!chipElement) return;
+
+            event.preventDefault();
+
+            // --- 核心变量初始化 ---
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const initialRect = chipElement.getBoundingClientRect();
+
+            // 计算鼠标点击位置相对于元素左上角的偏移，这是“跟手”的关键
+            const offsetX = startX - initialRect.left;
+            const offsetY = startY - initialRect.top;
+
+            let isDragging = false;
+            let dragClone: HTMLElement | null = null;
+
+            const onMouseMove = (moveEvent: MouseEvent) => {
+                const deltaX = moveEvent.clientX - startX;
+                const deltaY = moveEvent.clientY - startY;
+
+                // 阈值判断：移动超过 5 像素才视为拖拽，防止手抖误操作
+                if (!isDragging) {
+                    if (Math.abs(deltaX) < Constants.SIZE_DRAG_THRESHOLD &&
+                        Math.abs(deltaY) < Constants.SIZE_DRAG_THRESHOLD) return;
+                    isDragging = true;
+
+                    // 创建克隆体
+                    dragClone = chipElement.cloneNode(true) as HTMLElement;
+                    dragClone.classList.add("b3-chip--dragclone");
+
+                    // 初始样式设置
+                    Object.assign(dragClone.style, {
+                        position: "fixed",
+                        left: `${moveEvent.clientX - offsetX}px`,
+                        top: `${moveEvent.clientY - offsetY}px`,
+                        width: `${initialRect.width}px`,
+                        height: `${initialRect.height}px`,
+                        margin: "0",
+                        zIndex: "9999",
+                        pointerEvents: "none",
+                        transition: "none",
+                        opacity: "0.8",
+                        boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
+                    });
+
+                    document.body.appendChild(dragClone);
+                    chipElement.classList.add("b3-chip--dragging"); // 占位符设为透明/灰色
+                    document.body.style.cursor = "grabbing";
+                    event.preventDefault();
+                }
+
+                if (isDragging && dragClone) {
+                    dragClone.style.left = `${moveEvent.clientX - offsetX}px`;
+                    dragClone.style.top = `${moveEvent.clientY - offsetY}px`;
+
+                    // 排序碰撞检测
+                    const pointTarget = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
+                    const targetChip = pointTarget?.closest(".b3-chip") as HTMLElement;
+
+                    if (targetChip && targetChip !== chipElement && this.tagsElement.contains(targetChip)) {
+                        const rect = targetChip.getBoundingClientRect();
+                        // 根据鼠标位置决定插入在目标的前面还是后面
+                        if (moveEvent.clientX > rect.left + rect.width / 2) {
+                            targetChip.after(chipElement);
+                        } else {
+                            targetChip.before(chipElement);
+                        }
+                    }
+                }
+            };
+
+            const onMouseUp = (upEvent: MouseEvent) => {
+                document.onmousemove = null;
+                document.onmouseup = null;
+                document.body.style.cursor = "";
+
+                if (isDragging) {
+                    this.dragOccurred = true;
+                    // 阻止拖拽结束后可能触发的点击事件（搜索或打开链接）
+                    upEvent.preventDefault();
+                    upEvent.stopPropagation();
+
+                    if (dragClone) {
+                        dragClone.remove();
+                        dragClone = null;
+                    }
+                    chipElement.classList.remove("b3-chip--dragging");
+
+                    // 持久化排序结果
+                    const tags = this.getTags();
+                    const tagsString = tags.toString();
+                    if (tagsString !== this.ial.tags) {
+                        this.ial.tags = tagsString;
+                        fetchPost("/api/attr/setBlockAttrs", {
+                            id: protyle.block.rootID,
+                            attrs: {"tags": tagsString}
+                        });
+                    }
+                }
+            };
+
+            document.onmousemove = (e) => onMouseMove(e as MouseEvent);
+            document.onmouseup = (e) => onMouseUp(e as MouseEvent);
+        });
     }
 
-    private removeTag(protyle: IProtyle) {
-        const tags = this.getTags();
-        fetchPost("/api/attr/setBlockAttrs", {
-            id: protyle.block.rootID,
-            attrs: {"tags": tags.toString()}
+    private async dropCover(protyle: IProtyle, event: DragEvent) {
+        const transfer = event.dataTransfer;
+        if (!transfer || !hasDataTransferFiles(transfer.types) ||
+            protyle.disabled || isProtyleUploadDisabled(protyle)) {
+            return;
+        }
+        const file = transfer.files[0];
+        if (!file?.type.startsWith("image/")) {
+            return;
+        }
+        event.preventDefault();
+        const doc = captureUploadDocument(protyle);
+        const request = ++this.coverDropRequest;
+        const active = () => request === this.coverDropRequest && !protyle.disabled &&
+            this.element.isConnected && isUploadDocumentAvailable(protyle, doc);
+        const save = (assetPath: string) => {
+            if (assetPath && active()) {
+                const style = `background-image:url("${assetPath}")`;
+                this.ial["title-img"] = style;
+                this.render(this.ial, doc.rootID);
+                fetchPost("/api/attr/setBlockAttrs", {id: doc.rootID, attrs: {"title-img": style}});
+            }
+        };
+        /// #if !MOBILE && !BROWSER
+        if (getHostCapabilities().localFileSystem && !isEncryptedBox(doc.notebookID)) {
+            const filePath = webUtils.getPathForFile(file);
+            const path = originalPath();
+            if (path.isAbsolute(filePath)) {
+                const assetsDir = path.join(window.siyuan.config.system.dataDir, "assets");
+                const relative = path.relative(assetsDir, filePath);
+                const assetPath = "assets/" + relative.split(path.sep).join("/");
+                if (relative && relative !== ".." && !relative.startsWith(".." + path.sep) &&
+                    !path.isAbsolute(relative) && !/[%?#"\\\r\n]/.test(assetPath)) {
+                    // 确认可访问的资源指向拖入的文件，避免同名资源或符号链接指向其他位置。
+                    const response = await fetchSyncPost("/api/asset/resolveAssetPath", {path: assetPath}, undefined, false)
+                        .catch((): undefined => undefined);
+                    if (response?.code === 0 && typeof response.data === "string" && path.relative(filePath, response.data) === "") {
+                        save(assetPath);
+                        return;
+                    }
+                    if (!active()) {
+                        return;
+                    }
+                }
+            }
+        }
+        /// #endif
+        uploadFiles(protyle, [file], undefined, (responseText) => {
+            save(getAssetUploadSuccesses(JSON.parse(responseText).data)[0]?.path);
+        }, undefined, {source: "drop", target: "background", position: {x: event.clientX, y: event.clientY}});
+    }
+
+    private openBackgroundMenu(protyle: IProtyle, target: HTMLElement) {
+        toggleMenu({
+            target,
+            build: menu => {
+                menu.addItem({
+                    icon: "iconUpload",
+                    label: window.siyuan.languages.upload,
+                    click: () => {
+                        menu.remove();
+                        this.element.querySelector<HTMLInputElement>("input").click();
+                    },
+                });
+                menu.addItem({
+                    icon: "iconLink",
+                    label: window.siyuan.languages.link,
+                    click: () => {
+                        menu.remove();
+                        this.openLinkDialog(protyle);
+                    },
+                });
+                menu.addItem({
+                    icon: "iconImage",
+                    label: window.siyuan.languages.assets,
+                    click: () => {
+                        menu.remove();
+                        this.openAssetMenu(protyle, target);
+                    },
+                });
+                menu.addItem({
+                    icon: "iconGallery",
+                    label: window.siyuan.languages.builtIn,
+                    click: () => {
+                        menu.remove();
+                        this.openBuiltInPicker(protyle);
+                    },
+                });
+                menu.addItem({
+                    icon: "iconDices",
+                    label: window.siyuan.languages.random,
+                    click: () => {
+                        void this.setRandomBackground(protyle);
+                    },
+                });
+            },
+            show: menu => {
+                const rect = target.getBoundingClientRect();
+                /// #if MOBILE
+                menu.fullscreen("bottom");
+                /// #else
+                menu.popup({x: rect.left, y: rect.bottom});
+                /// #endif
+            },
         });
+    }
+
+    private async setRandomBackground(protyle: IProtyle) {
+        window.siyuan.menus.menu.remove();
+        const rootID = protyle.block.rootID;
+        const coverData = await fetchCoverData();
+        if (protyle.disabled || !this.element.isConnected || protyle.block.rootID !== rootID) {
+            return;
+        }
+        if (coverData?.allCovers.length) {
+            const cover = coverData.allCovers[getRandom(0, coverData.allCovers.length - 1)];
+            this.uploadBuiltInCover(protyle, cover.file);
+            return;
+        }
+        this.ial["title-img"] = bgs[getRandom(0, bgs.length - 1)];
+        this.render(this.ial, rootID);
+        fetchPost("/api/attr/setBlockAttrs", {
+            id: rootID,
+            attrs: {"title-img": this.ial["title-img"]}
+        });
+    }
+
+    private openBuiltInPicker(protyle: IProtyle) {
+        window.siyuan.menus.menu.remove();
+        const renderCSSPatterns = (d: Dialog) => {
+            let html = "";
+            bgs.forEach((item: string, index: number) => {
+                html += `<div data-index="${index}" style="height: 128px;${item}" class="b3-card"></div>`;
+            });
+            const bodyEl = d.element.querySelector(".b3-dialog__body");
+            if (bodyEl) {
+                bodyEl.innerHTML = `<div class="b3-cards" style="padding: 16px">${html}</div>`;
+            }
+            d.element.addEventListener("click", (event) => {
+                const target = event.target as HTMLElement;
+                if (target.classList.contains("b3-card")) {
+                    this.ial["title-img"] = bgs[parseInt(target.getAttribute("data-index"))];
+                    this.render(this.ial, protyle.block.rootID);
+                    fetchPost("/api/attr/setBlockAttrs", {
+                        id: protyle.block.rootID,
+                        attrs: {"title-img": this.ial["title-img"]}
+                    });
+                    d.destroy();
+                }
+            });
+        };
+
+        const dialog = openCoverPicker({
+            select: name => this.uploadBuiltInCover(protyle, name),
+            fallback: renderCSSPatterns,
+        });
+        dialog.element.setAttribute("data-key", Constants.DIALOG_BACKGROUNDRANDOM);
+        bindPopoverDialog(dialog, protyle.element);
+    }
+
+    private openAssetMenu(protyle: IProtyle, target: HTMLElement) {
+        const rect = target.getBoundingClientRect();
+        assetMenu(protyle, {target: target,
+            x: target.parentElement.getBoundingClientRect().right,
+            y: rect.bottom + 8,
+            isLeft: true,
+        }, (url) => {
+            this.ial["title-img"] = `background-image:url("${url}")`;
+            this.render(this.ial, protyle.block.rootID);
+            fetchPost("/api/attr/setBlockAttrs", {
+                id: protyle.block.rootID,
+                attrs: {"title-img": this.ial["title-img"]}
+            });
+            /// #if MOBILE
+            window.siyuan.menus.menu.remove();
+            /// #endif
+        }, Constants.SIYUAN_ASSETS_IMAGE);
+    }
+
+    private openLinkDialog(protyle: IProtyle) {
+        const dialog = openInputDialog({
+            titleIcon: "iconLink",
+            title: window.siyuan.languages.link,
+            value: this.imgElement.src.startsWith("data:") ? "" : this.imgElement.getAttribute("src"),
+            onConfirm: (value, dialog) => {
+                const style = `background-image:url("${value}");`;
+                this.ial["title-img"] = style;
+                this.render(this.ial, protyle.block.rootID);
+                fetchPost("/api/attr/setBlockAttrs", {
+                    id: protyle.block.rootID,
+                    attrs: {"title-img": this.ial["title-img"]}
+                });
+                dialog.destroy();
+            },
+        });
+        dialog.element.setAttribute("data-key", Constants.DIALOG_BACKGROUNDLINK);
+        bindPopoverDialog(dialog, protyle.element);
+    }
+
+    private uploadBuiltInCover(protyle: IProtyle, name: string) {
+        const rootID = protyle.block.rootID;
+        const active = () => !protyle.disabled && this.element.isConnected && protyle.block.rootID === rootID;
+        void fetch(`/appearance/covers/${encodeURIComponent(name)}`).then(async response => {
+            if (!response.ok) {
+                throw new Error(response.statusText);
+            }
+            const blob = await response.blob();
+            if (!active()) {
+                return;
+            }
+            uploadFiles(protyle, [new File([blob], name, {type: blob.type})], undefined, responseText => {
+                const responseData = JSON.parse(responseText);
+                const url = getAssetUploadSuccesses(responseData.data)[0]?.path;
+                if (!url || !active()) {
+                    return;
+                }
+                this.ial["title-img"] = `background-image:url("${url}")`;
+                this.render(this.ial, rootID);
+                fetchPost("/api/attr/setBlockAttrs", {
+                    id: rootID,
+                    attrs: {"title-img": this.ial["title-img"]}
+                });
+            }, undefined, {
+                source: "programmatic",
+                target: "background",
+            });
+        }).catch(error => {
+            console.error(error);
+            showMessage(window.siyuan.languages.uploadError);
+        });
+    }
+
+    private removeTag(protyle: IProtyle, cb?: () => void) {
+        this.updateTags(protyle, this.getTags(), cb);
+    }
+
+    private removeTagByName(protyle: IProtyle, tagName: string) {
+        this.updateTags(protyle, this.getTags().filter((tag) => tag !== tagName));
+    }
+
+    private updateTag(protyle: IProtyle, oldTag: string, newTag: string) {
+        if (oldTag === newTag) {
+            return;
+        }
+        const tags = this.getTags();
+        const index = tags.indexOf(oldTag);
+        if (index === -1) {
+            return;
+        }
+        if (newTag) {
+            tags[index] = newTag;
+        } else {
+            tags.splice(index, 1);
+        }
+        this.updateTags(protyle, Array.from(new Set(tags)));
+    }
+
+    private updateTags(protyle: IProtyle, tags: string[], cb?: () => void) {
+        const tagsString = tags.toString();
+        if (tagsString === (this.ial.tags || "")) {
+            cb?.();
+            return;
+        }
+        transaction(protyle, [{action: "setAttrs", id: protyle.block.rootID,
+            data: JSON.stringify({tags: tagsString})}], [{action: "setAttrs", id: protyle.block.rootID,
+            data: JSON.stringify({tags: this.ial.tags || ""})}], {callback: cb});
         if (tags.length === 0) {
             delete this.ial.tags;
         } else {
-            this.ial.tags = tags.toString();
+            this.ial.tags = tagsString;
         }
         this.render(this.ial, protyle.block.rootID);
     }
 
-    public render(ial: IObject, rootId: string) {
+    public render(ial: Record<string, string>, rootId: string) {
         const img = ial["title-img"];
         const icon = ial.icon;
         const tags = ial.tags;
@@ -428,24 +801,34 @@ export class Background {
         this.element.setAttribute("data-node-id", rootId);
         if (tags) {
             let html = "";
-            const colors = ["secondary", "primary", "info", "success", "warning", "error", "pink"];
-            tags.split(",").forEach((item, index) => {
-                html += `<div class="b3-chip b3-chip--middle b3-chip--pointer b3-chip--${colors[index % 7]}" data-type="open-search">${item}<svg class="b3-chip__close" data-type="remove-tag"><use xlink:href="#iconCloseRound"></use></svg></div>`;
+            Array.from(new Set(tags.split(",").map(item => item.trim()))).forEach((item) => {
+                if (!item.replace(/ /g, "")) {
+                    return;
+                }
+                html += `<div class="b3-chip b3-chip--middle b3-chip--pointer" data-type="open-search">${escapeHtml(item)}<svg class="b3-chip__close" data-type="remove-tag"><use xlink:href="#iconClose"></use></svg></div>`;
             });
-            this.tagsElement.innerHTML = html;
+            this.tagsElement.innerHTML = `${html}
+<div class="protyle-background__action fn__flex-center">
+    <button class="b3-button b3-button--cancel" style="margin-bottom: 8px" data-menu="true" data-type="tag"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.addTag}</button>
+</div>`;
+            this.tagsElement.classList.remove("fn__none");
+            this.actionElements[0].classList.add("fn__none");
         } else {
             this.tagsElement.innerHTML = "";
+            this.tagsElement.classList.add("fn__none");
+            this.actionElements[0].classList.remove("fn__none");
         }
 
         if (icon) {
             this.iconElement.classList.remove("fn__none");
             this.iconElement.innerHTML = unicode2Emoji(icon);
+            this.actionElements[1].classList.add("fn__none");
         } else {
+            this.actionElements[1].classList.remove("fn__none");
             this.iconElement.classList.add("fn__none");
         }
 
         if (img) {
-            this.imgElement.classList.remove("fn__none");
             // 历史数据解析：background-image: url(\"assets/沙发背景墙11-20220418171700-w6vilzt.jpeg\"); background-position: center -254px; background-size: cover; background-repeat: no-repeat; min-height: 30vh
             this.imgElement.setAttribute("style", Lute.UnEscapeHTMLStr(img));
             if (img.indexOf("url(") > -1) {
@@ -459,99 +842,170 @@ export class Background {
                 this.imgElement.setAttribute("src", this.transparentData);
                 this.element.querySelector('[data-type="position"]').classList.add("fn__none");
             }
+            this.actionElements[2].classList.add("fn__none");
+            this.imgElement.parentElement.classList.remove("fn__none");
+            this.iconElement.style.marginTop = "";
+            /// #if MOBILE
+            // 移动端键盘弹起和点击加号需保持滚动高度一致
+            this.imgElement.style.height = "200px";
+            /// #endif
         } else {
-            this.imgElement.classList.add("fn__none");
+            this.imgElement.parentElement.classList.add("fn__none");
+            this.actionElements[2].classList.remove("fn__none");
+            this.iconElement.style.marginTop = "8px";
         }
 
-        if (img) {
-            // 移动端键盘弹起和点击加号需保持滚动高度一致
-            this.element.style.minHeight = isMobile() ? "200px" : "30vh";
-        } else if (icon) {
-            this.element.style.minHeight = (this.tagsElement.clientHeight + 56) + "px";
-        } else if (tags) {
-            this.element.style.minHeight = this.tagsElement.clientHeight + "px";
+        if (img || icon) {
+            this.iconElement.parentElement.style.marginTop = "";
         } else {
-            this.element.style.minHeight = "0";
+            this.iconElement.parentElement.style.marginTop = "8px";
         }
     }
 
-    private openTag(protyle: IProtyle) {
-        window.siyuan.menus.menu.remove();
-        const menu = new Menu();
-        menu.addItem({
-            iconHTML: "",
-            type: "empty",
-            label: `<div class="fn__flex-column b3-menu__filter">
-    <input class="b3-text-field fn__flex-shrink" placeholder="${window.siyuan.languages.tag}"/>
-    <div class="fn__hr"></div>
-    <div class="b3-list fn__flex-1 b3-list--background">
-        <img style="margin: 0 auto;display: block;width: 64px;height: 64px" src="/stage/loading-pure.svg">
-    </div>
-</div>`,
-            bind: (element) => {
-                const listElement = element.querySelector(".b3-list--background");
-                fetchPost("/api/search/searchTag", {
-                    k: "",
-                }, (response) => {
-                    let html = "";
-                    response.data.tags.forEach((item: string, index: number) => {
-                        html += `<div class="b3-list-item b3-list-item--narrow${index === 0 ? " b3-list-item--focus" : ""}">${item}</div>`;
-                    });
-                    listElement.innerHTML = html;
-                });
-                const inputElement = element.querySelector("input");
-                inputElement.addEventListener("keydown", (event: KeyboardEvent) => {
-                    event.stopPropagation();
-                    if (event.isComposing) {
-                        return;
-                    }
-                    upDownHint(listElement, event);
-                    if (event.key === "Enter") {
-                        const currentElement = listElement.querySelector(".b3-list-item--focus");
-                        if (currentElement) {
-                            this.addTags(currentElement.textContent, protyle);
-                        } else {
-                            this.addTags(inputElement.value, protyle);
-                        }
-                        window.siyuan.menus.menu.remove();
-                    } else if (event.key === "Escape") {
-                        window.siyuan.menus.menu.remove();
-                    }
-                });
-                inputElement.addEventListener("input", (event) => {
-                    event.stopPropagation();
-                    fetchPost("/api/search/searchTag", {
-                        k: inputElement.value,
-                    }, (response) => {
-                        let searchHTML = "";
-                        let hasKey = false;
-                        response.data.tags.forEach((item: string) => {
-                            searchHTML += `<div class="b3-list-item b3-list-item--narrow">${item}</div>`;
-                            if (item === `<mark>${response.data.k}</mark>`) {
-                                hasKey = true;
+    private openTag(protyle: IProtyle, target: HTMLElement) {
+        toggleMenu({
+            target: target,
+            build: (_menu, session) => {
+                const menu = new Menu();
+                const mobile = isMobile();
+                const input = `<input class="b3-text-field ${mobile ? "fn__flex-1" : "fn__flex-shrink"}" placeholder="${window.siyuan.languages.tag}"/>`;
+                menu.addItem({
+                    iconHTML: "",
+                    type: "empty",
+                    label: `<div class="fn__flex-column b3-menu__filter">
+            ${mobile ? `<div class="fn__flex fn__flex-shrink">
+                ${input}
+                <span class="fn__space"></span>
+                <button type="button" class="b3-button b3-button--cancel fn__flex-shrink" data-type="close">${window.siyuan.languages.close}</button>
+            </div>` : input}
+            <div class="fn__hr"></div>
+            <div class="b3-list fn__flex-1 b3-list--background">
+                <div class="fn__flex" style="height:64px;align-items:center;justify-content:center"><span class="b3-loading" aria-hidden="true"></span></div>
+            </div>
+        </div>`,
+                    bind: (element) => {
+                        const listElement = element.querySelector(".b3-list--background");
+                        const checkedHTML = '<svg class="b3-menu__checked"><use xlink:href="#iconSelect"></use></svg>';
+                        const renderTagList = (html: string) => {
+                            if (!listElement.isConnected || !menu.element.contains(listElement)) {
+                                return;
+                            }
+                            listElement.innerHTML = html;
+                            const filterElement = listElement.parentElement;
+                            filterElement.style.maxHeight = "";
+                            // 异步列表更新后重新计算菜单高度，避免沿用加载占位的高度限制。
+                            window.siyuan.menus.menu.resetPosition();
+                            const maxHeight = (menu.element.lastElementChild as HTMLElement).style.maxHeight;
+                            if (maxHeight) {
+                                filterElement.style.maxHeight = `min(50vh, ${maxHeight})`;
+                            }
+                        };
+                        fetchPost("/api/search/searchTag", {
+                            k: "",
+                        }, (response) => {
+                            if (!listElement.isConnected) {
+                                return;
+                            }
+                            let html = "";
+                            const currentTags = this.getTags();
+                            response.data.tags.forEach((item: string, index: number) => {
+                                html += `<div class="b3-list-item b3-list-item--narrow${index === 0 ? " b3-list-item--focus" : ""}">
+            <div class="fn__flex-1">${item}</div>
+            ${currentTags.includes(Lute.UnEscapeHTMLStr(item)) ? checkedHTML : ""}
+        </div>`;
+                            });
+                            renderTagList(html);
+                        });
+                        const inputElement = element.querySelector("input");
+                        element.querySelector('[data-type="close"]')?.addEventListener("click", () => {
+                            window.siyuan.menus.menu.closeSheet();
+                        });
+                        const selectTag = (item?: HTMLElement) => {
+                            if (!item || item.dataset.type === "new") {
+                                const tag = (item?.querySelector("mark").textContent || inputElement.value).trim();
+                                if (tag) {
+                                    this.addTags(tag, protyle, () => {
+                                        inputElement.value = "";
+                                        inputElement.dispatchEvent(new CustomEvent("input"));
+                                    });
+                                }
+                                return;
+                            }
+                            const tag = item.textContent.trim();
+                            this.addTags(tag, protyle, () => {
+                                const check = item.querySelector(".b3-menu__checked");
+                                if (this.getTags().includes(tag)) {
+                                    if (!check) {
+                                        item.insertAdjacentHTML("beforeend", checkedHTML);
+                                    }
+                                } else {
+                                    check?.remove();
+                                }
+                            });
+                        };
+                        inputElement.addEventListener("keydown", (event: KeyboardEvent) => {
+                            event.stopPropagation();
+                            if (event.isComposing) {
+                                return;
+                            }
+                            upDownHint(listElement, event);
+                            if (event.key === "Enter") {
+                                selectTag(listElement.querySelector<HTMLElement>(".b3-list-item--focus"));
+                            } else if (event.key === "Escape") {
+                                window.siyuan.menus.menu.remove();
                             }
                         });
-                        if (!hasKey && response.data.k) {
-                            searchHTML = `<div class="b3-list-item b3-list-item--narrow"><mark>${response.data.k}</mark></div>` + searchHTML;
-                        }
-                        listElement.innerHTML = searchHTML;
-                        listElement.firstElementChild.classList.add("b3-list-item--focus");
-                    });
-                });
-                listElement.addEventListener("click", (event) => {
-                    const target = event.target as HTMLElement;
-                    const listItemElement = hasClosestByClassName(target, "b3-list-item");
-                    if (!listItemElement) {
-                        return;
+                        inputElement.addEventListener("input", (event) => {
+                            event.stopPropagation();
+                            fetchPost("/api/search/searchTag", {
+                                k: inputElement.value.trim(),
+                            }, (response) => {
+                                if (!listElement.isConnected) {
+                                    return;
+                                }
+                                let searchHTML = "";
+                                let hasKey = false;
+                                const currentTags = this.getTags();
+                                response.data.tags.forEach((item: string, index: number) => {
+                                    searchHTML += `<div class="b3-list-item b3-list-item--narrow${index === 0 ? " b3-list-item--focus" : ""}">
+            <div class="fn__flex-1">${item}</div>
+            ${currentTags.includes(Lute.UnEscapeHTMLStr(item.replace(/<mark>/g, "").replace(/<\/mark>/g, ""))) ? checkedHTML : ""}
+        </div>`;
+                                    if (item === `<mark>${response.data.k}</mark>`) {
+                                        hasKey = true;
+                                    }
+                                });
+                                if (!hasKey && response.data.k) {
+                                    searchHTML = `<div data-type="new" class="b3-list-item b3-list-item--narrow${searchHTML ? "" : " b3-list-item--focus"}"><div class="fn__flex-1">${window.siyuan.languages.new} <mark>${escapeHtml(response.data.k)}</mark></div></div>` + searchHTML;
+                                }
+                                renderTagList(searchHTML);
+                            });
+                        });
+                        listElement.addEventListener("click", (event) => {
+                            const target = event.target as HTMLElement;
+                            const listItemElement = hasClosestByClassName(target, "b3-list-item");
+                            if (!listItemElement) {
+                                return;
+                            }
+                            listElement.querySelector(".b3-list-item--focus")?.classList.remove("b3-list-item--focus");
+                            listItemElement.classList.add("b3-list-item--focus");
+                            selectTag(listItemElement);
+                            inputElement.focus({preventScroll: true});
+                        });
                     }
-                    this.addTags(listItemElement.textContent, protyle);
                 });
-            }
+                const itemsElement = markMenuInnerScroll(menu.element);
+                /// #if MOBILE
+                session.show(() => menu.fullscreen("bottom"));
+                itemsElement.firstElementChild.setAttribute("style", "padding: 0 8px;height: 100%;");
+                /// #else
+                const rect = target.getBoundingClientRect();
+                session.show(() => menu.open({x: rect.left, y: rect.top + rect.height, h: rect.height}));
+                menu.element.querySelector("input").focus();
+                /// #endif
+
+            },
         });
-        menu.element.querySelector(".b3-menu__items").setAttribute("style", "overflow: initial");
-        const rect = this.iconElement.nextElementSibling.getBoundingClientRect();
-        menu.open({x: rect.left, y: rect.top + rect.height});
-        menu.element.querySelector("input").focus();
     }
 
     private getTags(removeTag?: string) {
@@ -566,17 +1020,17 @@ export class Background {
         return tags;
     }
 
-    private addTags(tag: string, protyle: IProtyle) {
+    private addTags(tag: string, protyle: IProtyle, cb: () => void) {
         const tags = this.getTags(tag);
         if (tags.includes(tag)) {
-            this.removeTag(protyle);
+            this.removeTag(protyle, cb);
             return;
         }
         tags.push(tag);
         fetchPost("/api/attr/setBlockAttrs", {
             id: protyle.block.rootID,
             attrs: {"tags": tags.toString()}
-        });
+        }, cb);
         this.ial.tags = tags.toString();
         this.render(this.ial, protyle.block.rootID);
     }

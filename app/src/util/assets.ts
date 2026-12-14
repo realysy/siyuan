@@ -1,69 +1,257 @@
+import {BACKLINK_EDITOR_SELECTOR} from "../protyle/util/backlinkFontSize";
+import {config as configApi} from "../config/util/configApi";
 import {Constants} from "../constants";
+import {getBodyGradientImage} from "./bodyGradient";
 import {addScript} from "../protyle/util/addScript";
+import {ensureLute} from "../protyle/util/lute";
 import {addStyle} from "../protyle/util/addStyle";
-/// #if !MOBILE
-import {getAllModels} from "../layout/getAll";
-import {exportLayout} from "../layout/util";
-/// #endif
-import {fetchPost} from "./fetch";
-import {appearance} from "../config/appearance";
-import {isInAndroid, isInIOS} from "../protyle/util/compatibility";
+import {getAllEditor, getAllModels} from "../layout/getAll";
+import {invalidateHeadingNumberMeasurements} from "../protyle/util/headingNumberCore";
+import {renderHeadingNumbers} from "../protyle/util/headingNumber";
+import {
+    isInAndroid,
+    isInHarmony,
+    isInIOS,
+    isInMobileApp,
+    isIPad,
+    isIPhone,
+    isMac,
+    isWin11,
+    resolvePlatformClass
+} from "../protyle/util/compatibility";
+import {setCodeTheme} from "../protyle/render/util";
+import {refreshMermaidTheme} from "../protyle/render/mermaidRender";
+import {getBackend, getFrontend} from "./functions";
+import {getWorkspaceName} from "./processTitle";
+import {ensureSelectedCustomFonts, getExportCustomFontStyle} from "./customFont";
+import {getGlobalFontStyle} from "./globalFont";
+import {getEmojiFontStyle} from "./emojiFont";
+import {isCurrentThemeSupported} from "./themeCompatibility";
+import {
+    getInlineStylesCSS,
+    loadInlineStyles
+} from "../protyle/toolbar/inlineStyle";
+import {refreshChartTheme} from "../protyle/render/chartRender";
+import {getHostCapabilities} from "./hostCapabilities";
+import {initSelectionStyle} from "./selectionStyle";
+import {applyCompactMode} from "../config/tabs/compactMode";
 
-const loadThirdIcon = (iconURL: string, data: Config.IAppearance) => {
-    addScript(iconURL, "iconDefaultScript").then(() => {
-        if (!["ant", "material"].includes(data.icon)) {
-            const iconScriptElement = document.getElementById("iconScript");
-            if (iconScriptElement) {
-                iconScriptElement.remove();
-            }
-            addScript(`/appearance/icons/${data.icon}/icon.js?v=${data.iconVer}`, "iconScript");
+let themeStyleRefreshTimer: number;
+let pendingDefaultStyleElement: HTMLLinkElement;
+let appearanceUpdate = Promise.resolve();
+let appearanceReloadPending = false;
+const appearancePackageRevisions = new Map<string, string>();
+
+// 串行应用外观变更，等待脚本加载和卸载完成后再处理下一次推送。
+export const enqueueAppearanceUpdate = (apply: () => Promise<void>) => {
+    appearanceUpdate = appearanceUpdate.then(async () => {
+        if (!appearanceReloadPending) {
+            await apply();
         }
+    }).catch(error => {
+        console.error("apply appearance error: " + error);
     });
+    return appearanceUpdate;
 };
 
-export const loadAssets = (data: Config.IAppearance) => {
-    const htmlElement = document.getElementsByTagName("html")[0];
-    htmlElement.setAttribute("lang", window.siyuan.config.appearance.lang);
-    htmlElement.setAttribute("data-theme-mode", getThemeMode());
-    htmlElement.setAttribute("data-light-theme", window.siyuan.config.appearance.themeLight);
-    htmlElement.setAttribute("data-dark-theme", window.siyuan.config.appearance.themeDark);
-    const OSTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    if (window.siyuan.config.appearance.modeOS && (
-        (window.siyuan.config.appearance.mode === 1 && OSTheme === "light") ||
-        (window.siyuan.config.appearance.mode === 0 && OSTheme === "dark")
-    )) {
-        fetchPost("/api/system/setAppearanceMode", {mode: OSTheme === "light" ? 0 : 1});
-        window.siyuan.config.appearance.mode = (OSTheme === "light" ? 0 : 1);
-    }
+export const markAppearanceReloadPending = () => {
+    appearanceReloadPending = true;
+};
 
+export const invalidateAppearancePackages = (themes: string[], icons: string[], revision: string) => {
+    const changed = {
+        themes: themes.filter(name => appearancePackageRevisions.get(`themes/${name}`) !== revision),
+        icons: icons.filter(name => appearancePackageRevisions.get(`icons/${name}`) !== revision),
+    };
+    themes.forEach(name => appearancePackageRevisions.set(`themes/${name}`, revision));
+    icons.forEach(name => appearancePackageRevisions.set(`icons/${name}`, revision));
+    return changed;
+};
+
+const appearancePackageVersion = (kind: "themes" | "icons", name: string, version: string) => {
+    const revision = appearancePackageRevisions.get(`${kind}/${name}`);
+    return encodeURIComponent(version) + (revision ? `&revision=${encodeURIComponent(revision)}` : "");
+};
+
+export const refreshHeadingNumberMeasurements = () => {
+    invalidateHeadingNumberMeasurements();
+    getAllEditor().forEach(item => renderHeadingNumbers(item.protyle));
+};
+
+const scheduleThemeStyleRefresh = (styleElements: HTMLLinkElement[]) => {
+    const schedule = (delay = 0) => {
+        window.clearTimeout(themeStyleRefreshTimer);
+        themeStyleRefreshTimer = window.setTimeout(() => {
+            refreshHeadingNumberMeasurements();
+            // 模式切换先于新样式表生效，画布需要在样式加载后重新读取分类色。
+            document.querySelectorAll<HTMLElement & {refreshColors?: () => void}>("siyuan-av-chart")
+                .forEach(chart => chart.refreshColors?.());
+        }, delay);
+    };
+    styleElements.forEach(item => {
+        item.addEventListener("load", () => schedule(), {once: true});
+        item.addEventListener("error", () => schedule(), {once: true});
+    });
+    schedule(styleElements.length > 0 ? Constants.TIMEOUT_LOAD : 0);
+};
+
+const getThemeScriptElements = () => Array.from(document.querySelectorAll<HTMLScriptElement>(
+    "script[src*='/appearance/themes/'][src*='/theme.js']"
+));
+
+const removeThemeScriptElements = () => {
+    getThemeScriptElements().forEach((item) => item.remove());
+};
+
+export const unloadThemeScript = async () => {
+    const themeScriptElement = document.getElementById("themeScript");
+    const themeScriptElements = getThemeScriptElements();
+    if (!themeScriptElement && !window.destroyTheme) {
+        themeScriptElements.forEach((item) => item.remove());
+        return true;
+    }
+    if (!window.destroyTheme) {
+        return false;
+    }
+    try {
+        await window.destroyTheme();
+        window.destroyTheme = undefined;
+        themeScriptElement?.remove();
+        removeThemeScriptElements();
+        return true;
+    } catch (error) {
+        console.error("destroyTheme error: " + error);
+        return false;
+    }
+};
+
+export const refreshThemeStyle = (themeAddress: string) => {
+    if (!getHostCapabilities().customAppearance) {
+        return;
+    }
+    const appearance = window.siyuan.config.appearance;
+    if (!isCurrentThemeSupported(appearance, getFrontend())) {
+        return;
+    }
+    const isCustomTheme = (appearance.mode === 1 && appearance.themeDark !== "midnight") ||
+        (appearance.mode === 0 && appearance.themeLight !== "daylight");
+    const styleElement = document.getElementById(isCustomTheme ? "themeStyle" : "themeDefaultStyle") as HTMLLinkElement;
+    if (styleElement) {
+        styleElement.href = themeAddress;
+    }
+};
+
+export const loadAssets = async (appearance: Config.IAppearance) => {
+    // 跟随当前前端的系统模式，仅更新运行时状态，避免共用内核的不同设备反复写回配置。
+    if (appearance.modeOS) {
+        appearance.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0;
+    }
+    initSelectionStyle();
+    const scriptLoads: Promise<unknown>[] = [];
+    setBodyHighlight(appearance.bodyGradient);
+    const data = getHostCapabilities().customAppearance ? appearance : {
+        ...appearance,
+        themeLight: "daylight",
+        themeDark: "midnight",
+        icon: "litheness",
+        themeJS: false,
+    };
+    const changedThemeStyleElements: HTMLLinkElement[] = [];
+    let themeStylesChanged = false;
+    const htmlElement = document.getElementsByTagName("html")[0];
+    const previousThemeMode = htmlElement.getAttribute("data-theme-mode");
+    const themeMode = getThemeMode();
+    htmlElement.setAttribute("lang", window.siyuan.config.appearance.lang);
+    applyCompactMode();
+    // data-frontend 也会由 applyPlatformClasses 提前写入，此处保持为外观刷新时的权威来源
+    htmlElement.setAttribute("data-frontend", getFrontend()); // https://github.com/siyuan-note/siyuan/issues/12549
+    htmlElement.setAttribute("data-backend", getBackend());
+    htmlElement.setAttribute("data-theme-mode", themeMode);
+    htmlElement.setAttribute("data-light-theme", data.themeLight);
+    htmlElement.setAttribute("data-dark-theme", data.themeDark);
+    const OSTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (previousThemeMode && previousThemeMode !== themeMode) {
+        refreshChartTheme(document.body);
+        refreshMermaidTheme(document.body);
+    }
     const defaultStyleElement = document.getElementById("themeDefaultStyle");
     const defaultThemeAddress = `/appearance/themes/${data.mode === 1 ? "midnight" : "daylight"}/theme.css?v=${Constants.SIYUAN_VERSION}`;
+    if (pendingDefaultStyleElement && (!defaultStyleElement || !pendingDefaultStyleElement.isConnected ||
+        pendingDefaultStyleElement.getAttribute("href") !== defaultThemeAddress)) {
+        pendingDefaultStyleElement.onload = null;
+        pendingDefaultStyleElement.onerror = null;
+        pendingDefaultStyleElement.remove();
+        pendingDefaultStyleElement = undefined;
+    }
     if (defaultStyleElement) {
-        if (!defaultStyleElement.getAttribute("href").startsWith(defaultThemeAddress)) {
-            defaultStyleElement.setAttribute("href", defaultThemeAddress);
+        if (!defaultStyleElement.getAttribute("href").startsWith(defaultThemeAddress) && !pendingDefaultStyleElement) {
+            const newStyleElement = document.createElement("link");
+            pendingDefaultStyleElement = newStyleElement;
+            changedThemeStyleElements.push(newStyleElement);
+            themeStylesChanged = true;
+            const complete = (loaded: boolean) => {
+                newStyleElement.onload = null;
+                newStyleElement.onerror = null;
+                if (pendingDefaultStyleElement !== newStyleElement) {
+                    return;
+                }
+                pendingDefaultStyleElement = undefined;
+                const currentStyleElement = document.getElementById("themeDefaultStyle");
+                if (currentStyleElement && currentStyleElement !== defaultStyleElement) {
+                    newStyleElement.remove();
+                    return;
+                }
+                if (loaded) {
+                    defaultStyleElement.remove();
+                    newStyleElement.id = "themeDefaultStyle";
+                } else {
+                    newStyleElement.remove();
+                    console.error("load default theme stylesheet failed: " + defaultThemeAddress);
+                }
+            };
+            // 新样式表加载失败时保留旧样式表，避免界面失去基础样式。
+            newStyleElement.rel = "stylesheet";
+            newStyleElement.href = defaultThemeAddress;
+            newStyleElement.onload = () => complete(true);
+            newStyleElement.onerror = () => complete(false);
+            defaultStyleElement.parentNode.insertBefore(newStyleElement, defaultStyleElement);
         }
     } else {
         addStyle(defaultThemeAddress, "themeDefaultStyle");
+        changedThemeStyleElements.push(document.getElementById("themeDefaultStyle") as HTMLLinkElement);
+        themeStylesChanged = true;
     }
     const styleElement = document.getElementById("themeStyle");
-    if ((data.mode === 1 && data.themeDark !== "midnight") || (data.mode === 0 && data.themeLight !== "daylight")) {
-        const themeAddress = `/appearance/themes/${data.mode === 1 ? data.themeDark : data.themeLight}/theme.css?v=${data.themeVer}`;
+    const themeSupported = isCurrentThemeSupported(data, getFrontend());
+    if (themeSupported && ((data.mode === 1 && data.themeDark !== "midnight") ||
+        (data.mode === 0 && data.themeLight !== "daylight"))) {
+        const themeName = data.mode === 1 ? data.themeDark : data.themeLight;
+        const themeAddress = `/appearance/themes/${themeName}/theme.css?v=${appearancePackageVersion("themes", themeName, data.themeVer)}`;
         if (styleElement) {
-            if (!styleElement.getAttribute("href").startsWith(themeAddress)) {
+            if (styleElement.getAttribute("href") !== themeAddress) {
+                changedThemeStyleElements.push(styleElement as HTMLLinkElement);
+                themeStylesChanged = true;
                 styleElement.setAttribute("href", themeAddress);
             }
         } else {
             addStyle(themeAddress, "themeStyle");
+            changedThemeStyleElements.push(document.getElementById("themeStyle") as HTMLLinkElement);
+            themeStylesChanged = true;
         }
     } else if (styleElement) {
         styleElement.remove();
+        themeStylesChanged = true;
     }
+    if (themeStylesChanged) {
+        scheduleThemeStyleRefresh(changedThemeStyleElements);
+    }
+    updateMobileTheme(OSTheme);
     /// #if !MOBILE
     getAllModels().graph.forEach(item => {
-        item.searchGraph(false);
+        item.searchGraph();
     });
-    const pdfTheme = window.siyuan.config.appearance.mode === 0 ? window.siyuan.storage[Constants.LOCAL_PDFTHEME].light :
-        window.siyuan.storage[Constants.LOCAL_PDFTHEME].dark;
+    const pdfTheme = window.siyuan.config.appearance.mode === 0 ? window.siyuan.config.appearance.pdfTheme.light :
+        window.siyuan.config.appearance.pdfTheme.dark;
     document.querySelectorAll(".pdf__outer").forEach(item => {
         const darkElement = item.querySelector("#pdfDark");
         const lightElement = item.querySelector("#pdfLight");
@@ -78,38 +266,71 @@ export const loadAssets = (data: Config.IAppearance) => {
         }
     });
     /// #endif
+
+    /// #if BROWSER
+    if (!window.webkit?.messageHandlers && !window.JSAndroid && !window.JSHarmony &&
+        ("serviceWorker" in window.navigator) && ("caches" in window) && ("fetch" in window) && navigator.serviceWorker) {
+        document.head.insertAdjacentHTML("afterbegin", `<meta name="theme-color" content="${getComputedStyle(document.body).getPropertyValue("--b3-body-background").trim()}">`);
+    }
+    /// #endif
     setCodeTheme();
 
-    const themeScriptElement = document.getElementById("themeScript");
-    const themeScriptAddress = `/appearance/themes/${data.mode === 1 ? data.themeDark : data.themeLight}/theme.js?v=${data.themeVer}`;
-    if (themeScriptElement) {
-        // https://github.com/siyuan-note/siyuan/issues/10341
-        themeScriptElement.remove();
+    const themeName = data.mode === 1 ? data.themeDark : data.themeLight;
+    const themeScriptAddress = `/appearance/themes/${themeName}/theme.js?v=${appearancePackageVersion("themes", themeName, data.themeVer)}`;
+    const themeScriptURL = new URL(themeScriptAddress, window.location.href).href;
+    const themeScriptElements = getThemeScriptElements();
+    const iconName = data.icon === "litheness" || data.icons?.some(icon => icon.name === data.icon) ? data.icon : "litheness";
+    if ((data.themeJS && themeSupported) || iconName !== "litheness") {
+        // 第三方主题和图标脚本可以调用编辑器引擎，执行前确保 Lute 已就绪。
+        await ensureLute();
     }
-    addScript(themeScriptAddress, "themeScript");
+    if (!data.themeJS || !themeSupported) {
+        removeThemeScriptElements();
+    } else if (!themeScriptElements.some((item) => item.src === themeScriptURL)) {
+        removeThemeScriptElements();
+        scriptLoads.push(addScript(themeScriptAddress, "themeScript"));
+    }
 
+    // load icons
+    const isBuiltInIcon = iconName === "litheness";
+    const iconScriptElement = document.getElementById("iconScript");
     const iconDefaultScriptElement = document.getElementById("iconDefaultScript");
     // 不能使用 data.iconVer，因为其他主题也需要加载默认图标，此时 data.iconVer 为其他图标的版本号
-    const iconURL = `/appearance/icons/${["ant", "material"].includes(data.icon) ? data.icon : "material"}/icon.js?v=${Constants.SIYUAN_VERSION}`;
-    if (iconDefaultScriptElement) {
-        iconDefaultScriptElement.remove();
-        let svgElement = document.body.firstElementChild;
-        while (svgElement.tagName === "svg") {
-            const currentSvgElement = svgElement;
-            svgElement = svgElement.nextElementSibling;
-            if (!currentSvgElement.getAttribute("data-name")) {
-                currentSvgElement.remove();
-            }
+    const iconDefaultURL = `/appearance/icons/litheness/icon.js?v=${Constants.SIYUAN_VERSION}`;
+    const iconThirdURL = `/appearance/icons/${iconName}/icon.js?v=${appearancePackageVersion("icons", iconName, data.iconVer)}`;
+
+    if ((isBuiltInIcon && iconDefaultScriptElement && iconDefaultScriptElement.getAttribute("src").startsWith(iconDefaultURL)) ||
+        (!isBuiltInIcon && iconScriptElement && iconScriptElement.getAttribute("src") === iconThirdURL)) {
+        // 第三方图标切换到默认 litheness
+        if (isBuiltInIcon) {
+            iconScriptElement?.remove();
+            Array.from(document.body.children).forEach((item) => {
+                if (item.tagName === "svg" && !item.getAttribute("data-name") && "iconsLitheness" !== item.id) {
+                    item.remove();
+                }
+            });
         }
-        loadThirdIcon(iconURL, data);
-    } else {
-        loadThirdIcon(iconURL, data);
+        await Promise.all(scriptLoads);
+        return;
     }
+    scriptLoads.push(addScript(iconDefaultURL, "iconDefaultScript").then(async () => {
+        iconScriptElement?.remove();
+        if (!isBuiltInIcon) {
+            await addScript(iconThirdURL, "iconScript");
+            Array.from(document.body.children).forEach((item, index) => {
+                if (item.tagName === "svg" &&
+                    index !== 0 && !item.getAttribute("data-name") && "iconsLitheness" !== item.id) {
+                    item.remove();
+                }
+            });
+        }
+    }));
+    await Promise.all(scriptLoads);
 };
 
-export const initAssets = () => {
+export const initAssets = (keepLoading = false) => {
     const loadingElement = document.getElementById("loading");
-    if (loadingElement) {
+    if (loadingElement && !keepLoading) {
         setTimeout(() => {
             loadingElement.remove();
         }, 160);
@@ -125,207 +346,177 @@ export const initAssets = () => {
             (window.siyuan.config.appearance.mode === 1 && OSTheme === "dark")) {
             return;
         }
-        fetchPost("/api/system/setAppearanceMode", {
-            mode: OSTheme === "light" ? 0 : 1
-        }, async response => {
-            if (window.siyuan.config.appearance.themeJS) {
-                if (window.destroyTheme) {
-                    try {
-                        await window.destroyTheme();
-                        window.destroyTheme = undefined;
-                    } catch (e) {
-                        console.error("destroyTheme error: " + e);
-                    }
-                } else {
-                    /// #if !MOBILE
-                    exportLayout({
-                        cb() {
-                            window.location.reload();
-                        },
-                        errorExit: false,
-                    });
-                    /// #else
-                    window.location.reload();
-                    /// #endif
-                    return;
-                }
-            }
-            window.siyuan.config.appearance = response.data.appearance;
-            loadAssets(response.data.appearance);
-        });
+        void configApi.set("appearance.mode", OSTheme === "light" ? 0 : 1);
     });
 };
 
-export const addGA = () => {
-    if (!window.siyuan.config.system.disableGoogleAnalytics) {
-        addScript("https://www.googletagmanager.com/gtag/js?id=G-L7WEXVQCR9", "gaScript");
-        window.dataLayer = window.dataLayer || [];
-        /*eslint-disable */
-        const gtag = function (...args: any[]) {
-            window.dataLayer.push(arguments);
-        };
-        /*eslint-enable */
-        gtag("js", new Date());
-        gtag("config", "G-L7WEXVQCR9", {send_page_view: false});
-        const para = {
-            version: Constants.SIYUAN_VERSION,
-            container: window.siyuan.config.system.container,
-            os: window.siyuan.config.system.os,
-            osPlatform: window.siyuan.config.system.osPlatform,
-            isLoggedIn: false,
-            subscriptionStatus: -1,
-            subscriptionPlan: -1,
-            subscriptionType: -1,
-            oneTimePayStatus: -1,
-            syncEnabled: false,
-            syncProvider: -1,
-            cTreeCount: window.siyuan.config.stat.cTreeCount,
-            cBlockCount: window.siyuan.config.stat.cBlockCount,
-            cDataSize: window.siyuan.config.stat.cDataSize,
-            cAssetsSize: window.siyuan.config.stat.cAssetsSize,
-        };
-        if (window.siyuan.user) {
-            para.isLoggedIn = true;
-            para.subscriptionStatus = window.siyuan.user.userSiYuanSubscriptionStatus;
-            para.subscriptionPlan = window.siyuan.user.userSiYuanSubscriptionPlan;
-            para.subscriptionType = window.siyuan.user.userSiYuanSubscriptionType;
-            para.oneTimePayStatus = window.siyuan.user.userSiYuanOneTimePayStatus;
+export const setInlineStyle = async (set = true, servePath = "../../../", exportHTML = "") => {
+    const allowCustomAppearance = getHostCapabilities().customAppearance;
+    const globalFonts = allowCustomAppearance ? window.siyuan.config.appearance.globalFontFamilies || [] : [];
+    const editorFonts = allowCustomAppearance ? window.siyuan.config.editor.fontFamilies || [] : [];
+    const codeFonts = allowCustomAppearance ? window.siyuan.config.editor.codeFontFamilies || [] : [];
+    let inlineStylesCSS = "";
+    if (allowCustomAppearance) {
+        try {
+            const inlineStyles = await loadInlineStyles();
+            inlineStylesCSS = getInlineStylesCSS(inlineStyles);
+        } catch (error) {
+            console.error("load inline styles error: " + error);
+            inlineStylesCSS = getInlineStylesCSS();
         }
-        if (window.siyuan.config.sync) {
-            para.syncEnabled = window.siyuan.config.sync.enabled;
-            para.syncProvider = window.siyuan.config.sync.provider;
-        }
-        gtag("event", Constants.ANALYTICS_EVT_ON_GET_CONFIG, para);
     }
-};
-
-export const setInlineStyle = (set = true) => {
-    const height = Math.floor(window.siyuan.config.editor.fontSize * 1.625);
-    let style = `.b3-typography, .protyle-wysiwyg, .protyle-title {font-size:${window.siyuan.config.editor.fontSize}px !important}
+    if (set && allowCustomAppearance) {
+        await ensureSelectedCustomFonts([...globalFonts, ...editorFonts, ...codeFonts]);
+    }
+    const emojiPlatform = isMac() || isIPad() || isIPhone() ? "apple" : await isWin11() ? "windows11" :
+        resolvePlatformClass() === "body--windows" ? "windows" : "other";
+    let style = getEmojiFontStyle(emojiPlatform, servePath);
+    style += getGlobalFontStyle(globalFonts);
+    if (!set) {
+        style += "\n" + await getExportCustomFontStyle([...globalFonts, ...editorFonts, ...codeFonts],
+            allowCustomAppearance ? exportHTML : "");
+    }
+    const editorFontFamilies = editorFonts.map((font) => CSS.escape(font.family)).join(", ");
+    const editorFontWeight = editorFonts[0]?.weight;
+    const codeFontFamilies = codeFonts.map((font) => CSS.escape(font.family)).join(", ");
+    const codeFontFamily = codeFontFamilies ?
+        `var(--b3-font-family-emoji-reset), ${codeFontFamilies}, var(--b3-font-family-code)` :
+        "var(--b3-font-family-code)";
+    const codeFontWeight = codeFonts[0]?.weight || 400;
+    style += `\n:root { --b3-font-size-editor: ${window.siyuan.config.editor.fontSize}px; --b3-font-family-editor: ${editorFontFamilies || "var(--b3-font-family-protyle)"}; --b3-font-family-editor-code: ${codeFontFamily}; --b3-font-weight-editor-code: ${codeFontWeight}; --b3-database-attr-columns: ${window.siyuan.config.editor.databaseAttrLayout === 0 ? 1 : 2}; --b3-database-attr-column-flow: ${window.siyuan.config.editor.databaseAttrLayout === 2 ? 1 : 0} }
 .b3-typography code:not(.hljs), .protyle-wysiwyg span[data-type~=code] { font-variant-ligatures: ${window.siyuan.config.editor.codeLigatures ? "normal" : "none"} }
-.li > .protyle-action {height:${height + 8}px;line-height: ${height + 8}px}
-.protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h1, .protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h2, .protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h3, .protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h4, .protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h5, .protyle-wysiwyg [data-node-id].li > .protyle-action ~ .h6 {line-height:${height + 8}px;}
-.protyle-wysiwyg [data-node-id].li > .protyle-action:after {height: ${window.siyuan.config.editor.fontSize}px;width: ${window.siyuan.config.editor.fontSize}px;margin:-${window.siyuan.config.editor.fontSize / 2}px 0 0 -${window.siyuan.config.editor.fontSize / 2}px}
-.protyle-wysiwyg [data-node-id].li > .protyle-action svg {height: ${Math.max(14, window.siyuan.config.editor.fontSize - 8)}px}
-.protyle-wysiwyg [data-node-id].li:before {height: calc(100% - ${height + 8}px);top:${(height + 8)}px}
-.protyle-wysiwyg [data-node-id] [spellcheck] {min-height:${height}px;}
-.protyle-wysiwyg [data-node-id] {${window.siyuan.config.editor.rtl ? " direction: rtl;" : ""}${window.siyuan.config.editor.justify ? " text-align: justify;" : ""}}
-.protyle-wysiwyg .li {min-height:${height + 8}px}
-.protyle-gutters button svg {height:${height}px}`;
-    if (window.siyuan.config.editor.fontFamily) {
-        style += `\n.b3-typography:not(.b3-typography--default), .protyle-wysiwyg, .protyle-title {font-family: "${window.siyuan.config.editor.fontFamily}", var(--b3-font-family-protyle)}`;
+.b3-typography:not(.b3-typography--default) code:not(.hljs), .protyle-wysiwyg span[data-type~=code] { font-family: var(--b3-font-family-editor-code) }
+.b3-typography:where(:not(.b3-typography--default)) :where(code:not(.hljs)), .protyle-wysiwyg :where(span[data-type~=code]) { font-weight: var(--b3-font-weight-editor-code) }
+.b3-typography :where(strong code:not(.hljs)) { font-weight: inherit }${window.siyuan.config.editor.justify ? "\n.protyle-wysiwyg [data-node-id] { text-align: justify }" : ""}`;
+    if (editorFontFamilies) {
+        style += `\n.b3-typography:not(.b3-typography--default), .protyle-wysiwyg, .protyle-title {${editorFontWeight ? `font-weight: ${editorFontWeight};` : ""}font-family: var(--b3-font-family-emoji-reset), var(--b3-font-family-editor), var(--b3-font-family)}`;
+    }
+    const backlinkFontSize = window.siyuan.config.editor.backlinkFontSize;
+    if (set && backlinkFontSize > 0) {
+        style += `\n${BACKLINK_EDITOR_SELECTOR} { --b3-font-size-editor: ${backlinkFontSize}px }
+${BACKLINK_EDITOR_SELECTOR} > .protyle-content > .protyle-wysiwyg { font-size: var(--b3-font-size-editor) }`;
     }
     // pad 端菜单移除显示，如工作空间
     if ("ontouchend" in document) {
         style += "\n.b3-menu .b3-menu__action {opacity: 0.68;}";
     }
+    style += inlineStylesCSS ? "\n" + inlineStylesCSS : "";
     if (set) {
         const siyuanStyle = document.getElementById("siyuanStyle");
         if (siyuanStyle) {
             siyuanStyle.innerHTML = style;
         } else {
-            document.querySelector("#pluginsStyle").insertAdjacentHTML("beforebegin", `<style id="siyuanStyle">${style}</style>`);
+            const pluginsStyle = document.getElementById("pluginsStyle");
+            if (pluginsStyle) {
+                pluginsStyle.insertAdjacentHTML("beforebegin", `<style id="siyuanStyle">${style}</style>`);
+            } else {
+                document.head.insertAdjacentHTML("beforeend", `<style id="siyuanStyle">${style}</style>`);
+            }
         }
     }
     return style;
 };
 
-export const setCodeTheme = (cdn = Constants.PROTYLE_CDN) => {
-    const protyleHljsStyle = document.getElementById("protyleHljsStyle") as HTMLLinkElement;
-    let css;
-    if (window.siyuan.config.appearance.mode === 0) {
-        css = window.siyuan.config.appearance.codeBlockThemeLight;
-        if (!Constants.SIYUAN_CONFIG_APPEARANCE_LIGHT_CODE.includes(css)) {
-            css = "default";
-        }
-    } else {
-        css = window.siyuan.config.appearance.codeBlockThemeDark;
-        if (!Constants.SIYUAN_CONFIG_APPEARANCE_DARK_CODE.includes(css)) {
-            css = "github-dark";
-        }
+export const reloadInlineStyles = async () => {
+    if (!getHostCapabilities().customAppearance) {
+        return;
     }
-    const href = `${cdn}/js/highlight.js/styles/${css}.min.css?v=11.5.0`;
-    if (!protyleHljsStyle) {
-        addStyle(href, "protyleHljsStyle");
-    } else if (!protyleHljsStyle.href.includes(href)) {
-        protyleHljsStyle.remove();
-        addStyle(href, "protyleHljsStyle");
+    try {
+        await loadInlineStyles(true);
+    } catch (error) {
+        console.error("reload inline styles error: " + error);
     }
+    await setInlineStyle();
 };
 
 export const setMode = (modeElementValue: number) => {
     /// #if !MOBILE
-    fetchPost("/api/setting/setAppearance", Object.assign({}, window.siyuan.config.appearance, {
-        mode: modeElementValue === 2 ? window.siyuan.config.appearance.mode : modeElementValue,
-        modeOS: modeElementValue === 2,
-    }), async response => {
-        if (window.siyuan.config.appearance.themeJS) {
-            if (window.destroyTheme) {
-                try {
-                    await window.destroyTheme();
-                    window.destroyTheme = undefined;
-                } catch (e) {
-                    console.error("destroyTheme error: " + e);
-                }
-            } else {
-                if (!response.data.modeOS && (
-                    response.data.mode !== window.siyuan.config.appearance.mode ||
-                    window.siyuan.config.appearance.themeLight !== response.data.themeLight ||
-                    window.siyuan.config.appearance.themeDark !== response.data.themeDark
-                )) {
-                    exportLayout({
-                        cb() {
-                            window.location.reload();
-                        },
-                        errorExit: false,
-                    });
-                    return;
-                }
-                const OSTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-                if (response.data.modeOS && (
-                    (response.data.mode === 1 && OSTheme === "light") || (response.data.mode === 0 && OSTheme === "dark")
-                )) {
-                    exportLayout({
-                        cb() {
-                            window.location.reload();
-                        },
-                        errorExit: false,
-                    });
-                    return;
-                }
-            }
+    let mode = modeElementValue;
+    if (modeElementValue === 2) {
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            mode = 1;
+        } else {
+            mode = 0;
         }
-        appearance.onSetappearance(response.data);
+    }
+    configApi.set("appearance", {
+        mode,
+        modeOS: modeElementValue === 2,
     });
     /// #endif
 };
 
-const rgba2hex = (rgba: string) => {
-    if (rgba.startsWith("#")) {
-        return rgba;
-    }
-    let a: any;
-    const rgb: any = rgba.replace(/\s/g, "").match(/^rgba?\((\d+),(\d+),(\d+),?([^,\s)]+)?/i);
-    const alpha = (rgb && rgb[4] || "").trim();
-    let hex = rgb ?
-        (rgb[1] | 1 << 8).toString(16).slice(1) +
-        (rgb[2] | 1 << 8).toString(16).slice(1) +
-        (rgb[3] | 1 << 8).toString(16).slice(1) : rgba;
+const padHex = (n: number) => (n | 256).toString(16).slice(1);
 
-    if (alpha !== "") {
-        a = alpha;
-    } else {
-        a = 0o1;
+const rgbaToHex = (rgba: string) => {
+    const rgb = rgba.replace(/\s/g, "").match(/^rgba?\((\d+),(\d+),(\d+)(?:,([^)]+))?\)$/i);
+    if (!rgb) {
+        return "";
     }
-    a = ((a * 255) | 1 << 8).toString(16).slice(1);
-    hex = hex + a;
-    return hex;
+    const alpha = rgb[4] !== undefined ? parseFloat(rgb[4]) : 1;
+    if (alpha === 0) {
+        return "";
+    }
+    return "#" +
+        padHex(parseInt(rgb[1], 10)) +
+        padHex(parseInt(rgb[2], 10)) +
+        padHex(parseInt(rgb[3], 10)) +
+        padHex(Math.round(alpha * 255));
+};
+
+const cssVarToRgba = (varName: string) => {
+    const probe = document.createElement("div");
+    probe.style.display = "none";
+    probe.style.backgroundColor = `var(${varName})`;
+    document.documentElement.appendChild(probe);
+    const rgba = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return rgba;
+};
+
+export const getThemeColor = (varName: string, fallback: string) => {
+    return rgbaToHex(cssVarToRgba(varName)).slice(0, 7) || fallback;
+};
+
+const isNativePhoneDesktop = () => {
+    if (getFrontend() !== "desktop") {
+        return false;
+    }
+    if (isInIOS()) {
+        return isIPhone();
+    }
+    if (isInHarmony()) {
+        return /\(\s*Phone\s*;/i.test(navigator.userAgent);
+    }
+    return Boolean(isInAndroid() && /\bMobile\b/i.test(navigator.userAgent));
+};
+
+const getPhoneWindowEdgeColor = (fallback: string) => {
+    const color = cssVarToRgba("--b3-body-background");
+    const hex = rgbaToHex(color);
+    if (hex) {
+        return hex.endsWith("ff") ? hex : fallback;
+    }
+    // 自定义主题可能使用非 rgb() 色值；原生桥接只接收 sRGB 的 #RRGGBBAA。
+    if (typeof CSS !== "undefined" && CSS.supports("color", color)) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d");
+        if (context) {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+            if (a === 255) {
+                return "#" + padHex(r) + padHex(g) + padHex(b) + "ff";
+            }
+        }
+    }
+    return fallback;
 };
 
 const updateMobileTheme = (OSTheme: string) => {
-    if (isInIOS() || isInAndroid()) {
+    if (isInMobileApp()) {
         setTimeout(() => {
-            const backgroundColor = rgba2hex(getComputedStyle(document.body).getPropertyValue("--b3-theme-background").trim());
             let mode = window.siyuan.config.appearance.mode;
             if (window.siyuan.config.appearance.modeOS) {
                 if (OSTheme === "dark") {
@@ -334,10 +525,27 @@ const updateMobileTheme = (OSTheme: string) => {
                     mode = 0;
                 }
             }
+            const fallback = mode === 0 ? "#ffffffff" : "#1e1e1eff";
+            const backgroundColor = rgbaToHex(cssVarToRgba("--b3-theme-background")) || fallback;
+            let systemBarColor = backgroundColor;
+            if (isNativePhoneDesktop()) {
+                const root = document.documentElement;
+                systemBarColor = getPhoneWindowEdgeColor(backgroundColor.endsWith("ff") ? backgroundColor : fallback);
+                root.style.setProperty("--b3-phone-window-edge-color", systemBarColor);
+                root.setAttribute("data-native-phone-desktop", "");
+            }
+            const loadingElement = document.getElementById("loading");
+            if (loadingElement) {
+                document.body.style.backgroundColor = backgroundColor;
+                loadingElement.querySelector<HTMLElement>(".b3-dialog__scrim")?.style.setProperty("background-color", backgroundColor);
+            }
+            // 统一传 #RRGGBBAA：iOS 按 #RRGGBBAA 解析，Android / Harmony 将 #RRGGBBAA 转为 #AARRGGBB
             if (isInIOS()) {
-                window.webkit.messageHandlers.changeStatusBar.postMessage((backgroundColor || (mode === 0 ? "#fff" : "#1e1e1e")) + " " + mode);
+                window.webkit.messageHandlers.changeStatusBar.postMessage(systemBarColor + " " + mode);
             } else if (isInAndroid()) {
-                window.JSAndroid.changeStatusBarColor(backgroundColor, mode);
+                window.JSAndroid.changeStatusBarColor(systemBarColor, mode);
+            } else if (isInHarmony()) {
+                window.JSHarmony.changeStatusBarColor(systemBarColor, mode);
             }
         }, 500); // 移动端需要加载完才可以获取到颜色
     }
@@ -350,4 +558,55 @@ export const getThemeMode = () => {
     } else {
         return window.siyuan.config.appearance.mode === 0 ? "light" : "dark";
     }
+};
+
+export const setBodyHighlight = (gradient = window.siyuan.config.appearance.bodyGradient) => {
+    const image = getBodyGradientImage(gradient, getThemeMode());
+    if (image) {
+        document.documentElement.style.setProperty("--b3-body-background-gradient", image);
+    } else {
+        document.documentElement.style.removeProperty("--b3-body-background-gradient");
+    }
+    const name = getWorkspaceName();
+    if (!name) {
+        return;
+    }
+
+    // 预定义颜色：赤橙黄绿青蓝紫（提高饱和度和亮度）
+    const colors = [
+        {h: 0, s: 85, l: 50},    // 赤 - 鲜艳红
+        {h: 30, s: 90, l: 52},   // 橙 - 亮橙色
+        {h: 50, s: 88, l: 50},   // 黄 - 金黄色
+        {h: 140, s: 80, l: 48},  // 绿 - 翠绿色
+        {h: 185, s: 85, l: 50},  // 青 - 亮青色
+        {h: 230, s: 82, l: 52},  // 蓝 - 宝蓝色
+        {h: 280, s: 85, l: 50},  // 紫 - 亮紫色
+    ];
+
+    let hue, saturation, lightness;
+
+    if (name === "SiYuan") {
+        // SiYuan 专用：更艳丽的紫色
+        hue = 280;
+        saturation = 85;
+        lightness = 48;
+    } else {
+        // 根据工作空间名生成稳定的索引
+        let hash = 0;
+        for (let i = 0; i < name.length; i++) {
+            hash = (hash << 5) - hash + name.charCodeAt(i);
+            hash |= 0;
+        }
+
+        const index = Math.abs(hash) % colors.length;
+        const color = colors[index];
+        hue = color.h;
+        saturation = color.s;
+        lightness = color.l;
+    }
+
+    document.documentElement.style.setProperty(
+        "--b3-body-background-hl",
+        `${hue}, ${saturation}%, ${lightness}%`
+    );
 };

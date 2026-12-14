@@ -1,11 +1,12 @@
 {
 	"ID": "20211226123101-qjw03ab",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
-		"updated": "20230820184228"
+		"type": "doc",
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123118-0v3r4kb",
-				"updated": "20211226005327"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -28,46 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-jglr3dm",
-				"updated": "20211228141612"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具是思源Kernel伺服的靜態網頁，它通過 API 存取資料，通過 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\u0026lt;iframe\u0026gt;"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 進行渲染展現。"
-				}
-			]
-		},
-		{
-			"ID": "20230512195228-movvk6h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512195228-movvk6h",
-				"updated": "20230512195243"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "相較於"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506211210-1roopyo",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "插件"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "而言，小工具是一種內容塊，遵循塊的索引和渲染規則，小工具主要面向內容塊擴展，不面向程序功能擴展。"
+					"Data": "小工具可以插入筆記，插入後會以區塊顯示。小工具可透過 API 讀取或修改資料。"
 				}
 			]
 		},
@@ -77,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123118-fqy6ibk",
-				"updated": "20211226005327"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -91,31 +58,135 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-4dtjsok",
-				"updated": "20230506210742"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具通過小工具集市安裝，安裝後小工具將被放置到 "
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "小工具"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中安裝小工具，然後在空段落輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/widgets/"
+					"TextMarkTextContent": "/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 文件夾下。在編輯器中使用斜桿菜單觸發調用搜索，選擇需要的小工具後就會以小工具塊的形式插入到文檔中。"
+					"Data": "，搜尋並選擇小工具。"
+				}
+			]
+		},
+		{
+			"ID": "20261002002136-0dv9g8q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002002136-0dv9g8q",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖曳小工具邊緣或右下角可調整大小。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-iz1jqhg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-iz1jqhg",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開發參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-hmnp9a6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-hmnp9a6",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "小工具安裝在工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/widgets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目錄下。思源核心提供小工具檔案，編輯器透過 iframe 顯示小工具。"
+				}
+			]
+		},
+		{
+			"ID": "20230512195228-movvk6h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230512195228-movvk6h",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要為思源新增選單指令或側欄面板，請參閱《"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506211210-1roopyo",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外掛"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》。"
 				}
 			]
 		},
 		{
 			"ID": "20211226123118-9luabq8",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226123118-9luabq8",
-				"updated": "20221114173622"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -129,7 +200,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221114173603-zms87ks",
-				"updated": "20230820184228"
+				"updated": "20260809232000"
 			},
 			"Children": [
 				{
@@ -139,7 +210,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://b3log.org/siyuan/community.html",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
 					"TextMarkTextContent": "社區集市倉庫"
 				},
 				{

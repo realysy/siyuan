@@ -1,13 +1,13 @@
 {
 	"ID": "20201121224345-rc27qvo",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f64f",
 		"id": "20201121224345-rc27qvo",
 		"title": "Acknowledgements",
 		"type": "doc",
-		"updated": "20230821234713"
+		"updated": "20261016202856"
 	},
 	"Children": [
 		{
@@ -20,7 +20,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The birth of SiYuan is inseparable from many open source projects and contributors, please refer to the project source code kernel/go.mod, app/package.json and project homepage."
+					"Data": "Thank you to everyone who contributes to SiYuan and the open source projects it uses. You can find them on the project homepage and in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "kernel/go.mod"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "app/package.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -29,12 +47,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230820175825-fvnif0x",
-				"updated": "20230820180114"
+				"updated": "20261016202856"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The growth of SiYuan is inseparable from user feedback and promotion, thank you for everyone's help to SiYuan ❤️"
+					"Data": "Thank you to everyone who suggests improvements, reports problems, and recommends SiYuan to friends. ❤️"
 				}
 			]
 		}

@@ -1,3 +1,8 @@
+import type {Protyle} from "../protyle";
+/// #if MOBILE
+import {getMobileSecondaryEditors} from "../mobile/util/secondaryEditors";
+/// #endif
+/// #if !MOBILE
 import {Layout} from "./index";
 import {Tab} from "./Tab";
 import {Editor} from "../editor";
@@ -10,12 +15,21 @@ import {Files} from "./dock/Files";
 import {Bookmark} from "./dock/Bookmark";
 import {Tag} from "./dock/Tag";
 import {Custom} from "./dock/Custom";
-import {Protyle} from "../protyle";
 import {Wnd} from "./Wnd";
+/// #endif
 
 export const getAllEditor = () => {
-    const models = getAllModels();
     const editors: Protyle[] = [];
+    /// #if MOBILE
+    if (window.siyuan.mobile.editor) {
+        editors.push(window.siyuan.mobile.editor);
+    }
+    if (window.siyuan.mobile.popEditor) {
+        editors.push(window.siyuan.mobile.popEditor);
+    }
+    editors.push(...getMobileSecondaryEditors());
+    /// #else
+    const models = getAllModels();
     models.editor.forEach(item => {
         editors.push(item.editor);
     });
@@ -24,9 +38,9 @@ export const getAllEditor = () => {
         editors.push(item.editors.unRefEdit);
     });
     models.custom.forEach(item => {
-        if (item.data?.editor instanceof Protyle) {
-            editors.push(item.data.editor);
-        }
+        item.editors?.forEach(eItem => {
+            editors.push(eItem);
+        });
     });
     models.backlink.forEach(item => {
         item.editors.forEach(editorItem => {
@@ -45,6 +59,7 @@ export const getAllEditor = () => {
             editors.push(editorItem);
         });
     });
+    /// #endif
     return editors;
 };
 
@@ -62,6 +77,7 @@ export const getAllModels = () => {
         tag: [],
         custom: [],
     };
+    /// #if !MOBILE
     const getTabs = (layout: Layout) => {
         for (let i = 0; i < layout.children.length; i++) {
             const item = layout.children[i];
@@ -69,6 +85,9 @@ export const getAllModels = () => {
                 const model = item.model;
                 if (model instanceof Editor) {
                     models.editor.push(model);
+                    if (model.backlink) {
+                        models.backlink.push(model.backlink);
+                    }
                 } else if (model instanceof Graph) {
                     models.graph.push(model);
                 } else if (model instanceof Outline) {
@@ -97,10 +116,12 @@ export const getAllModels = () => {
     if (window.siyuan.layout.layout) {
         getTabs(window.siyuan.layout.layout);
     }
+    /// #endif
     return models;
 };
 
 export const getAllWnds = (layout: Layout, wnds: Wnd[]) => {
+    /// #if !MOBILE
     for (let i = 0; i < layout.children.length; i++) {
         const item = layout.children[i];
         if (item instanceof Wnd) {
@@ -109,17 +130,56 @@ export const getAllWnds = (layout: Layout, wnds: Wnd[]) => {
             getAllWnds(item, wnds);
         }
     }
+    /// #endif
 };
 
-export const getAllTabs = () => {
+export const getAllTabs = (type?: TTab | string) => {
     const tabs: Tab[] = [];
+    /// #if !MOBILE
     const getTabs = (layout: Layout) => {
         for (let i = 0; i < layout.children.length; i++) {
             const item = layout.children[i];
-            if (item instanceof Tab) {
-                tabs.push(item);
-            } else {
+            if (!(item instanceof Tab)) {
                 getTabs(item as Layout);
+                continue;
+            }
+            if (!type) {
+                tabs.push(item);
+                continue;
+            }
+            const model = item.model;
+            if (model) {
+                if (model instanceof Search && type === "Search") {
+                    tabs.push(item);
+                } else if (model instanceof Asset && type === "Asset") {
+                    tabs.push(item);
+                } else if (model instanceof Editor && type === "Editor") {
+                    tabs.push(item);
+                } else if (model instanceof Graph && type === "Graph") {
+                    tabs.push(item);
+                } else if (model instanceof Backlink && type === "Backlink") {
+                    tabs.push(item);
+                } else if (model instanceof Outline && type === "Outline") {
+                    tabs.push(item);
+                } else if (model instanceof Custom && model.type === type) {
+                    tabs.push(item);
+                }
+                continue;
+            }
+            const initData = item.headElement?.getAttribute("data-initdata");
+            if (!initData) {
+                continue;
+            }
+            try {
+                const initObj = JSON.parse(initData) as ILayoutJSON;
+                if (
+                    (initObj.instance === "Custom" && initObj.customModelType === type) ||
+                    initObj.instance === type
+                ) {
+                    tabs.push(item);
+                }
+            } catch (e) {
+                console.log(`getAllTabs(${type}) error:`, e);
             }
         }
     };
@@ -127,11 +187,13 @@ export const getAllTabs = () => {
     if (window.siyuan.layout.centerLayout) {
         getTabs(window.siyuan.layout.centerLayout);
     }
+    /// #endif
     return tabs;
 };
 
 export const getAllDocks = () => {
     const docks: Config.IUILayoutDockTab[] = [];
+    /// #if !MOBILE
     window.siyuan.config.uiLayout.left.data.forEach((item) => {
         item.forEach((dock) => {
             docks.push(dock);
@@ -147,5 +209,6 @@ export const getAllDocks = () => {
             docks.push(dock);
         });
     });
+    /// #endif
     return docks;
 };

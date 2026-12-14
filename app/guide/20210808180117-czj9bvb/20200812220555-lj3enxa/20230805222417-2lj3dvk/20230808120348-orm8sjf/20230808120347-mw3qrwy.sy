@@ -1,11 +1,12 @@
 {
 	"ID": "20230808120347-mw3qrwy",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230808120347-mw3qrwy",
 		"title": "资源文件图床",
-		"updated": "20220408192950"
+		"type": "doc",
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -18,7 +19,104 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源提供了云端图床服务，主要用于将文档带资源文件复制到微信公众号、知乎和语雀等平台，这些平台的编辑器在粘贴时会自动拉取资源文件到它们的平台上。"
+					"Data": "想把带图片的笔记发布到微信公众号、知乎或语雀，可以先把资源文件上传到图床。粘贴文档时，平台的编辑器会从图床获取这些文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-skg51j8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-skg51j8",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只上传可以对外分享的文件。图床不提供加密备份，删除图床上的文件也无法撤回其他平台已保存的副本。"
+				}
+			]
+		},
+		{
+			"ID": "20230808120347-54p3fg5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20230808120347-54p3fg5",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20230808120347-j8xikmg",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230808120347-j8xikmg",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20230808120347-0u9rmi0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230808120347-0u9rmi0",
+						"updated": "20211127232738"
+					},
+					"Children": [
+						{
+							"ID": "20230808120347-0x7k640",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230808120347-0x7k640",
+								"updated": "20211127232738"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "图床域名可能变更，请勿把图床地址直接用作长期外链"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230808120347-6bsbk9l",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230808120347-6bsbk9l",
+						"updated": "20211127232638"
+					},
+					"Children": [
+						{
+							"ID": "20230808120347-sv4tm4e",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230808120347-sv4tm4e",
+								"updated": "20211127232638"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "请勿上传违法违规或敏感文件。上传的文件会由第三方服务审核。违规上传会导致账号被永久封禁，上传者还需承担相应的法律责任"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -28,7 +126,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-soszgko",
-				"updated": "20210721154746"
+				"updated": "20250115151416"
 			},
 			"Children": [
 				{
@@ -45,7 +143,7 @@
 			},
 			"Properties": {
 				"id": "20230808120347-7xqohup",
-				"updated": "20220317224624"
+				"updated": "20250115151416"
 			},
 			"Children": [
 				{
@@ -59,7 +157,7 @@
 					},
 					"Properties": {
 						"id": "20230808120347-x7ay8gk",
-						"updated": "20220317224624"
+						"updated": "20250115151416"
 					},
 					"Children": [
 						{
@@ -67,26 +165,26 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120347-syf4oz0",
-								"updated": "20220317224624"
+								"updated": "20250115151416"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文档右上角 "
+									"Data": "在文档右上角的 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "..."
+									"TextMarkTextContent": "︙"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 更多菜单中选择 "
+									"Data": " 菜单中选择 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "上传资源文件到云端图床"
+									"TextMarkTextContent": "上传资源文件到图床"
 								}
 							]
 						}
@@ -114,18 +212,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "模式切换"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " 中选择 "
+									"Data": "在同一个菜单中选择 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出预览"
+									"TextMarkTextContent": "切换为导出预览模式"
 								}
 							]
 						}
@@ -154,7 +247,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击 "
+									"Data": "选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -178,36 +271,10 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "复制到语雀"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-ksmk08n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20230808120347-ksmk08n",
-						"updated": "20210721155054"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-s1drfow",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-s1drfow",
-								"updated": "20210721155054"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "到目标平台编辑器上粘贴"
+									"Data": "，再粘贴到对应平台的编辑器里"
 								}
 							]
 						}
@@ -225,7 +292,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要删除云端图床中的资源文件，请到 "
+					"Data": "可以在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -235,90 +302,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 操作。删除后该文件占用的云端存储空间会立即释放，但是 CDN 缓存清理可能无法及时生效，这会导致该文件 URL 依然可以访问，直到 CDN 缓存 30 天以后自动过期。"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-54p3fg5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120347-54p3fg5",
-				"updated": "20211127232947"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-j8xikmg",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230808120347-j8xikmg",
-				"updated": "20211127232738"
-			},
-			"Children": [
-				{
-					"ID": "20230808120347-0u9rmi0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-0u9rmi0",
-						"updated": "20211127232738"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-0x7k640",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-0x7k640",
-								"updated": "20211127232738"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "请勿直接在其他平台使用云端图床提供的外链地址，这个地址不稳定，可能会因为换域名而影响可用性"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-6bsbk9l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-6bsbk9l",
-						"updated": "20211127232638"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-sv4tm4e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-sv4tm4e",
-								"updated": "20211127232638"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "请勿上传违法违规或敏感资源文件，上传的资源文件会通过第三方提供的服务进行审核（色情、暴恐、敏感人物等）。如果发现使用者上传违规资源文件，使用者账号会被永久封禁，并承担相应的法律责任"
-								}
-							]
-						}
-					]
+					"Data": "删除文件。空间会立即释放，但原链接可能仍能访问，直到 CDN 缓存在 30 天后过期。"
 				}
 			]
 		}

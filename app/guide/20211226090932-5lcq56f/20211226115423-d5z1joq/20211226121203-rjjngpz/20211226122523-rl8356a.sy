@@ -1,11 +1,12 @@
 {
 	"ID": "20211226122523-rl8356a",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226122523-rl8356a",
 		"title": "在瀏覽器上使用",
-		"updated": "20221025093344"
+		"type": "doc",
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122545-a65v8e1",
-				"updated": "20211225220755"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -24,11 +25,114 @@
 			]
 		},
 		{
+			"ID": "20261128145745-8cs8vw3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-8cs8vw3",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在本機瀏覽器開啟"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20221025093315-nlguzfi",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025093315-nlguzfi",
-				"updated": "20221025093344"
+				"updated": "20261016112115"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在思源中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鑑權"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在瀏覽器上使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "打開瀏覽器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。請保留瀏覽器開啟的完整地址，包括連接埠號。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-5uu2ma2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-5uu2ma2",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "瀏覽器和應用開啟的是同一個工作空間。使用瀏覽器時，請保持核心執行。關閉網頁不會停止核心。"
+				}
+			]
+		},
+		{
+			"ID": "20211226122545-lsv6dhu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226122545-lsv6dhu",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鎖屏密碼"
+				}
+			]
+		},
+		{
+			"ID": "20211226122545-psqbx03",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122545-psqbx03",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -38,38 +142,146 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設置"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "關於"
+					"TextMarkTextContent": "鑑權"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在瀏覽器上使用"
+					"TextMarkTextContent": "登入與權杖"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打開瀏覽器"
+					"TextMarkTextContent": "鎖屏密碼"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 後就可以直接在瀏覽器上使用了，如果需要在區域網內使用，將 "
+					"Data": " 中設定鎖屏密碼。留空表示不啟用密碼登入；一般的非本機存取仍需要密碼或有效的 OIDC 設定。請先完成鑑權設定，再將核心開放給其他裝置。變更鎖屏密碼會中斷仍依賴舊密碼的連線。鎖屏或登出會讓目前的登入工作階段失效，共用該工作階段的其他視窗也需要重新登入。"
+				}
+			]
+		},
+		{
+			"ID": "20261117222105-sjbmejl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261117222105-sjbmejl",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "跟隨系統鎖屏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 僅支援 Windows 和 macOS。Linux 請在鎖定系統前，透過工作空間選單中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鎖定畫面"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 手動鎖定思源。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-x29fumo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-x29fumo",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一區域網路的另一台裝置開啟"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20221025093315-v89zg6i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221025093315-v89zg6i",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一區域網路的其他裝置存取前，先設定鎖屏密碼或有效的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190001-oidctw1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鑑權"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "網路伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，並在應用退出後重新開啟思源。然後將位址中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -78,23 +290,24 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 換成區域網 IP 地址即可。"
+					"Data": " 替換為核心所在電腦的區域網路 IP，保留顯示的連接埠，並在防火牆中允許該連接埠。"
 				}
 			]
 		},
 		{
-			"ID": "20221025093315-v89zg6i",
-			"Type": "NodeParagraph",
+			"ID": "20261128145745-etskdj0",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20221025093315-v89zg6i",
-				"updated": "20221025093315"
+				"id": "20261128145745-etskdj0",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "除了本地區域網使用，通過以下兩個方法可以實現公網使用："
+					"Data": "公網部署與桌面用戶端"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20211226122545-nuvz7sx",
@@ -127,7 +340,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "通過“內網穿透”技術將本地Kernel服務發布在公網上（較為麻煩且不穩定，不推薦）"
+									"Data": "透過內網穿透存取本機的思源。連線可能不穩定，不建議長期使用"
 								}
 							]
 						}
@@ -171,7 +384,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在著手前，請從了解"
+					"Data": "部署前，建議先瞭解"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -181,31 +394,110 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "開始。"
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20211226122545-lsv6dhu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260903150000-c65oi4q",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226122545-lsv6dhu",
-				"updated": "20211226011452"
+				"id": "20260903150000-c65oi4q",
+				"updated": "20260903150000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鑒權密碼"
+					"Data": "如需使用桌面端連線至遠端內核，請參閱 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-3qa6edk",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "連線至遠端內核"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20211226122545-psqbx03",
+			"ID": "20260804120201-oidclog",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260804120201-oidclog",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "OIDC 登入"
+				}
+			]
+		},
+		{
+			"ID": "20260804190501-oidcrf2",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226122545-psqbx03",
-				"updated": "20211228125029"
+				"id": "20260804190501-oidcrf2",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定登入和排查問題的方法見《"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190001-oidctw1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-ypdvi74",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-ypdvi74",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：鎖定畫面桌布"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-0dyhgkq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-0dyhgkq",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌布儲存在目前工作空間，不參與筆記同步，也不包含在設定匯出中。登入前任何能夠存取驗證頁面的人都能看到這張圖片，請勿選擇含敏感資訊的圖片。"
+				}
+			]
+		},
+		{
+			"ID": "20261022093855-oc11gow",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-oc11gow",
+				"updated": "20261024161816"
 			},
 			"Children": [
 				{
@@ -215,7 +507,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設置"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
@@ -224,11 +516,66 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "關於"
+					"TextMarkTextContent": "鑑權"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可配置瀏覽器存取鑒權密碼，留空表示不啟用鑒權。這在開放網絡（比如辦公場所和公網）會比較有用，只有鑒權通過後才能進入工作空間。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登入與權杖"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鎖定畫面桌布"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中上傳一張 JPEG、PNG 或 WebP 圖片（最大 10 MiB、1600 萬像素），即可自訂啟動及鎖定後的驗證頁面背景。也可點擊「內建」，從分類圖庫中選擇一張封面圖。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-8xazzbt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-8xazzbt",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定密碼或啟用 OIDC 登入後顯示桌布設定項目。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-dwepj9w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-dwepj9w",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "登入面板顯示後，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 返回桌布與時間，已輸入的密碼及驗證碼會保留。"
 				}
 			]
 		}

@@ -1,11 +1,12 @@
 {
 	"ID": "20240119211017-1vbbt95",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20240119211017-1vbbt95",
 		"title": "Ignore indexing",
-		"updated": "20240202105426"
+		"type": "doc",
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-qomzc0b",
-				"updated": "20240119211037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211037-r5fn0e2",
-				"updated": "20240119211045"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignore indexing means not indexing document data into the database, making the data completely unsearchable and reducing database size."
+					"Data": "Exclude documents from the index if you want to keep them in the notebook and have no need to search them. If you only want to hide certain search results, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119212048-0huuevw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Ignore search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -43,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-cjq7aer",
-				"updated": "20240119211121"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -62,7 +74,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manually create or edit the "
+					"Data": "Create or edit the text file "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -71,7 +83,33 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ text file on the file system, where each line serves as an ignore path and supports gitignore syntax. For example:"
+					"Data": ". Enter one path per line using gitignore syntax. Replace the notebook and document IDs in the examples with your own."
+				}
+			]
+		},
+		{
+			"ID": "20241001010953-34lxthr",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20241001010953-34lxthr",
+				"updated": "20241001010953"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
 				}
 			]
 		},
@@ -105,17 +143,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: Ignore indexing the 20200923234011-ieuun1p.sy document under the data/20210808180117-6v0mkxr notebook"
+									"Data": " excludes one document"
 								}
 							]
 						}
@@ -142,17 +176,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: Ignore indexing all documents under the data/20210808180117-6v0mkxr notebook"
+									"Data": " excludes every document in the notebook"
 								}
 							]
 						}
@@ -165,12 +195,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105425-d8fq0vu",
-				"updated": "20240202105426"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After the adjustment, you need to manually rebuild the index."
+					"Data": "After saving the file, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "App"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Maintenance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rebuild Index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To include a document in searches again, remove its rule, save the file, and rebuild the index."
 				}
 			]
 		}

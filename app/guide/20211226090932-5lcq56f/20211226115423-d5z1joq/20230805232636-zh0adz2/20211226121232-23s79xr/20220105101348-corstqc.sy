@@ -1,11 +1,12 @@
 {
 	"ID": "20220105101348-corstqc",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20220105101348-corstqc",
 		"title": "限制",
-		"updated": "20230808220451"
+		"type": "doc",
+		"updated": "20241010011131"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220105101409-es213ce",
-				"updated": "20230808220451"
+				"updated": "20241010011131"
 			},
 			"Children": [
 				{
@@ -39,11 +40,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最多支持保存 12 個"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "資料快照"
+									"Data": "雲端最多保留 12 個手動上傳的備份快照"
 								}
 							]
 						}
@@ -57,27 +54,21 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220105101409-0c3wlyv"
+						"id": "20220105101409-0c3wlyv",
+						"updated": "20220105101409"
 					},
 					"Children": [
 						{
 							"ID": "20220105101409-2awkety",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20220105101409-2awkety"
+								"id": "20220105101409-2awkety",
+								"updated": "20220105101409"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最多支持建立 7 個"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "雲端"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "同步目錄"
+									"Data": "最多支援建立 7 個雲端同步目錄"
 								}
 							]
 						}
@@ -91,36 +82,49 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220105101409-7pgt847"
+						"id": "20220105101409-7pgt847",
+						"updated": "20220105101409"
 					},
 					"Children": [
 						{
 							"ID": "20220105101409-7009hm1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20220105101409-7009hm1"
+								"id": "20220105101409-7009hm1",
+								"updated": "20220105101409"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "雲端"
-								},
+									"Data": "初始雲端空間為 8 GB"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20241010011126-lo7wzgl",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20241010011126-lo7wzgl",
+						"updated": "20241010011131"
+					},
+					"Children": [
+						{
+							"ID": "20241010011131-1bdnqa3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20241010011131-1bdnqa3",
+								"updated": "20241010011131"
+							},
+							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "存儲空間"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "初始化總大小為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "8G"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "雲端會自動清理超過 30 天且不再被引用的快照。最近一次同步的快照和手動標記並上傳的備份快照會保留"
 								}
 							]
 						}
@@ -148,15 +152,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "付費訂閱到期以後，"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "雲端"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "存儲會被徹底刪除"
+									"Data": "訂閱到期後，雲端資料會被徹底刪除。請提前下載需要保留的備份和按需下載的資源檔案"
 								}
 							]
 						},
@@ -191,7 +187,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "從到期前 15 天，每次打開軟體都會彈出到期提醒，到期 2 天后停止提醒"
+													"Data": "從到期前 15 天起，每次開啟思源都會看到提醒，到期 2 天後停止提醒"
 												}
 											]
 										}
@@ -219,7 +215,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "到期前 1 天，會推送一次簡訊提醒到賬號綁定的手機上"
+													"Data": "到期前 1 天，綁定的手機還會收到一次簡訊提醒"
 												}
 											]
 										}
@@ -247,7 +243,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "刪除雲端存儲不影響本地資料"
+													"Data": "已經儲存在裝置上的資料不受影響"
 												}
 											]
 										}

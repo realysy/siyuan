@@ -1,11 +1,12 @@
 {
 	"ID": "20230802114825-2jkkct7",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230802114825-2jkkct7",
 		"title": "Inbox",
-		"updated": "20230802115024"
+		"type": "doc",
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802114900-1zcvrjv",
-				"updated": "20230802115327"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,12 +29,109 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230802114900-tff1e21",
-				"updated": "20230802115024"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We can collect external data through the cloud inbox, and then obtain these data from the cloud through the inbox panel in SiYuan and send them to the notebook for further sorting."
+					"Data": "Save material you want to sort later to your cloud inbox. Back in SiYuan, choose a destination notebook or parent document for each item."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-pzgu6rl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-pzgu6rl",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Move collected content into notes"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-az5sa5n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-az5sa5n",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Inbox"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "). Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Move"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from an item’s menu and select a notebook or parent document. Each item becomes a new document. If a recent item is missing, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-yvtfp9w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-yvtfp9w",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To append the content to an open, editable document, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert into current document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Both actions remove the original item from the cloud inbox once the transfer succeeds."
 				}
 			]
 		},
@@ -43,12 +141,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802115337-7ehbupv",
-				"updated": "20230802115337"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Send items to your inbox"
 				}
 			]
 		},
@@ -57,12 +155,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230802114928-gcmnpw5",
-				"updated": "20230802115037"
+				"updated": "20240508010253"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Currently, the following methods are provided for data access."
+					"Data": "With a subscription, you can send items to your inbox through the API."
 				}
 			]
 		},
@@ -72,12 +170,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230802114913-l5bxvst",
-				"updated": "20230802114914"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "Send via the API"
 				}
 			]
 		},
@@ -149,7 +247,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Body"
+									"Data": "Example request body"
 								}
 							]
 						},
@@ -204,7 +302,17 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The authentication method is the HTTP request header "
+									"Data": "Get your API token from "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://liuyun.io/settings/account",
+									"TextMarkTextContent": "LiuYun - Settings - Account"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Set the HTTP "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -213,7 +321,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, the value is "
+									"Data": " header to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -222,13 +330,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ (note case and spaces), API Token can be found at "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io/settings/account",
-									"TextMarkTextContent": "LiuYun - Settings - Account"
+									"Data": ", preserving capitalization and spaces"
 								}
 							]
 						}
@@ -290,7 +392,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Frequency limit: Up to 128 inserts per 24 hours"
+									"Data": "Send up to 128 items per 24 hours"
 								}
 							]
 						}

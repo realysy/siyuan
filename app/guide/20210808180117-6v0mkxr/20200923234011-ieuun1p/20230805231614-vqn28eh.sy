@@ -1,28 +1,15 @@
 {
 	"ID": "20230805231614-vqn28eh",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f451",
 		"id": "20230805231614-vqn28eh",
 		"title": "Member's privileges",
-		"updated": "20230805231924"
+		"type": "doc",
+		"updated": "20261024161440"
 	},
 	"Children": [
-		{
-			"ID": "20230805231739-lefcwty",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805231739-lefcwty",
-				"updated": "20230805231739"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Membership privileges are divided into two parts:"
-				}
-			]
-		},
 		{
 			"ID": "20230805231739-xyiqizg",
 			"Type": "NodeList",
@@ -54,7 +41,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Annual subscription "
+									"Data": "An annual subscription to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -62,6 +49,10 @@
 									"TextMarkBlockRefID": "20210808180303-v9awwp0",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Cloud Services"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " includes the paid features for the term of the subscription"
 								}
 							]
 						}
@@ -89,32 +80,22 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "One-time payment "
+									"Data": "A one-time purchase of "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805231816-h1z9mpc",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Function Features"
+									"TextMarkTextContent": "paid features"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " excludes cloud services"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230805231739-8ld7004",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805231739-8ld7004",
-				"updated": "20230805231924"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "These two parts need to be purchased separately, and the annual subscription includes one-time payment features, that is, all function features can be used during the subscription period."
 				}
 			]
 		}

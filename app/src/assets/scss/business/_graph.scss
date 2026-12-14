@@ -1,7 +1,8 @@
+@use "../util/mixin";
+
 .graph {
   display: flex;
   flex-direction: column;
-  background-color: var(--b3-theme-surface);
   position: relative;
   overflow: hidden !important;
 
@@ -11,7 +12,7 @@
     padding: 0 16px 8px;
     background-color: var(--b3-theme-background);
     position: absolute;
-    top: 42px;
+    top: var(--b3-ui-panel-height, 42px);
     right: -200px;
     bottom: 0;
     overflow: auto;
@@ -40,13 +41,24 @@
   &__svg {
     position: relative;
     overflow: hidden !important;
+    touch-action: none;
+    user-select: none;
 
-    .vis-network {
-      outline: none;
+    .graph__canvas,
+    .graph__labels {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .vis-tooltip {
-      visibility: hidden;
+    .graph__labels {
+      pointer-events: none;
+    }
+
+    .graph__tooltip {
+      z-index: 1;
       pointer-events: none;
       position: absolute;
       border: 1px solid var(--b3-theme-surface-lighter);
@@ -55,25 +67,9 @@
       background-color: var(--b3-theme-surface);
       padding: 4px 8px;
       color: var(--b3-theme-on-surface);
-      max-width: 10vw;
-      word-break: break-all;
-    }
-  }
-
-  &__loading {
-    height: 8px;
-    background: var(--b3-theme-background);
-    position: absolute;
-    width: 80%;
-    left: 10%;
-    top: 50%;
-    z-index: 1;
-
-    div {
-      background: var(--b3-theme-primary);
-      width: 0;
-      height: 8px;
-      transition: var(--b3-transition);
+      max-width: min(320px, 50vw);
+      white-space: break-spaces;
+      @include mixin.text-clamp(3);
     }
   }
 }

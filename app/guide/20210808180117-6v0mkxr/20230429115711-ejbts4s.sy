@@ -1,12 +1,13 @@
 {
 	"ID": "20230429115711-ejbts4s",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f5c2",
 		"id": "20230429115711-ejbts4s",
 		"title": "Glossary",
-		"updated": "20230429120517"
+		"type": "doc",
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115740-9l80any",
-				"updated": "20230429115740"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,35 +30,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115740-yhr68al",
-				"updated": "20230429120220"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, some relatively complicated terminology is involved, which can be confusing. In this chapter, we will explain these terms one by one, hoping to help you better understand and use SiYuan."
-				}
-			]
-		},
-		{
-			"ID": "20230429115740-1d51yn2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429115740-1d51yn2",
-				"updated": "20230429120317"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Please "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​, when it comes to specific functions, the following content is mainly introduced on the desktop."
+					"Data": "This glossary explains terms used in the guide. Most examples use the desktop app."
 				}
 			]
 		},
@@ -67,7 +45,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115740-s72e6yy",
-				"updated": "20230429115745"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -82,7 +60,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115740-jegf4ou",
-				"updated": "20230429115801"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -96,26 +74,12 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429115740-fnmy34z",
-				"updated": "20230429115740"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429115740-21j01p3",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429115740-21j01p3",
-						"updated": "20230429115740"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Typically, a breadcrumb is an auxiliary element in application navigation, usually in a horizontal sequence at the top or below the top of the page. It shows the path of the user's current location, providing a convenient memory and sense of direction during the user's navigation. Breadcrumbs make it easier for users to navigate the site structure, quickly return to a previous page or a higher-level page, and reduce the chance of invalid clicks and getting lost. It can be used as part of user experience design to improve the usability and ease of use of the application."
-						}
-					]
 				}
 			]
 		},
@@ -129,7 +93,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, breadcrumbs refer to the block paths connected by right arrows at the top of the editor, which are used to navigate in the block structure. Each layer starts with a block icon, and the preview floating window can be opened by hovering the mouse."
+					"Data": "The path at the top of the editor shows the current block and its parents. Choose a level to go there, or hover over a block icon to preview it."
 				}
 			]
 		},
@@ -139,7 +103,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115740-nprcl4k",
-				"updated": "20230429115757"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -153,26 +117,12 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429115740-ewj59ik",
-				"updated": "20230429115740"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429115740-id1s5ff",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429115740-id1s5ff",
-						"updated": "20230429115740"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Typically, anchor text refers to the portion of text that is clicked on within a hyperlink, and it is usually blue. The anchor text can be connected with the URL address of the hyperlink. When the user clicks the anchor text, it will automatically jump to the corresponding webpage or file. Anchor text can be any word or phrase, but it should usually be associated with the content being linked, usually the title of the target jump content."
-						}
-					]
 				}
 			]
 		},
@@ -181,23 +131,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115740-5mp1ell",
-				"updated": "20230429120228"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, we have extended anchor text in the usual sense from hyperlink elements to block quotes and PDF annotation reference elements. In particular, the anchor text of the block quote element is divided into static anchor text and dynamic anchor text. For details, please refer to the "
+					"Data": "Anchor text is the text you see in a link, a block reference, or a reference to a PDF annotation. For a block reference, this text can stay fixed or follow the source. See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220623201008-is3nn7u",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Reference Content Block Anchor Text"
+					"TextMarkTextContent": "Anchor text for block references"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " section."
+					"Data": "."
 				}
 			]
 		},
@@ -207,7 +157,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115912-b97gvan",
-				"updated": "20230429115912"
+				"updated": "20260614111229"
 			},
 			"Children": [
 				{
@@ -247,74 +197,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "What you see is what you get: the editor interface under normal circumstances"
-								}
-							]
-						},
-						{
-							"ID": "20230429115912-qa1d2gj",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230429115912-qa1d2gj",
-								"updated": "20230429115912"
-							},
-							"Children": [
-								{
-									"ID": "20230429115912-wls4t5m",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429115912-wls4t5m",
-										"updated": "20230429115912"
-									},
-									"Children": [
-										{
-											"ID": "20230429115912-wsv8fch",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429115912-wsv8fch",
-												"updated": "20230429115912"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Editable: support modifying content"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230429115912-3ge90ax",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429115912-3ge90ax",
-										"updated": "20230429115912"
-									},
-									"Children": [
-										{
-											"ID": "20230429115912-ilnm57r",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429115912-ilnm57r",
-												"updated": "20230429115912"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Only read-only: only supports viewing content, does not support modification"
-												}
-											]
-										}
-									]
+									"Data": "In WYSIWYG mode, you see the formatting as you write. Switch to read-only to prevent accidental edits"
 								}
 							]
 						}
@@ -342,7 +225,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Export preview: preview after conversion to standard Markdown"
+									"Data": "Export Preview shows how the document looks after conversion to standard Markdown"
 								}
 							]
 						}
@@ -355,21 +238,227 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115912-zd5p7jl",
-				"updated": "20230429120505"
+				"updated": "20250115163213"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "WYSIWYG and export preview mode switches are located in the "
+					"Data": "Use the "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⋮"
+					"TextMarkTextContent": "︙"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ menu in the upper right corner of the editor; WYSIWYG editing and read-only mode switches are located in the upper right corner of the top bar."
+					"Data": " menu at the top right of the editor to switch between WYSIWYG and Export Preview. The read-only toggle is on the right of the top bar."
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-to99h4r",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111229-to99h4r",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Block Reference"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-2ogahww",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111229-2ogahww",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-pgtjgxi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111229-pgtjgxi",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A block reference links to a specific block. Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to find a block, then select it to insert the reference. Click the reference to jump to the source or hover to preview it."
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-mp4whcc",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111229-mp4whcc",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Backlink"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-9spl9ve",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111229-9spl9ve",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-7mco34k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111229-7mco34k",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a project plan refers to a decision in your meeting notes, the decision’s Backlinks panel shows the passage in the plan that refers to it. The panel also lists possible mentions."
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-to1iuj1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111229-to1iuj1",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mention"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-sfctxyi",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111229-sfctxyi",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-71ipyls",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111229-71ipyls",
+				"updated": "20260614111229"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A mention is text that matches a block’s name, alias, or anchor text. If it refers to the same thing, you can turn it into a block reference."
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-xhhdmql",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111229-xhhdmql",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Virtual Reference"
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-4gfb4hy",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111229-4gfb4hy",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20260614111229-pg7ejry",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111229-pg7ejry",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "SiYuan can underline a word with a dashed line when it matches a block name, alias, or existing reference text. The underline is a hint that there are related notes to explore."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260614111229-2a1poix",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111229-2a1poix",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, hover over the underlined text to preview matching blocks. On mobile, tap it to open a matching block. For settings, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211010212318-3wx2kqb",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Virtual reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -379,7 +468,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115927-coz742f",
-				"updated": "20230429115933"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -394,7 +483,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115927-bjmnazr",
-				"updated": "20230429115945"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -408,23 +497,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115927-qaqpi8z",
-				"updated": "20230429120019"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The key is used to encrypt data snapshots, "
+					"Data": "The repository key encrypts snapshots. Use the same key on every synced device. Import it from another device or generate it from the same passphrase. See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220722002536-oh6do47",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "there are three ways to generate"
+					"TextMarkTextContent": "Initialize the key"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". It is recommended that ordinary users use passphrase generation. The same passphrase can generate the same key on other devices to facilitate initial data synchronization."
+					"Data": ". Keep this key separate from the master password for encrypted notebooks."
 				}
 			]
 		},
@@ -482,7 +571,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manually tagged snapshots in local snapshots. The purpose of tagging is to facilitate searching, and a meaningful tag name can serve as a sufficient reminder when rolling back a snapshot."
+					"Data": "A local snapshot with a label you give it, such as “Before reorganizing my notes”, so you can find it later."
 				}
 			]
 		},
@@ -540,7 +629,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The data snapshot after the locally tagged snapshot is uploaded to the cloud."
+					"Data": "A copy of a tagged local snapshot that you uploaded to the cloud for backup."
 				}
 			]
 		},
@@ -550,7 +639,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429120050-5xk88t9",
-				"updated": "20230429120054"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -584,7 +673,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The sidebars on the left, right and bottom of the main interface are used to store the panel entry buttons."
+					"Data": "Docks run along the left, right, and bottom edges of the main window. Use their icons to show or hide panels."
 				}
 			]
 		},
@@ -594,7 +683,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-09mig9d",
-				"updated": "20230429120115"
+				"updated": "20260426180041"
 			},
 			"Children": [
 				{
@@ -608,12 +697,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-c9xun18",
-				"updated": "20230429120050"
+				"updated": "20260426180041"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Panels refer to functional areas opened from the dock, such as the document tree, outline, and backlinks."
+					"Data": "A panel opens from a dock. The document tree, outline, and backlinks are examples."
 				}
 			]
 		},
@@ -623,7 +712,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-3mfr5fb",
-				"updated": "20230429120110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -642,7 +731,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs are similar to tabs on a browser, and different types of tabs have different functions."
+					"Data": "Use tabs to switch between documents, PDFs, search results, and other views in one window."
 				}
 			]
 		},
@@ -671,7 +760,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Used to load the docs editor."
+					"Data": "Read and edit a document here."
 				}
 			]
 		},
@@ -681,7 +770,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-5ehc5zq",
-				"updated": "20230429120123"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -695,12 +784,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-gvsgq2n",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Used to load PDFs."
+					"Data": "Read and annotate a PDF here, or copy a reference to an annotation into your notes."
 				}
 			]
 		},
@@ -710,7 +799,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-x2yrwdq",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -724,12 +813,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-v2u9dy4",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the search interface in a tab, so that users can use other tabs at the same time without being blocked by the search window for other work."
+					"Data": "Keep search results in their own tab. You can switch to a document to take notes, then return to the results."
 				}
 			]
 		},
@@ -739,12 +828,12 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-vzjnkvv",
-				"updated": "20230429120130"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Spaced Repeatition tab"
+					"Data": "Spaced Repetition tab"
 				}
 			]
 		},
@@ -753,12 +842,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-9az1982",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the spaced repetition interface in a tab."
+					"Data": "Review flashcards in a dedicated tab. Switch to another document and come back to the review where you left it."
 				}
 			]
 		},
@@ -768,7 +857,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-mgddw1u",
-				"updated": "20230429120134"
+				"updated": "20260930224728"
 			},
 			"Children": [
 				{
@@ -787,21 +876,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs can be converted into windows independent of the main interface, and windows can be dragged outside the main interface to avoid overcrowding in the main interface."
-				}
-			]
-		},
-		{
-			"ID": "20230429120050-zo5u4jx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429120050-zo5u4jx",
-				"updated": "20230429120050"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "By pinning the window, the window can also be placed on top of all applications so that the user can make better use of the limited screen space."
+					"Data": "Move a tab into its own window to read two documents side by side. Pin that window to keep it above other windows."
 				}
 			]
 		},
@@ -830,7 +905,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The status of the dock bar, tabs, and panels of the current main interface constitutes the layout, and the layout can be saved and switched in the workspace menu in the upper left corner."
+					"Data": "A layout records how docks, tabs, and panels are arranged. Save or switch layouts in the workspace menu at the top left."
 				}
 			]
 		},
@@ -840,7 +915,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-i338ss7",
-				"updated": "20230429120139"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
@@ -854,12 +929,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-9yrwodu",
-				"updated": "20230429120050"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Icons appearing in front of blocks, and block labels appearing in the panel support opening the floating preview window by hovering the mouse in most cases, such as the block labels in the outline panel and anti-link panel."
+					"Data": "A block icon appears next to a block. In panels such as Outline and Backlinks, hover over the icon to preview the block."
 				}
 			]
 		},
@@ -868,21 +943,256 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-7kwyta0",
-				"updated": "20230429120517"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In addition to the floating preview, the block label also supports "
+					"Data": "To see the block in context, hold "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Click"
+					"TextMarkTextContent": "Ctrl"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to open in the tab, which is especially useful in scenarios such as anti-link panels that require context jumping."
+					"Data": " and click the icon to open it in a tab. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS."
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-do79b2w",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111245-do79b2w",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Bazaar"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-ne03z3w",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111245-ne03z3w",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-ts4nqpv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111245-ts4nqpv",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Find, install, and update community plugins, themes, icons, templates, and widgets in the Bazaar."
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-dorazkv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111245-dorazkv",
+				"updated": "20260614111245"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Inbox"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-mn05zjr",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111245-mn05zjr",
+				"updated": "20260614111245"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-qeay9ky",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111245-qeay9ky",
+				"updated": "20260614111245"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Subscribers can send material to the cloud inbox through the API or, where supported, WeChat. Move it into notes later from the Inbox panel."
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-qxb6qzw",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111245-qxb6qzw",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Flashcard"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-2h7wety",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111245-2h7wety",
+				"updated": "20260614111245"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-z9ld0j1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111245-z9ld0j1",
+				"updated": "20261128162031"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A flashcard helps you review what you have learned. Make one from a block or use card sources and templates to create different question types. Your rating after each review helps schedule the next one."
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-ejrp4c3",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111245-ejrp4c3",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Command Palette"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-fe0kgoy",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111245-fe0kgoy",
+				"updated": "20260614111245"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111245-8viirmm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111245-8viirmm",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Search for and run commands by name. The available commands depend on where you are working. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the palette, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Option"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS."
 				}
 			]
 		},
@@ -892,7 +1202,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429120050-b0r6bh0",
-				"updated": "20230429120142"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -907,7 +1217,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-s4dqqa7",
-				"updated": "20230429120146"
+				"updated": "20260614111257"
 			},
 			"Children": [
 				{
@@ -926,18 +1236,104 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through the service capabilities provided by the SiYuan kernel "
+					"Data": "The kernel can serve your workspace over the network so you can "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201004194026-s8h2cog",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Use on browser"
+					"TextMarkTextContent": "open SiYuan in a browser"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-gh2a33v",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111257-gh2a33v",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Kernel"
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-erncw1g",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111257-erncw1g",
+				"updated": "20261024161440"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-fuv5t0k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111257-fuv5t0k",
+				"updated": "20260614111257"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The kernel is the part of SiYuan that reads and writes notes, indexes them for search, and handles sync and backups. The desktop and mobile apps include it. In a Docker installation it runs in the container."
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-dk8jq1u",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260614111257-dk8jq1u",
+				"updated": "20260614111257"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Workspace"
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-eik5zme",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260614111257-eik5zme",
+				"updated": "20260614111257"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				}
+			]
+		},
+		{
+			"ID": "20260614111257-xrvsdv3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614111257-xrvsdv3",
+				"updated": "20260614111257"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A workspace is a folder containing your notebooks, documents, assets, settings, and history. Each workspace has its own folder. Only one kernel can open it at a time."
 				}
 			]
 		}

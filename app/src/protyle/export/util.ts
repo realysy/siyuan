@@ -1,213 +1,420 @@
+import {AdaptiveDialog} from "../../dialog/adaptiveDialog";
 /// #if !BROWSER
 import {escapeHtml} from "../../util/escape";
 import * as path from "path";
 /// #endif
 import {hideMessage, showMessage} from "../../dialog/message";
-import {fetchGet, fetchPost} from "../../util/fetch";
-import {Dialog} from "../../dialog";
+import {fetchPost, fetchSyncPost} from "../../util/fetch";
+import {renderExportJSEmbeds} from "./jsEmbed";
+import {ContractFormData} from "../../util/contractFormData";
 import {addScript} from "../util/addScript";
 import {isMobile} from "../../util/functions";
 import {Constants} from "../../constants";
-import {highlightRender} from "../render/highlightRender";
+import {highlightRender, lineNumberRender} from "../render/highlightRender";
 import {processRender} from "../util/processCode";
-import {openByMobile, setStorageVal} from "../util/compatibility";
-import {showFileInFolder} from "../../util/pathName";
-import {isPaidUser} from "../../util/needSubscribe";
+import {renderChartsForImage} from "../render/chartRender";
+import {isInAndroid, isIPad, isIPhone, isMac, isSafari, saveExportFile, setStorageVal} from "../util/compatibility";
+import {useShell} from "../../util/pathName";
+import {getHostCapabilities, getJSEmbedRestriction, sanitizeKernelHTML} from "../../util/hostCapabilities";
+import {copyPNGByLink, writePNGBlob} from "../../menus/util";
+import {getExportImageLayoutScale, getExportImageSize, isExportImageSizeSupported, observeExportImageLayout, updateExportImageLayout} from "./imageLayout";
+import {getExportImageFontCSS, getExportImageLocalFontCSS} from "./imageFonts";
+import {suspendAVColumnWindows} from "../render/av/columnWindow";
+import {isHandlerIALAttribute} from "../util/ialAttributes";
+
+const IMAGE_PLACEHOLDER = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
 export const afterExport = (exportPath: string, msgId: string) => {
     /// #if !BROWSER
-    showMessage(`${window.siyuan.languages.exported} ${escapeHtml(exportPath)}
-<div class="fn__space"></div>
-<button class="b3-button b3-button--white">${window.siyuan.languages.showInFolder}</button>`, 6000, "info", msgId);
+    showMessage(`<div class="b3-snackbar__actions"><div class="b3-snackbar__body">${window.siyuan.languages.exported} ${escapeHtml(exportPath)}</div>
+<button class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${window.siyuan.languages.showInFolder}</button></div>`, 6000, "info", msgId);
     document.querySelector(`#message [data-id="${msgId}"] button`).addEventListener("click", () => {
-        showFileInFolder(path.join(exportPath));
+        useShell("showItemInFolder", path.join(exportPath));
         hideMessage(msgId);
     });
     /// #endif
 };
 
-export const exportImage = (id: string) => {
-    const exportDialog = new Dialog({
-        title: window.siyuan.languages.exportAsImage,
+export const exportImage = (id: string, copyOnly = false) => {
+    if (!getHostCapabilities().documentImportExport) {
+        return;
+    }
+    let stopObservingLayout: () => void;
+    const exportDialog = new AdaptiveDialog({
+        disableAnimation: true,
+        destroyCallback() {
+            stopObservingLayout?.();
+        },
+        titleIcon: "iconImage",
+        title: copyOnly ? window.siyuan.languages.copyAsPNG : window.siyuan.languages.exportAsImage,
         content: `<div class="b3-dialog__content" style="${isMobile() ? "padding:8px;" : ""};background-color: var(--b3-theme-background)">
-    <div style="${isMobile() ? "padding: 16px;margin: 8px 0" : "padding: 48px;margin: 8px 0"};" class="export-img">
-        <div class="protyle-wysiwyg${window.siyuan.config.editor.displayBookmarkIcon ? " protyle-wysiwyg--attr" : ""}"></div>
+    <div style="${isMobile() ? "margin: 8px 0" : "padding: 48px;margin: 8px 0"}" class="export-img">
+        <div ${isMobile() ? 'style="padding:8px"' : ""} class="protyle-wysiwyg${window.siyuan.config.editor.displayBookmarkIcon ? " protyle-wysiwyg--attr" : ""}"></div>
         <div class="export-img__watermark"></div>
     </div>
 </div>
+<div class="b3-dialog__action export-img__options${copyOnly ? " fn__none" : ""}">
+    <label class="fn__flex fn__flex-center">
+        ${window.siyuan.languages.export17}
+        <span class="fn__space"></span>
+        <input id="addTitle" class="b3-switch fn__flex-center" type="checkbox" ${window.siyuan.config.export.addTitle ? "checked" : ""}>
+    </label>
+    <input aria-label="${window.siyuan.languages.title}" id="customTitle" class="b3-text-field fn__flex-1 fn__flex-center" placeholder="${window.siyuan.languages.title}" ${window.siyuan.config.export.addTitle ? "" : "disabled"}>
+    <label class="fn__flex fn__flex-center">
+        ${window.siyuan.languages.exportTitleImage}
+        <span class="fn__space"></span>
+        <input id="titleImage" class="b3-switch fn__flex-center" type="checkbox" ${window.siyuan.storage[Constants.LOCAL_EXPORTIMG].titleImage !== false ? "checked" : ""}>
+    </label>
+</div>
 <div class="b3-dialog__action">
-    <label class="fn__flex">
+    <label class="fn__flex${copyOnly ? " fn__none" : ""}">
         ${window.siyuan.languages.exportPDF5}
         <span class="fn__space"></span>
-        <input id="keepFold" class="b3-switch fn__flex-center" type="checkbox" ${window.siyuan.storage[Constants.LOCAL_EXPORTIMG].keepFold ? "checked" : ""}>
+        <input id="keepFold" class="b3-switch fn__flex-center" type="checkbox" ${!copyOnly && window.siyuan.storage[Constants.LOCAL_EXPORTIMG].keepFold ? "checked" : ""}>
     </label>
-    <label class="fn__flex" style="margin-left: 24px">
+    <label class="fn__flex${copyOnly ? " fn__none" : ""}" style="margin-left: 24px">
         ${window.siyuan.languages.export30}
         <span class="fn__space"></span>
         <input id="watermark" class="b3-switch fn__flex-center" type="checkbox" ${window.siyuan.storage[Constants.LOCAL_EXPORTIMG].watermark ? "checked" : ""}>
     </label>
     <span class="fn__flex-1 export-img__space"></span>
-    <button disabled class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button disabled class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
+    <button data-type="cancel" class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
+    <button data-type="copy" disabled class="b3-button b3-button--text${copyOnly ? " fn__none" : ""}">${window.siyuan.languages.copyAsPNG}</button><div class="fn__space${copyOnly ? " fn__none" : ""}"></div>
+    <button data-type="export" disabled class="b3-button b3-button--text${copyOnly ? " fn__none" : ""}">${window.siyuan.languages.exportFile}</button>
 </div>
- <div class="fn__loading"><img height="128px" width="128px" src="stage/loading-pure.svg"></div>`,
+ <div class="fn__loading"><span class="b3-loading b3-loading--large" aria-hidden="true"></span></div>`,
         width: isMobile() ? "92vw" : "990px",
-        height: "70vh"
+        height: "70vh",
+        resizeCallback() {
+            updateExportImageLayout(exportDialog.element.querySelector(".export-img"));
+            previewElement.querySelectorAll(".code-block .protyle-linenumber__rows").forEach((item: HTMLElement) => {
+                if ((item.nextElementSibling as HTMLElement).style.wordBreak === "break-word") {
+                    lineNumberRender(item.parentElement);
+                }
+            });
+        }
     });
     exportDialog.element.setAttribute("data-key", Constants.DIALOG_EXPORTIMAGE);
-    const btnsElement = exportDialog.element.querySelectorAll(".b3-button");
-    btnsElement[0].addEventListener("click", () => {
-        exportDialog.destroy();
-    });
-    btnsElement[1].addEventListener("click", () => {
-        const msgId = showMessage(window.siyuan.languages.exporting, 0);
-        (exportDialog.element.querySelector(".b3-dialog__container") as HTMLElement).style.height = "";
-        setStorageVal(Constants.LOCAL_EXPORTIMG, window.siyuan.storage[Constants.LOCAL_EXPORTIMG]);
-        setTimeout(() => {
-            addScript("/stage/protyle/js/html2canvas.min.js?v=1.4.1", "protyleHtml2canvas").then(() => {
-                window.html2canvas(exportDialog.element.querySelector(".b3-dialog__content"), {
-                    useCORS: true,
-                }).then((canvas) => {
-                    canvas.toBlob((blob: Blob) => {
-                        const formData = new FormData();
-                        formData.append("file", blob, btnsElement[1].getAttribute("data-title"));
-                        formData.append("type", "image/png");
-                        fetchPost("/api/export/exportAsFile", formData, (response) => {
-                            openByMobile(response.data.file);
-                        });
-                        hideMessage(msgId);
-                        exportDialog.destroy();
-                    });
+    const cancelButton = exportDialog.element.querySelector('[data-type="cancel"]') as HTMLButtonElement;
+    const copyButton = exportDialog.element.querySelector('[data-type="copy"]') as HTMLButtonElement;
+    const exportButton = exportDialog.element.querySelector('[data-type="export"]') as HTMLButtonElement;
+    const previewElement = exportDialog.element.querySelector(".protyle-wysiwyg") as HTMLElement;
+    const foldElement = exportDialog.element.querySelector("#keepFold") as HTMLInputElement;
+    const watermarkElement = exportDialog.element.querySelector("#watermark") as HTMLInputElement;
+    const addTitleElement = exportDialog.element.querySelector("#addTitle") as HTMLInputElement;
+    const titleImageElement = exportDialog.element.querySelector("#titleImage") as HTMLInputElement;
+    const customTitleElement = exportDialog.element.querySelector("#customTitle") as HTMLInputElement;
+    let imageName = "image.png";
+    let outputting = false;
+    let titleRefreshTimer: number;
+    let titleComposing = false;
+    let previewRevision = 0;
+
+    const setActionDisabled = (disabled: boolean) => {
+        cancelButton.disabled = disabled && outputting;
+        copyButton.disabled = disabled;
+        exportButton.disabled = disabled;
+    };
+    const uploadImageBlob = (blob: Blob) => {
+        const formData = new ContractFormData({file: new File([blob], imageName, {type: blob.type}), type: "image/png"});
+        return new Promise<IWebSocketData>((resolve, reject) => {
+            let received = false;
+            fetchPost("/api/export/exportAsFile", formData, (response) => {
+                received = true;
+                resolve(response);
+            }).finally(() => {
+                if (!received) {
+                    reject(new Error(window.siyuan.languages.exportFileSaveFailed));
+                }
+            });
+        });
+    };
+    const renderImageBlob = async () => {
+        const releaseColumns = suspendAVColumnWindows(previewElement);
+        try {
+            const plantumlElements = previewElement.querySelectorAll("[data-subtype='plantuml']");
+            for (let i = 0; i < plantumlElements.length; i++) {
+                const objectElement = plantumlElements[i].querySelector("object");
+                if (objectElement) {
+                    const res = await fetch(objectElement.getAttribute("data"));
+                    const response = await res.text();
+                    objectElement.insertAdjacentHTML("beforebegin", sanitizeKernelHTML(response));
+                    objectElement.remove();
+                }
+            }
+            previewElement.querySelectorAll(".protyle-linenumber__rows").forEach((rowsElement) => {
+                // 每个代码块的行号都需要从 1 开始计数，不能跨代码块累加
+                rowsElement.querySelectorAll("span").forEach((item, index) => {
+                    item.textContent = (index + 1).toString();
                 });
             });
-        }, Constants.TIMEOUT_LOAD);
-    });
-    const previewElement = exportDialog.element.querySelector(".protyle-wysiwyg") as HTMLElement;
-    const foldElement = (exportDialog.element.querySelector("#keepFold") as HTMLInputElement);
-    foldElement.addEventListener("change", () => {
-        btnsElement[0].setAttribute("disabled", "disabled");
-        btnsElement[1].setAttribute("disabled", "disabled");
-        btnsElement[1].parentElement.insertAdjacentHTML("afterend", '<div class="fn__loading"><img height="128px" width="128px" src="stage/loading-pure.svg"></div>');
-        window.siyuan.storage[Constants.LOCAL_EXPORTIMG].keepFold = foldElement.checked;
-        fetchPost("/api/export/exportPreviewHTML", {
-            id,
-            keepFold: foldElement.checked,
-            image: true,
-        }, (response) => {
-            refreshPreview(response);
-        });
-    });
-    const watermarkElement = (exportDialog.element.querySelector("#watermark") as HTMLInputElement);
-    watermarkElement.addEventListener("change", () => {
-        window.siyuan.storage[Constants.LOCAL_EXPORTIMG].watermark = watermarkElement.checked;
-        if (watermarkElement.checked && !isPaidUser()) {
-            watermarkElement.checked = false;
-            showMessage(window.siyuan.languages._kernel[214]);
+            await new Promise((resolve) => {
+                setTimeout(resolve, Constants.TIMEOUT_LOAD);
+            });
+            await document.fonts.ready;
+            await Promise.all(Array.from(previewElement.querySelectorAll("img")).map(item => {
+                item.loading = "eager";
+                return item.decode().catch(() => {});
+            }));
+            updateExportImageLayout(exportDialog.element.querySelector(".export-img"));
+            const contentElement = exportDialog.element.querySelector<HTMLElement>(".b3-dialog__content");
+            const size = getExportImageSize(contentElement);
+            const pixelRatio = window.devicePixelRatio || 1;
+            if (!isExportImageSizeSupported(size, pixelRatio)) {
+                throw new Error(window.siyuan.languages.exportImageTooLarge);
+            }
+            // 截图克隆完整内容区，预览窗口保持原有宽度和滚动位置。
+            let useHighDensityLayout = (isMac() || isIPhone() || isIPad()) && CSS.supports("zoom", "2");
+            for (let ancestor = contentElement; useHighDensityLayout && ancestor; ancestor = ancestor.parentElement) {
+                const zoom = getComputedStyle(ancestor).zoom;
+                useHighDensityLayout = zoom === "normal" || Number(zoom) === 1;
+            }
+            const layoutScale = getExportImageLayoutScale(size, pixelRatio, useHighDensityLayout);
+            const style: Partial<CSSStyleDeclaration> = {boxSizing: "border-box", overflow: "hidden"};
+            if (layoutScale > 1) {
+                // 在 SVG 内按物理像素布局，避免 Apple emoji 的字宽变大导致表格意外换行。
+                Object.assign(style, {width: `${size.width}px`, height: `${size.height}px`, zoom: String(layoutScale)});
+            }
+            const physicalSize = {width: size.width * layoutScale, height: size.height * layoutScale};
+            if (isIPhone() || isIPad() || isSafari()) {
+                // modern-screenshot 通过缓存默认样式提高 WebKit/WKWebView 环境下的导出性能。
+                await addScript(`${Constants.PROTYLE_CDN}/js/modern-screenshot.min.js?v=4.7.0`, "protyleModernScreenshot");
+                const localFontCSS = getExportImageLocalFontCSS(contentElement.ownerDocument);
+                return await window.modernScreenshot.domToBlob(
+                    contentElement, {
+                        ...physicalSize,
+                        style,
+                        type: "image/png",
+                        scale: pixelRatio / layoutScale,
+                        onCreateForeignObjectSvg: (svgElement: SVGSVGElement) => {
+                            if (localFontCSS) {
+                                const fontStyle = document.createElementNS(svgElement.namespaceURI, "style");
+                                fontStyle.textContent = localFontCSS;
+                                svgElement.insertBefore(fontStyle, svgElement.firstChild);
+                            }
+                        },
+                        fetch: {placeholderImage: IMAGE_PLACEHOLDER}
+                    });
+            }
+            await addScript(`${Constants.PROTYLE_CDN}/js/html-to-image.min.js?v=1.11.13`, "protyleHtml2image");
+            return await window.htmlToImage.toBlob(
+                contentElement, {
+                    ...physicalSize,
+                    style,
+                    pixelRatio: pixelRatio / layoutScale,
+                    fontEmbedCSS: await getExportImageFontCSS(contentElement),
+                    imagePlaceholder: IMAGE_PLACEHOLDER,
+                    onImageErrorHandler: (event: Event) => {
+                        (event.target as HTMLImageElement).src = IMAGE_PLACEHOLDER;
+                    }
+                });
+        } finally {
+            releaseColumns();
         }
-        updateWatermark();
-    });
-    const updateWatermark = () => {
-        if (!isPaidUser()) {
+    };
+    const outputImage = async (type: "copy" | "export") => {
+        if (outputting) {
             return;
         }
+        outputting = true;
+        setActionDisabled(true);
+        const msgId = showMessage(window.siyuan.languages.exporting, 0);
+        if (!copyOnly) {
+            setStorageVal(Constants.LOCAL_EXPORTIMG, window.siyuan.storage[Constants.LOCAL_EXPORTIMG]);
+        }
+        try {
+            const blob = await renderImageBlob();
+            if (!blob) {
+                throw new Error(window.siyuan.languages.exportFileSaveFailed);
+            }
+            if (type === "copy") {
+                let copied: boolean;
+                if (isInAndroid()) {
+                    const response = await uploadImageBlob(blob);
+                    copied = response.code === 0;
+                    if (copied) {
+                        copyPNGByLink(response.data.file);
+                    }
+                } else {
+                    copied = await writePNGBlob(blob);
+                }
+                hideMessage(msgId);
+                if (!copied) {
+                    return;
+                }
+                showMessage(window.siyuan.languages.copied);
+            } else {
+                const response = await uploadImageBlob(blob);
+                if (response.code !== 0) {
+                    throw new Error(response.msg);
+                }
+                await saveExportFile(response.data.file, msgId);
+            }
+            exportDialog.destroy();
+        } catch (e) {
+            hideMessage(msgId);
+            console.error("Export image error:", e);
+            showMessage(e instanceof Error ? e.message : window.siyuan.languages.exportFileSaveFailed, 7000, "error");
+        } finally {
+            outputting = false;
+            if (document.body.contains(exportDialog.element)) {
+                setActionDisabled(false);
+            }
+        }
+    };
+
+    cancelButton.addEventListener("click", () => {
+        exportDialog.destroy();
+    });
+    copyButton.addEventListener("click", () => {
+        outputImage("copy");
+    });
+    exportButton.addEventListener("click", () => {
+        outputImage("export");
+    });
+    const refreshExportPreview = () => {
+        const revision = ++previewRevision;
+        setActionDisabled(true);
+        if (!exportDialog.element.querySelector(".fn__loading")) {
+            exportButton.parentElement.insertAdjacentHTML("afterend", '<div class="fn__loading"><span class="b3-loading b3-loading--large" aria-hidden="true"></span></div>');
+        }
+        requestPreview(revision);
+    };
+    addTitleElement.addEventListener("change", () => {
+        customTitleElement.disabled = !addTitleElement.checked;
+        refreshExportPreview();
+    });
+    titleImageElement.addEventListener("change", () => {
+        window.siyuan.storage[Constants.LOCAL_EXPORTIMG].titleImage = titleImageElement.checked;
+        setStorageVal(Constants.LOCAL_EXPORTIMG, window.siyuan.storage[Constants.LOCAL_EXPORTIMG]);
+        refreshExportPreview();
+    });
+    const scheduleTitleRefresh = () => {
+        window.clearTimeout(titleRefreshTimer);
+        titleRefreshTimer = window.setTimeout(refreshExportPreview, 300);
+    };
+    customTitleElement.addEventListener("compositionstart", () => {
+        titleComposing = true;
+        window.clearTimeout(titleRefreshTimer);
+    });
+    customTitleElement.addEventListener("compositionend", () => {
+        titleComposing = false;
+        scheduleTitleRefresh();
+    });
+    customTitleElement.addEventListener("input", () => {
+        if (!titleComposing) {
+            scheduleTitleRefresh();
+        }
+    });
+    foldElement.addEventListener("change", () => {
+        window.siyuan.storage[Constants.LOCAL_EXPORTIMG].keepFold = foldElement.checked;
+        refreshExportPreview();
+    });
+    watermarkElement.addEventListener("change", () => {
+        window.siyuan.storage[Constants.LOCAL_EXPORTIMG].watermark = watermarkElement.checked;
+        updateWatermark();
+    });
+    const updateWatermark = async () => {
         const watermarkPreviewElement = exportDialog.element.querySelector(".export-img__watermark") as HTMLElement;
         watermarkPreviewElement.innerHTML = "";
         if (watermarkElement.checked) {
             if (window.siyuan.config.export.imageWatermarkDesc) {
-                watermarkPreviewElement.innerHTML = window.siyuan.config.export.imageWatermarkDesc;
+                watermarkPreviewElement.innerHTML = sanitizeKernelHTML(window.siyuan.config.export.imageWatermarkDesc);
             } else if (window.siyuan.config.export.imageWatermarkStr) {
                 if (window.siyuan.config.export.imageWatermarkStr.startsWith("http")) {
                     watermarkPreviewElement.setAttribute("style", `background-image: url(${window.siyuan.config.export.imageWatermarkStr});background-repeat: repeat;position: absolute;top: 0;left: 0;width: 100%;height: 100%;border-radius: var(--b3-border-radius-b);`);
                 } else {
-                    addScript("/stage/protyle/js/html2canvas.min.js?v=1.4.1", "protyleHtml2canvas").then(() => {
-                        const width = Math.max(exportDialog.element.querySelector(".export-img").clientWidth / 3, 150);
-                        watermarkPreviewElement.setAttribute("style", `width: ${width}px;height: ${width}px;display: flex;justify-content: center;align-items: center;color: var(--b3-border-color);font-size: 14px;`);
-                        watermarkPreviewElement.innerHTML = `<div style="transform: rotate(-45deg)">${window.siyuan.config.export.imageWatermarkStr}</div>`;
-                        window.html2canvas(watermarkPreviewElement, {
-                            useCORS: true,
-                            scale: 1,
-                        }).then((canvas) => {
-                            watermarkPreviewElement.innerHTML = "";
-                            watermarkPreviewElement.setAttribute("style", `background-image: url(${canvas.toDataURL("image/png")});background-repeat: repeat;position: absolute;top: 0;left: 0;width: 100%;height: 100%;border-radius: var(--b3-border-radius-b);`);
-                        });
+                    await addScript(`${Constants.PROTYLE_CDN}/js/html-to-image.min.js?v=1.11.13`, "protyleHtml2image");
+                    const imageElement = exportDialog.element.querySelector(".export-img");
+                    const contentElement = exportDialog.element.querySelector(".b3-dialog__content");
+                    const width = Math.max(Math.min(imageElement.clientWidth, contentElement.clientWidth) / 3, 150);
+                    watermarkPreviewElement.setAttribute("style", `width: ${width}px;height: ${width}px;display: flex;justify-content: center;align-items: center;color: var(--b3-border-color);font-size: 14px;`);
+                    watermarkPreviewElement.innerHTML = sanitizeKernelHTML(`<div style="transform: rotate(-45deg)">${window.siyuan.config.export.imageWatermarkStr}</div>`);
+                    const canvas = await window.htmlToImage.toCanvas(watermarkPreviewElement, {
+                        fontEmbedCSS: await getExportImageFontCSS(watermarkPreviewElement),
                     });
+                    watermarkPreviewElement.innerHTML = "";
+                    watermarkPreviewElement.setAttribute("style", `background-image: url(${canvas.toDataURL("image/png")});background-repeat: repeat;position: absolute;top: 0;left: 0;width: 100%;height: 100%;border-radius: var(--b3-border-radius-b);`);
                 }
             }
         } else {
             watermarkPreviewElement.removeAttribute("style");
         }
     };
-    const refreshPreview = (response: IWebSocketData) => {
-        previewElement.innerHTML = response.data.content;
-        // https://github.com/siyuan-note/siyuan/issues/9685
-        previewElement.querySelectorAll('[data-type~="mark"], [data-type~="u"], [data-type~="text"], [data-type~="code"], [data-type~="tag"], [data-type~="kbd"]').forEach((markItem: HTMLElement) => {
-            markItem.childNodes.forEach((item) => {
-                let spanHTML = "";
-                Array.from(item.textContent).forEach(str => {
-                    spanHTML += `<span style="${markItem.getAttribute("style") || ""};border-radius: 0;padding-left: 0;padding-right: 0;box-shadow: none;border-left:0;border-right:0;border-top:0" data-type="${markItem.getAttribute("data-type")}">${str}</span>`;
-                });
-                const templateElement = document.createElement("template");
-                templateElement.innerHTML = spanHTML;
-                item.after(templateElement.content);
-                item.remove();
-            });
-            if (markItem.childNodes.length > 0) {
-                markItem.setAttribute("style", "");
-                markItem.setAttribute("data-type", markItem.getAttribute("data-type").replace(/mark|u|text|code|tag|kbd/g, ""));
-            }
-        });
+    const refreshPreview = async (response: IWebSocketData, revision: number) => {
+        if (revision !== previewRevision || !document.body.contains(exportDialog.element)) {
+            return;
+        }
+        previewElement.innerHTML = sanitizeKernelHTML(response.data.content);
         previewElement.setAttribute("data-doc-type", response.data.type || "NodeDocument");
-        if (response.data.attrs.memo) {
-            previewElement.setAttribute("memo", response.data.attrs.memo);
+        Object.keys(response.data.attrs).forEach(key => {
+            if (isHandlerIALAttribute(key) || (getHostCapabilities().remoteKernel && !key.startsWith("custom-") && key !== "style")) {
+                return;
+            }
+            previewElement.setAttribute(key, response.data.attrs[key]);
+        });
+        const jsRestriction = getJSEmbedRestriction(window.siyuan.config.system.safeMode, getHostCapabilities());
+        await renderExportJSEmbeds(previewElement, {
+            disabled: !!jsRestriction,
+            disabledTip: jsRestriction ? window.siyuan.languages[jsRestriction] : "",
+            rootID: id,
+            headingMode: window.siyuan.config.editor.headingEmbedMode,
+        }, fetchSyncPost);
+        if (revision !== previewRevision || !document.body.contains(exportDialog.element)) {
+            return;
         }
-        if (response.data.attrs.name) {
-            previewElement.setAttribute("name", response.data.attrs.name);
-        }
-        if (response.data.attrs.bookmark) {
-            previewElement.setAttribute("bookmark", response.data.attrs.bookmark);
-        }
-        if (response.data.attrs.alias) {
-            previewElement.setAttribute("alias", response.data.attrs.alias);
+        previewElement.querySelectorAll(".code-block").forEach(item => {
+            item.setAttribute("linewrap", "true");
+        });
+        await renderChartsForImage(previewElement);
+        if (revision !== previewRevision || !document.body.contains(exportDialog.element)) {
+            return;
         }
         processRender(previewElement);
         highlightRender(previewElement);
-        previewElement.querySelectorAll("table").forEach((item: HTMLElement) => {
-            if (item.clientWidth > item.parentElement.clientWidth) {
-                item.setAttribute("style", `margin-bottom:${item.parentElement.clientWidth * item.clientHeight / item.clientWidth - item.parentElement.clientHeight + 1}px;transform: scale(${item.parentElement.clientWidth / item.clientWidth});transform-origin: top left;`);
-                item.parentElement.style.overflow = "hidden";
-            }
-        });
-        previewElement.querySelectorAll(".li > .protyle-action > svg").forEach(item => {
-            const id = item.firstElementChild.getAttribute("xlink:href");
-            const symbolElements = document.querySelectorAll(id);
-            let viewBox = "0 0 32 32";
-            if (id === "#iconDot") {
-                viewBox = "0 0 20 20";
-            }
-            item.setAttribute("viewBox", viewBox);
-            item.innerHTML = symbolElements[symbolElements.length - 1].innerHTML;
-        });
-        previewElement.querySelectorAll(".img img").forEach((item: HTMLImageElement) => {
-            const imgSrc = item.getAttribute("src");
-            if (imgSrc.endsWith(".svg")) {
-                fetchGet(item.src, (response: string) => {
-                    item.src = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(response)))}`;
-                });
-            } else if (imgSrc.startsWith("assets/")) {
-                item.src = location.origin + "/" + imgSrc;
-            }
-        });
-        updateWatermark();
-        btnsElement[0].removeAttribute("disabled");
-        btnsElement[1].removeAttribute("disabled");
-        exportDialog.element.querySelector(".fn__loading").remove();
+        stopObservingLayout?.();
+        stopObservingLayout = observeExportImageLayout(exportDialog.element.querySelector(".export-img"));
+
+        await updateWatermark();
+        if (revision !== previewRevision || !document.body.contains(exportDialog.element)) {
+            return;
+        }
+        exportDialog.element.querySelector(".fn__loading")?.remove();
+        if (copyOnly) {
+            await outputImage("copy");
+        } else {
+            setActionDisabled(false);
+        }
     };
-    fetchPost("/api/export/exportPreviewHTML", {
-        id,
-        keepFold: foldElement.checked,
-        image: true,
-    }, (response) => {
-        refreshPreview(response);
-        btnsElement[1].setAttribute("data-title", response.data.name + ".png");
-    });
+    const requestPreview = (revision: number) => {
+        let rendering: Promise<void>;
+        fetchPost("/api/export/exportPreviewHTML", {
+            id,
+            keepJSEmbed: true,
+            keepFold: foldElement.checked,
+            image: true,
+            excludeTitleImage: !titleImageElement.checked,
+            addTitle: addTitleElement.checked,
+            customTitle: customTitleElement.value,
+        }, (response) => {
+            if (revision !== previewRevision || !document.body.contains(exportDialog.element)) {
+                return;
+            }
+            imageName = response.data.name + ".png";
+            rendering = refreshPreview(response, revision);
+        }).finally(async () => {
+            try {
+                await rendering;
+            } catch (error) {
+                console.error("Export preview error:", error);
+                showMessage(error instanceof Error ? error.message : window.siyuan.languages.exportFileSaveFailed, 7000, "error");
+            } finally {
+                if (revision === previewRevision && document.body.contains(exportDialog.element)) {
+                    exportDialog.element.querySelector(".fn__loading")?.remove();
+                    cancelButton.disabled = false;
+                }
+            }
+        });
+    };
+    requestPreview(0);
 };

@@ -1,11 +1,12 @@
 {
 	"ID": "20240119212048-0huuevw",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20240119212048-0huuevw",
 		"title": "Ignore search",
-		"updated": "20240202105500"
+		"type": "doc",
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-j7ffhxi",
-				"updated": "20240119212104"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212104-hl35w6g",
-				"updated": "20240119212104"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignoring searches refers to filtering out certain unwanted results when searching."
+					"Data": "For example, you can hide a notebook from global search and still find its blocks when inserting a reference. The two searches use separate filter rules. The documents remain indexed."
 				}
 			]
 		},
@@ -43,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-9fehl3c",
-				"updated": "20240119212108"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -62,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignoring global search and ignoring reference search need to be configured separately:"
+					"Data": "Open or create the file for the search results you want to filter."
 				}
 			]
 		},
@@ -97,16 +98,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ignore global search: manually create or edit the "
+									"Data": "For global search, use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "workspace/data/.siyuan/searchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ text file on the file system"
 								}
 							]
 						}
@@ -134,16 +131,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ignore reference search: manually create or edit the "
+									"Data": "For reference search, use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "workspace/data/.siyuan/refsearchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ text file on the file system"
 								}
 							]
 						}
@@ -156,38 +149,212 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212104-w5aqumm",
-				"updated": "20240119212108"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each line in these ignore configuration files will be used as a condition for SQL path NOT LIKE, for example:"
+					"Data": "Choose the rule for the scope you want to hide. Replace the example path or ID with your own and paste that line into the appropriate file. Each line is a complete SQL filter condition. If you add several lines, SiYuan combines them with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and applies all of them."
 				}
 			]
 		},
 		{
-			"ID": "20240119212104-tepuwbm",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
+			"ID": "20241001011027-qi6o51q",
+			"Type": "NodeList",
+			"ListData": {},
 			"Properties": {
-				"id": "20240119212104-tepuwbm",
-				"updated": "20240119212108"
+				"id": "20241001011027-qi6o51q",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
+					"ID": "20241001011027-2kgpqv7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20241001011027-2kgpqv7",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20241001011027-rc5tn93",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20241001011027-rc5tn93",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Hide a document and its descendants. Replace the part from "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " up to the final "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "%"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " with the document’s full ID path. Include parent document IDs for a nested document and leave out the notebook ID"
+								}
+							]
+						},
+						{
+							"ID": "20240119212104-tepuwbm",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20240119212104-tepuwbm",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
+					"ID": "20241001011027-jsngmc7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20241001011027-jsngmc7",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20241001011027-tn2cjwl",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20241001011027-tn2cjwl",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Hide a whole notebook. Replace the value in quotes with the notebook ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-s0awbq5",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-s0awbq5",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "box != '20210808180117-czj9bvb'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "path NOT LIKE '/20210808180117-6v0mkxr%'\nid != '20200923234011-ieuun1p'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"ID": "20241001011027-02lmjzy",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20241001011027-02lmjzy",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20241001011027-qsadi2j",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20241001011027-qsadi2j",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Hide just one block. Replace the value in quotes with the block ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-94r1zes",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-94r1zes",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "id != '20200923234011-ieuun1p'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -196,12 +363,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105459-q4d3ttn",
-				"updated": "20240202105500"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It will take 30 seconds to take effect after modifying the configuration file."
+					"Data": "Changes take effect about 30 seconds after saving. To show the results again, remove the rule and save."
 				}
 			]
 		}

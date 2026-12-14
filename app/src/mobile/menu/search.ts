@@ -1,20 +1,32 @@
+import {removeSearchCriterion} from "../../config/util/resourceConfig";
+import {toggleMenu} from "../../menus/menuToggle";
 import {closePanel} from "../util/closePanel";
+import {updateSearchMethodControls} from "../../search/methodCapabilities";
+import {bindSearchInput} from "../../search/input";
+import {buildSearchRequest, refreshSearchConfigHPath} from "../../search/config";
+import {resolveCurrentSearchHPath} from "../../search/path";
+import {focusSearchInput} from "../../search/focus";
+import {applySearchOpenOptions, SearchOpenOptions} from "../../search/openOptions";
+import {getAttr} from "../../search/attrs";
+import type {APICallbackResponse, APIPOSTRoutes} from "../../types/api";
 import {getCurrentEditor, openMobileFileById} from "../editor";
 import {Constants} from "../../constants";
 import {fetchPost} from "../../util/fetch";
 import {getIconByType} from "../../editor/getIcon";
 import {preventScroll} from "../../protyle/scroll/preventScroll";
 import {openModel} from "./model";
-import {getDisplayName, getNotebookIcon, getNotebookName, movePathTo, pathPosix} from "../../util/pathName";
-import {getKeyByLiElement, initCriteriaMenu, moreMenu} from "../../search/menu";
-import {setStorageVal} from "../../protyle/util/compatibility";
-import {escapeGreat, escapeHtml} from "../../util/escape";
+import {getDisplayName, getNotebookIcon, getNotebookName, isEncryptedBox, movePathTo, pathPosix} from "../../util/pathName";
+import {getKeyByLiElement, getKeysByLiElement, initCriteriaMenu, moreMenu} from "../../search/menu";
+import {isDisabledFeature, isInIOS, setStorageVal} from "../../protyle/util/compatibility";
+import {escapeHtml} from "../../util/escape";
 import {unicode2Emoji} from "../../emoji";
-import {newFileByName} from "../../util/newFile";
+import {getFileTreeIconHTML} from "../../emoji/fileTreeIcon";
+import {newFile} from "../../util/newFile";
 import {showMessage} from "../../dialog/message";
 import {reloadProtyle} from "../../protyle/util/reload";
-import {activeBlur, hideKeyboardToolbar} from "../util/keyboardToolbar";
-import {App} from "../../index";
+import {activeBlur} from "../util/keyboardToolbar";
+import {callMobileAppShowKeyboard} from "../util/mobileAppUtil";
+import type {App} from "../../index";
 import {
     assetFilterMenu,
     assetInputEvent,
@@ -25,10 +37,49 @@ import {
 } from "../../search/assets";
 import {addClearButton} from "../../util/addClearButton";
 import {checkFold} from "../../util/noRelyPCFunction";
-import {getDefaultType} from "../../search/getDefault";
+import {getDefaultSubType, getDefaultType} from "../../search/getDefault";
+import {
+    saveAssetKeyList,
+    saveKeyList,
+    toggleAssetHistory,
+    toggleReplaceHistory,
+    toggleSearchHistory
+} from "../../search/toggleHistory";
+import {cancelSearchRequest, scheduleSearchRequest} from "../../search/request";
+import {observeSearchResultSnippets} from "../../search/resultSnippet";
+import {getSearchResultCountText, renderSearchMirrors, renderSearchResultContent, toggleSearchMirrors} from "../../search/mirrors";
+import {highlightMobileSearchResult} from "./searchHighlight";
+
+let searchOpenVersion = 0;
+
+const openSearchResult = (app: App, target: HTMLElement) => {
+    const {mirrorId, nodeId, notebookId} = target.dataset;
+    const id = mirrorId ?? nodeId;
+    const keywords = getKeysByLiElement(mirrorId ? target.closest('[data-type="search-item"]') : target);
+    const version = ++searchOpenVersion;
+    if (window.siyuan.mobile.editor?.protyle) {
+        preventScroll(window.siyuan.mobile.editor.protyle);
+    }
+    checkFold(id, zoomIn => {
+        if (version !== searchOpenVersion) {
+            return;
+        }
+        void openMobileFileById(app, id, zoomIn ? [Constants.CB_GET_ALL, Constants.CB_GET_HL] :
+            [Constants.CB_GET_HL, Constants.CB_GET_CONTEXT, Constants.CB_GET_ROOTSCROLL], "start", notebookId,
+            protyle => {
+                if (version === searchOpenVersion) {
+                    highlightMobileSearchResult(protyle, id, keywords);
+                }
+            });
+    });
+    closePanel();
+};
 
 const replace = (element: Element, config: Config.IUILayoutTabSearchConfig, isAll: boolean) => {
-    if (config.method === 1 || config.method === 2) {
+    if (window.siyuan.isPublish) {
+        return;
+    }
+    if (config.method === 2 || config.method === 4) {
         showMessage(window.siyuan.languages._kernel[132]);
         return;
     }
@@ -39,27 +90,26 @@ const replace = (element: Element, config: Config.IUILayoutTabSearchConfig, isAl
     if (!loadElement.classList.contains("fn__none")) {
         return;
     }
-    let currentLiElement: HTMLElement = searchListElement.querySelector(".b3-list-item--focus");
+    saveKeyList("replaceKeys", replaceInputElement.value, config);
+    const currentLiElement: HTMLElement = searchListElement.querySelector(".b3-list-item--focus");
     if (!currentLiElement) {
         return;
     }
     loadElement.classList.remove("fn__none");
     loadElement.nextElementSibling.classList.add("fn__none");
-    let ids: string[] = [];
-    if (isAll) {
-        searchListElement.querySelectorAll('.b3-list-item[data-type="search-item"]').forEach(item => {
-            ids.push(item.getAttribute("data-node-id"));
-        });
-    } else {
-        ids = [currentLiElement.getAttribute("data-node-id")];
-    }
+    const currentId = currentLiElement.getAttribute("data-node-id");
     fetchPost("/api/search/findReplace", {
-        k: config.method === 0 ? getKeyByLiElement(currentLiElement) : (document.querySelector("#toolbarSearch") as HTMLInputElement).value,
+        k: config.method === 0 || config.method === 1 ? getKeyByLiElement(currentLiElement) : (document.querySelector("#toolbarSearch") as HTMLTextAreaElement).value,
         r: replaceInputElement.value,
-        ids,
-        types: config.types,
+        ids: isAll ? [] : [currentId],
+        types: {...config.types},
+        subTypes: config.subTypes,
         method: config.method,
-        replaceTypes: config.replaceTypes
+        replaceTypes: {...config.replaceTypes},
+        paths: config.idPath || [],
+        groupBy: config.group,
+        orderBy: config.sort,
+        page: config.page,
     }, (response) => {
         loadElement.classList.add("fn__none");
         loadElement.nextElementSibling.classList.remove("fn__none");
@@ -68,45 +118,36 @@ const replace = (element: Element, config: Config.IUILayoutTabSearchConfig, isAl
             showMessage(response.msg);
             return;
         }
-        if (ids.length > 1) {
+        if (isAll) {
+            updateSearchResult(config, element, false);
             return;
         }
         reloadProtyle(window.siyuan.mobile.editor.protyle, false);
 
+        let newId = currentLiElement.getAttribute("data-node-id");
         if (currentLiElement.nextElementSibling) {
-            currentLiElement.nextElementSibling.classList.add("b3-list-item--focus");
+            newId = currentLiElement.nextElementSibling.getAttribute("data-node-id");
         } else if (currentLiElement.previousElementSibling) {
-            currentLiElement.previousElementSibling.classList.add("b3-list-item--focus");
+            newId = currentLiElement.previousElementSibling.getAttribute("data-node-id");
         }
-        if (config.group === 1) {
-            if (currentLiElement.nextElementSibling || currentLiElement.previousElementSibling) {
-                currentLiElement.remove();
-            } else {
-                const nextDocElement = currentLiElement.parentElement.nextElementSibling || currentLiElement.parentElement.previousElementSibling.previousElementSibling?.previousElementSibling;
-                if (nextDocElement) {
-                    nextDocElement.nextElementSibling.firstElementChild.classList.add("b3-list-item--focus");
-                    nextDocElement.nextElementSibling.classList.remove("fn__none");
-                    nextDocElement.firstElementChild.firstElementChild.classList.add("b3-list-item__arrow--open");
-                }
-                currentLiElement.parentElement.previousElementSibling.remove();
-                currentLiElement.parentElement.remove();
+        if (config.group === 1 && !newId) {
+            const nextDocElement = currentLiElement.parentElement.nextElementSibling || currentLiElement.parentElement.previousElementSibling.previousElementSibling?.previousElementSibling;
+            if (nextDocElement) {
+                newId = nextDocElement.nextElementSibling.firstElementChild.getAttribute("data-node-id");
             }
-        } else {
-            currentLiElement.remove();
         }
-        currentLiElement = searchListElement.querySelector(".b3-list-item--focus");
-        if (!currentLiElement) {
-            searchListElement.innerHTML = `<div class="b3-list--empty">${window.siyuan.languages.emptyContent}</div>`;
-            return;
-        }
-        if (searchListElement.scrollTop < currentLiElement.offsetTop - searchListElement.clientHeight + 30 ||
-            searchListElement.scrollTop > currentLiElement.offsetTop) {
-            searchListElement.scrollTop = currentLiElement.offsetTop - searchListElement.clientHeight + 30;
-        }
+        updateSearchResult(config, element, false, {
+            currentId,
+            newId
+        });
     });
 };
 
-const updateConfig = (element: Element, newConfig: Config.IUILayoutTabSearchConfig, config: Config.IUILayoutTabSearchConfig) => {
+const updateConfig = (element: Element, newConfig: Config.IUILayoutTabSearchConfig, config: Config.IUILayoutTabSearchConfig,
+                      clear = false) => {
+    if (window.siyuan.isPublish) {
+        newConfig = {...newConfig, hasReplace: false};
+    }
     if (config.hasReplace !== newConfig.hasReplace) {
         if (newConfig.hasReplace) {
             element.querySelector('[data-type="toggle-replace"]').classList.add("toolbar__icon--active");
@@ -119,7 +160,7 @@ const updateConfig = (element: Element, newConfig: Config.IUILayoutTabSearchConf
     const searchPathElement = element.querySelector("#searchPath");
     if (newConfig.hPath) {
         searchPathElement.classList.remove("fn__none");
-        searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(newConfig.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconCloseRound"></use></svg></div>`;
+        searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(newConfig.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconClose"></use></svg></div>`;
     } else {
         searchPathElement.classList.add("fn__none");
     }
@@ -153,116 +194,212 @@ const updateConfig = (element: Element, newConfig: Config.IUILayoutTabSearchConf
     } else {
         searchIncludeElement.setAttribute("disabled", "disabled");
     }
-    (document.querySelector("#toolbarSearch") as HTMLInputElement).value = newConfig.k;
+    if (newConfig.k !== undefined || clear) {
+        (document.querySelector("#toolbarSearch") as HTMLTextAreaElement).value = newConfig.k;
+        document.querySelector("#toolbarSearch").dispatchEvent(new Event("change"));
+    }
     (element.querySelector("#toolbarReplace") as HTMLInputElement).value = newConfig.r;
-    Object.assign(config, newConfig);
+    element.querySelector("#toolbarReplace").dispatchEvent(new Event("change"));
+    config = JSON.parse(JSON.stringify(newConfig));
     window.siyuan.storage[Constants.LOCAL_SEARCHDATA] = Object.assign({}, config);
     setStorageVal(Constants.LOCAL_SEARCHDATA, window.siyuan.storage[Constants.LOCAL_SEARCHDATA]);
     updateSearchResult(config, element);
     window.siyuan.menus.menu.remove();
+    return config;
 };
 
-const onRecentBlocks = (data: IBlock[], config: Config.IUILayoutTabSearchConfig, response?: IWebSocketData) => {
+const onRecentBlocks = (data: IBlock[], config: Config.IUILayoutTabSearchConfig,
+                        response?: IWebSocketData, focusId?: {
+        currentId?: string,
+        newId?: string
+    }, merged?: boolean) => {
     const listElement = document.querySelector("#searchList");
+    const groupFolded = config.group === 1 && Boolean(window.siyuan.config.search?.groupFolded);
     let resultHTML = "";
-    data.forEach((item: IBlock, index: number) => {
+    let currentData;
+    let newData;
+    data.forEach((item: IBlock) => {
         const title = getNotebookName(item.box) + getDisplayName(item.hPath, false);
         if (item.children) {
             resultHTML += `<div class="b3-list-item">
 <span class="b3-list-item__toggle b3-list-item__toggle--hl">
-    <svg class="b3-list-item__arrow b3-list-item__arrow--open"><use xlink:href="#iconRight"></use></svg>
+    <svg class="b3-list-item__arrow${groupFolded ? "" : " b3-list-item__arrow--open"}"><use xlink:href="#iconRight"></use></svg>
 </span>
-${unicode2Emoji(getNotebookIcon(item.box) || Constants.SIYUAN_IMAGE_NOTE, "b3-list-item__graphic", true)}
-<span class="b3-list-item__text" style="color: var(--b3-theme-on-surface)">${escapeGreat(title)}</span>
-</div><div>`;
-            item.children.forEach((childItem, childIndex) => {
-                resultHTML += `<div style="padding-left: 36px" data-type="search-item" class="b3-list-item${childIndex === 0 && index === 0 ? " b3-list-item--focus" : ""}" data-node-id="${childItem.id}">
+${getFileTreeIconHTML(getNotebookIcon(item.box), "notebook", "b3-list-item__graphic", true)}
+<span class="b3-list-item__text" style="color: var(--b3-theme-on-surface)">${escapeHtml(title)}</span>
+</div><div${groupFolded ? ' class="fn__none"' : ""}>`;
+            item.children.forEach((childItem) => {
+                if (focusId) {
+                    if (childItem.id === focusId.currentId) {
+                        currentData = childItem;
+                    }
+                    if (childItem.id === focusId.newId) {
+                        newData = childItem;
+                    }
+                }
+                resultHTML += `<div style="padding-left: 36px" data-type="search-item" class="b3-list-item" data-node-id="${childItem.id}" data-notebook-id="${childItem.box}">
 <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(childItem.type)}"></use></svg>
 ${unicode2Emoji(childItem.ial.icon, "b3-list-item__graphic", true)}
-<span class="b3-list-item__text">${childItem.content}</span>
+<span class="b3-list-item__text${childItem.type === "NodeAttributeView" ? " search__av-content" : ""}">${childItem.content}</span>
+${getAttr(childItem)}
+${childItem.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${childItem.tag.replace(/#/g, "")}</span>` : ""}
 </div>`;
             });
             resultHTML += "</div>";
         } else {
-            resultHTML += `<div class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-type="search-item" data-node-id="${item.id}">
-<div class="b3-list-item__first">
-    <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
-    ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-    <span class="b3-list-item__text">${item.content}</span>
-</div>
-<span class="b3-list-item__text b3-list-item__meta">${escapeGreat(title)}</span>
+            if (focusId) {
+                if (item.id === focusId.currentId) {
+                    currentData = item;
+                }
+                if (item.id === focusId.newId) {
+                    newData = item;
+                }
+            }
+            const mirrors = renderSearchMirrors(item, response?.data.databaseMirrors?.[item.id]);
+            resultHTML += `<div class="b3-list-item b3-list-item--two${mirrors ? " b3-list-item--split" : ""}" data-type="search-item" data-node-id="${item.id}" data-notebook-id="${item.box}">
+    ${mirrors ? '<div class="b3-list-item__summary">' : ""}
+    <div class="b3-list-item__first">
+        <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
+        ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
+        ${renderSearchResultContent(item)}
+        ${getAttr(item)}
+    </div>
+    <div class="fn__flex${mirrors ? " search__mirror-header" : ""}">
+        ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span><span class="fn__space"></span>` : ""}
+        ${mirrors?.toggle ?? ""}
+        <span class="b3-list-item__text b3-list-item__meta${mirrors ? " search__mirror-path" : ""}">${escapeHtml(title)}</span>
+    </div>
+    ${mirrors ? "</div>" + mirrors.list : ""}
 </div>`;
         }
     });
     listElement.innerHTML = resultHTML ||
         `<div class="b3-list-item b3-list-item--focus" data-type="search-new">
-    <svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
+    <svg class="b3-list-item__graphic"><use xlink:href="#iconAddDoc"></use></svg>
     <span class="b3-list-item__text">
-        ${window.siyuan.languages.newFile} <mark>${(document.querySelector("#toolbarSearch") as HTMLInputElement).value}</mark>
+        ${window.siyuan.languages.newFile} <mark>${(document.querySelector("#toolbarSearch") as HTMLTextAreaElement).value}</mark>
     </span>
 </div>`;
+    observeSearchResultSnippets(listElement);
     listElement.scrollTop = 0;
     let countHTML = "";
-    if (response) {
-        countHTML = `<span class="fn__flex-center">${window.siyuan.languages.findInDoc.replace("${x}", response.data.matchedRootCount).replace("${y}", response.data.matchedBlockCount)}</span>
+    if (response && response.data.matchedBlockCount > 0) {
+        const text = getSearchResultCountText(response.data, merged);
+        countHTML = `<span class="fn__flex-center">${text}</span>
 <span class="fn__flex-1"></span>
 <span class="fn__flex-center">${config.page}/${response.data.pageCount || 1}</span>`;
     }
     listElement.previousElementSibling.querySelector('[data-type="result"]').innerHTML = countHTML;
+    if (!currentData) {
+        currentData = newData;
+    }
+    if (!currentData && data.length > 0) {
+        if (data[0].children) {
+            currentData = data[0].children[0];
+        } else {
+            currentData = data[0];
+        }
+    }
+    if (currentData) {
+        const currentList = listElement.querySelector(`[data-node-id="${currentData.id}"]`) as HTMLElement;
+        if (currentList) {
+            currentList.classList.add("b3-list-item--focus");
+            (currentList.parentElement.classList.contains("fn__none") ?
+                currentList.parentElement.previousElementSibling : currentList).scrollIntoView();
+        }
+    }
 };
 
-let toolbarSearchTimeout = 0;
-export const updateSearchResult = (config: Config.IUILayoutTabSearchConfig, element: Element, rmCurrentCriteria = false) => {
-    clearTimeout(toolbarSearchTimeout);
-    toolbarSearchTimeout = window.setTimeout(() => {
-        if (rmCurrentCriteria) {
-            element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
-        }
-        const loadingElement = element.querySelector(".fn__loading--top");
-        loadingElement.classList.remove("fn__none");
-        const previousElement = element.querySelector('[data-type="previous"]');
-        const nextElement = element.querySelector('[data-type="next"]');
-        const inputElement = document.getElementById("toolbarSearch") as HTMLInputElement;
-        if (inputElement.value === "" && (!config.idPath || config.idPath.length === 0)) {
-            fetchPost("/api/block/getRecentUpdatedBlocks", {}, (response) => {
-                onRecentBlocks(response.data, config);
+export const updateSearchResult = (config: Config.IUILayoutTabSearchConfig, element: Element, rmCurrentCriteria = false,
+                                   focusId?: {
+                                       currentId?: string,
+                                       newId?: string
+                                   }) => {
+    updateSearchMethodControls(element, config, true);
+    if (rmCurrentCriteria) {
+        element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
+        element.querySelector("#searchList").innerHTML = "";
+        element.querySelector('[data-type="result"]').innerHTML = "";
+        element.querySelector('[data-type="previous"]').setAttribute("disabled", "disabled");
+        element.querySelector('[data-type="next"]').setAttribute("disabled", "disabled");
+    }
+    const loadingElement = element.querySelector(".fn__loading") as HTMLElement;
+    loadingElement.classList.remove("fn__none");
+    scheduleSearchRequest({
+        element,
+        delay: Constants.TIMEOUT_INPUT,
+        onIdle: () => {
+            if (element.isConnected) {
                 loadingElement.classList.add("fn__none");
-                previousElement.setAttribute("disabled", "true");
-                nextElement.setAttribute("disabled", "true");
-            });
-        } else {
+            }
+        },
+        createTask(version) {
+            loadingElement.style.top = element.querySelector(".b3-list--background").getBoundingClientRect().top + "px";
+            const previousElement = element.querySelector('[data-type="previous"]');
+            const nextElement = element.querySelector('[data-type="next"]');
+            const inputElement = document.getElementById("toolbarSearch") as HTMLTextAreaElement;
+            config.query = inputElement.value;
             if (!config.page) {
                 config.page = 1;
             }
-            if (config.page > 1) {
+            const requestConfig = JSON.parse(JSON.stringify(config)) as Config.IUILayoutTabSearchConfig;
+            const requestFocusId = focusId ? Object.assign({}, focusId) : undefined;
+            if (requestConfig.query === "" && (!requestConfig.idPath || requestConfig.idPath.length === 0)) {
+                return {
+                    version,
+                    run(signal: AbortSignal, isCurrent: () => boolean) {
+                        return fetchPost("/api/block/getRecentUpdatedBlocks", {}, (response) => {
+                            if (!isCurrent()) {
+                                return;
+                            }
+                            onRecentBlocks(response.data, requestConfig, undefined, requestFocusId);
+                            previousElement.setAttribute("disabled", "true");
+                            nextElement.setAttribute("disabled", "true");
+                        }, undefined, undefined, signal);
+                    }
+                };
+            }
+            if (requestConfig.page > 1) {
                 previousElement.removeAttribute("disabled");
             } else {
                 previousElement.setAttribute("disabled", "disabled");
             }
-            fetchPost("/api/search/fullTextSearchBlock", {
-                query: inputElement.value,
-                method: config.method,
-                types: config.types,
-                paths: config.idPath || [],
-                groupBy: config.group,
-                orderBy: config.sort,
-                page: config.page,
-            }, (response) => {
-                onRecentBlocks(response.data.blocks, config, response);
-                loadingElement.classList.add("fn__none");
-                if (config.page < response.data.pageCount) {
-                    nextElement.removeAttribute("disabled");
-                } else {
-                    nextElement.setAttribute("disabled", "disabled");
+            const endpoint = requestConfig.method === 4 ? "/api/search/semanticSearchBlock" : "/api/search/fullTextSearchBlock";
+            const searchParam = buildSearchRequest(requestConfig);
+            // 限定在单个加密 box 内搜索时带 notebook，让内核走加密 db；跨 box 或全局搜索走原函数
+            const idPaths = requestConfig.idPath || [];
+            if (idPaths.length > 0) {
+                const box = idPaths[0].split("/")[0];
+                if (isEncryptedBox(box) && idPaths.every(p => p.split("/")[0] === box)) {
+                    searchParam.notebook = box;
                 }
-            });
+            }
+            return {
+                version,
+                abortable: requestConfig.method !== 4,
+                run(signal: AbortSignal, isCurrent: () => boolean) {
+                    return fetchPost(endpoint, searchParam, (response: APICallbackResponse<APIPOSTRoutes[typeof endpoint]["response"]>) => {
+                        if (!isCurrent()) {
+                            return;
+                        }
+                        onRecentBlocks(response.data.blocks, requestConfig, response, requestFocusId, searchParam.mergeDatabaseMirrors);
+                        if (requestConfig.page < response.data.pageCount) {
+                            nextElement.removeAttribute("disabled");
+                        } else {
+                            nextElement.setAttribute("disabled", "disabled");
+                        }
+                    }, undefined, undefined, signal);
+                }
+            };
         }
-    }, Constants.TIMEOUT_INPUT);
+    });
 };
 
 const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTabSearchConfig) => {
-    const searchInputElement = document.getElementById("toolbarSearch") as HTMLInputElement;
+    let focusTimeout = 0;
+    const searchInputElement = document.getElementById("toolbarSearch") as HTMLTextAreaElement;
     searchInputElement.value = config.k || "";
+    bindSearchInput(searchInputElement, () => config.method);
     searchInputElement.addEventListener("compositionend", (event: InputEvent) => {
         if (event && event.isComposing) {
             return;
@@ -283,20 +420,32 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
             window.siyuan.storage[Constants.LOCAL_SEARCHDATA] = Object.assign({}, config);
             setStorageVal(Constants.LOCAL_SEARCHDATA, window.siyuan.storage[Constants.LOCAL_SEARCHDATA]);
         }
+        saveKeyList("keys", searchInputElement.value, config);
     });
     addClearButton({
         inputElement: searchInputElement,
         className: "toolbar__icon",
+        icon: "iconClear",
         clearCB() {
             config.page = 1;
-            updateSearchResult(config, element);
+            updateSearchResult(config, element, true);
         }
     });
+    if (window.JSAndroid?.showKeyboard || window.JSHarmony?.showKeyboard) {
+        callMobileAppShowKeyboard();
+        focusTimeout = window.setTimeout(() => {
+            focusTimeout = 0;
+            searchInputElement.focus();
+        }, Constants.TIMEOUT_TRANSITION);
+    } else {
+        searchInputElement.focus();
+    }
     const replaceInputElement = element.querySelector(".toolbar .toolbar__title") as HTMLInputElement;
     replaceInputElement.value = config.r || "";
     addClearButton({
         inputElement: replaceInputElement,
         className: "toolbar__icon",
+        icon: "iconClear",
     });
     const criteriaData: Config.IUILayoutTabSearchConfig[] = [];
     initCriteriaMenu(element.querySelector("#criteria"), criteriaData, config);
@@ -305,11 +454,22 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
     const unRefElement = document.querySelector("#searchUnRefPanel");
     const searchListElement = element.querySelector("#searchList") as HTMLElement;
     const localSearch = window.siyuan.storage[Constants.LOCAL_SEARCHASSET] as ISearchAssetOption;
-    element.addEventListener("click", (event: MouseEvent) => {
+    const searchPanelElement = element.firstElementChild as HTMLElement;
+    searchPanelElement.addEventListener("click", (event: MouseEvent) => {
         let target = event.target as HTMLElement;
-        while (target && !target.isSameNode(element)) {
+        while (target && target !== searchPanelElement) {
             const type = target.getAttribute("data-type");
-            if (type === "previous") {
+            if (type === "replaceHistory") {
+                toggleReplaceHistory(target.nextElementSibling as HTMLInputElement);
+                event.stopPropagation();
+                event.preventDefault();
+                break;
+            } else if (type === "assetHistory") {
+                toggleAssetHistory(assetsElement);
+                event.stopPropagation();
+                event.preventDefault();
+                break;
+            } else if (type === "previous") {
                 if (!target.getAttribute("disabled")) {
                     config.page--;
                     updateSearchResult(config, element);
@@ -331,7 +491,7 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 target.classList.add("b3-chip--current");
                 criteriaData.find(item => {
                     if (item.name === target.innerText.trim()) {
-                        updateConfig(element, item, config);
+                        item = updateConfig(element, item, config);
                         return true;
                     }
                 });
@@ -340,13 +500,30 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 break;
             } else if (type === "remove-criteria") {
                 const name = target.parentElement.innerText.trim();
-                fetchPost("/api/storage/removeCriterion", {name});
+                removeSearchCriterion(name);
                 criteriaData.find((item, index) => {
                     if (item.name === name) {
                         criteriaData.splice(index, 1);
                         return true;
                     }
                 });
+                if (target.parentElement.classList.contains("b3-chip--current")) {
+                    config = updateConfig(element, {
+                        removed: true,
+                        sort: 0,
+                        group: 0,
+                        hasReplace: false,
+                        method: 0,
+                        hPath: "",
+                        idPath: [],
+                        k: "",
+                        r: "",
+                        page: 1,
+                        types: getDefaultType(),
+                        subTypes: getDefaultSubType(),
+                        replaceTypes: Object.assign({}, Constants.SIYUAN_DEFAULT_REPLACETYPES),
+                    }, config, true);
+                }
                 if (target.parentElement.parentElement.childElementCount === 1) {
                     target.parentElement.parentElement.classList.add("fn__none");
                 }
@@ -354,7 +531,7 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 event.stopPropagation();
                 event.preventDefault();
                 break;
-            } else if (type === "remove-path") {
+            } else if (type === "remove-path" && !target.hasAttribute("disabled")) {
                 config.idPath = [];
                 config.hPath = "";
                 element.querySelector("#searchPath").classList.add("fn__none");
@@ -389,11 +566,14 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
             } else if (type === "currentPath" && !target.hasAttribute("disabled")) {
                 const editProtyle = getCurrentEditor().protyle;
                 fetchPost("/api/filetree/getHPathsByPaths", {paths: [editProtyle.path]}, (response) => {
+                    if (!Array.isArray(response.data) || typeof response.data[0] !== "string") {
+                        return;
+                    }
                     config.idPath = [pathPosix().join(editProtyle.notebookId, editProtyle.path)];
                     config.hPath = response.data[0];
                     const searchPathElement = element.querySelector("#searchPath");
                     searchPathElement.classList.remove("fn__none");
-                    searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(config.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconCloseRound"></use></svg></div>`;
+                    searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(config.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconClose"></use></svg></div>`;
 
                     const includeElement = element.querySelector('[data-type="include"]');
                     includeElement.classList.remove("toolbar__icon--active");
@@ -404,41 +584,45 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 event.stopPropagation();
                 event.preventDefault();
                 break;
-            } else if (type === "path") {
-                movePathTo((toPath, toNotebook) => {
-                    fetchPost("/api/filetree/getHPathsByPaths", {paths: toPath}, (response) => {
-                        config.idPath = [];
-                        const hPathList: string[] = [];
-                        let enableIncludeChild = false;
-                        toPath.forEach((item, index) => {
-                            if (item === "/") {
-                                config.idPath.push(toNotebook[index]);
-                                hPathList.push(getNotebookName(toNotebook[index]));
-                            } else {
-                                enableIncludeChild = true;
-                                config.idPath.push(pathPosix().join(toNotebook[index], item.replace(".sy", "")));
+            } else if (type === "path" && !target.hasAttribute("disabled")) {
+                movePathTo({
+                    cb: (toPath, toNotebook) => {
+                        fetchPost("/api/filetree/getHPathsByPaths", {paths: toPath}, (response) => {
+                            config.idPath = [];
+                            const hPathList: string[] = [];
+                            let enableIncludeChild = false;
+                            toPath.forEach((item, index) => {
+                                if (item === "/") {
+                                    config.idPath.push(toNotebook[index]);
+                                    hPathList.push(getNotebookName(toNotebook[index]));
+                                } else {
+                                    enableIncludeChild = true;
+                                    config.idPath.push(pathPosix().join(toNotebook[index], item.replace(".sy", "")));
+                                }
+                            });
+                            if (response.data) {
+                                hPathList.push(...response.data);
                             }
+                            config.hPath = hPathList.join(" ");
+
+                            const searchPathElement = element.querySelector("#searchPath");
+                            searchPathElement.classList.remove("fn__none");
+                            searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(config.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconClose"></use></svg></div>`;
+
+                            const includeElement = element.querySelector('[data-type="include"]');
+                            includeElement.classList.add("toolbar__icon--active");
+                            if (enableIncludeChild) {
+                                includeElement.removeAttribute("disabled");
+                            } else {
+                                includeElement.setAttribute("disabled", "disabled");
+                            }
+                            config.page = 1;
+                            updateSearchResult(config, element, true);
                         });
-                        if (response.data) {
-                            hPathList.push(...response.data);
-                        }
-                        config.hPath = hPathList.join(" ");
-
-                        const searchPathElement = element.querySelector("#searchPath");
-                        searchPathElement.classList.remove("fn__none");
-                        searchPathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(config.hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconCloseRound"></use></svg></div>`;
-
-                        const includeElement = element.querySelector('[data-type="include"]');
-                        includeElement.classList.add("toolbar__icon--active");
-                        if (enableIncludeChild) {
-                            includeElement.removeAttribute("disabled");
-                        } else {
-                            includeElement.setAttribute("disabled", "disabled");
-                        }
-                        config.page = 1;
-                        updateSearchResult(config, element, true);
-                    });
-                }, [], undefined, window.siyuan.languages.specifyPath);
+                    },
+                    flashcard: false,
+                    title: window.siyuan.languages.specifyPath
+                });
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -462,35 +646,50 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 event.stopPropagation();
                 event.preventDefault();
                 break;
-            } else if (type === "toggle-replace") {
+            } else if (type === "toggle-replace" && !target.hasAttribute("disabled")) {
+                if (window.siyuan.isPublish) {
+                    return;
+                }
                 config.hasReplace = !config.hasReplace;
                 replaceInputElement.parentElement.classList.toggle("fn__none");
                 target.classList.toggle("toolbar__icon--active");
+                if (config.method === 0 && config.group === 0 && searchInputElement.value) {
+                    config.page = 1;
+                    updateSearchResult(config, element, true);
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
             } else if (type === "more") {
-                moreMenu(config, criteriaData, element, () => {
-                    config.page = 1;
-                    updateSearchResult(config, element, true);
-                }, () => {
-                    updateConfig(element, {
-                        removed: true,
-                        sort: 0,
-                        group: 0,
-                        hasReplace: false,
-                        method: 0,
-                        hPath: "",
-                        idPath: [],
-                        k: "",
-                        r: "",
-                        page: 1,
-                        types: getDefaultType(),
-                        replaceTypes: Object.assign({}, Constants.SIYUAN_DEFAULT_REPLACETYPES),
-                    }, config);
+                toggleMenu({
+                    target: target,
+                    build: (_menu, session) => {
+                        moreMenu(config, criteriaData, element, () => {
+                            config.page = 1;
+                            updateSearchResult(config, element, true);
+                        }, () => {
+                            config = updateConfig(element, {
+                                removed: true,
+                                sort: 0,
+                                group: 0,
+                                hasReplace: false,
+                                method: 0,
+                                hPath: "",
+                                idPath: [],
+                                k: "",
+                                r: "",
+                                page: 1,
+                                types: getDefaultType(),
+                                subTypes: getDefaultSubType(),
+                                replaceTypes: Object.assign({}, Constants.SIYUAN_DEFAULT_REPLACETYPES),
+                            }, config, true);
+                            element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
+                        });
+                        session.show(() => window.siyuan.menus.menu.fullscreen());
+
+                    },
                 });
-                window.siyuan.menus.menu.fullscreen();
-                event.stopPropagation();
+            event.stopPropagation();
                 event.preventDefault();
                 break;
             } else if (type === "replace-all") {
@@ -575,6 +774,15 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 event.stopPropagation();
                 event.preventDefault();
                 break;
+            } else if (type === "search-mirrors" || type === "search-mirror") {
+                if (type === "search-mirrors") {
+                    toggleSearchMirrors(target);
+                } else {
+                    openSearchResult(app, target);
+                }
+                event.stopPropagation();
+                event.preventDefault();
+                break;
             } else if (target.classList.contains("b3-list-item__toggle")) {
                 target.parentElement.nextElementSibling.classList.toggle("fn__none");
                 target.firstElementChild.classList.toggle("b3-list-item__arrow--open");
@@ -583,17 +791,11 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 break;
             } else if (target.classList.contains("b3-list-item")) {
                 if (target.getAttribute("data-type") === "search-new") {
-                    newFileByName(app, searchInputElement.value);
+                    newFile(app, searchInputElement.value);
                 } else if (target.getAttribute("data-type") === "search-item") {
                     const id = target.getAttribute("data-node-id");
                     if (id) {
-                        if (window.siyuan.mobile.editor?.protyle) {
-                            preventScroll(window.siyuan.mobile.editor.protyle);
-                        }
-                        checkFold(id, (zoomIn) => {
-                            openMobileFileById(app, id, zoomIn ? [Constants.CB_GET_ALL, Constants.CB_GET_HL] : [Constants.CB_GET_HL, Constants.CB_GET_CONTEXT, Constants.CB_GET_ROOTSCROLL]);
-                        });
-                        closePanel();
+                        openSearchResult(app, target);
                     } else {
                         if (!target.classList.contains("b3-list-item--focus")) {
                             element.querySelector("#searchAssetList .b3-list-item--focus").classList.remove("b3-list-item--focus");
@@ -614,11 +816,41 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
             target = target.parentElement;
         }
     }, false);
+    return () => clearTimeout(focusTimeout);
 };
 
-export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOCAL_SEARCHDATA] as Config.IUILayoutTabSearchConfig) => {
+export const popSearch = (app: App, searchConfig?: Config.IUILayoutTabSearchConfig, focusInput = false,
+                          options?: SearchOpenOptions) => {
+    const config: Config.IUILayoutTabSearchConfig = JSON.parse(JSON.stringify(window.siyuan.storage[Constants.LOCAL_SEARCHDATA]));
+    const currentEditor = getCurrentEditor();
+    if (currentEditor && isEncryptedBox(currentEditor.protyle.notebookId)) {
+        config.sensitive = true;
+    }
+    if (config.method === 4 && (isDisabledFeature("ai") || !window.siyuan.config.ai.embedding.enabled)) {
+        config.method = 0;
+    }
+    const rangeText = (currentEditor?.protyle.toolbar.range ||
+        (getSelection().rangeCount > 0 ? getSelection().getRangeAt(0) : document.createRange())).toString();
+    if (rangeText) {
+        config.k = rangeText;
+    }
+    if (searchConfig) {
+        Object.keys(searchConfig).forEach((key: keyof Config.IUILayoutTabSearchConfig) => {
+            if (key === "idPath") {
+                config[key] = [...searchConfig[key]];
+            } else {
+                config[key as "r"] = searchConfig[key as "r"];
+            }
+        });
+    }
+    if (options) {
+        applySearchOpenOptions(config, options);
+    }
+
+    if (window.siyuan.isPublish) {
+        config.hasReplace = false;
+    }
     activeBlur();
-    hideKeyboardToolbar();
     let includeChild = true;
     let enableIncludeChild = false;
     config.idPath.forEach(item => {
@@ -630,15 +862,23 @@ export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOC
         }
     });
 
+    let destroySearchEvent: (() => void) | undefined;
+    let destroyed = false;
     openModel({
-        title: `<div class="fn__flex">
-    <input id="toolbarSearch" placeholder="${window.siyuan.languages.showRecentUpdatedBlocks}" class="toolbar__title fn__block">
-    <svg id="toolbarSearchNew" class="toolbar__icon"><use xlink:href="#iconFile"></use></svg>
+        title: `<div class="toolbar__search">
+    <span data-menu="true" class="toolbar__icon toolbar__icon--history" data-type="history">
+        <svg class="svg--mid"><use xlink:href="#iconSearch"></use></svg>
+        <svg class="svg--smaller"><use xlink:href="#iconDown"></use></svg>
+    </span>
+    <textarea id="toolbarSearch" rows="1" placeholder="${window.siyuan.languages.showRecentUpdatedBlocks}" class="toolbar__title fn__block search__input" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <svg id="toolbarSearchNew" class="toolbar__icon"><use xlink:href="#iconAddDoc"></use></svg>
 </div>`,
-        icon: "iconSearch",
         html: `<div class="fn__flex-column" style="height: 100%">
     <div class="toolbar toolbar--border${config.hasReplace ? "" : " fn__none"}">
-        <svg class="toolbar__icon"><use xlink:href="#iconReplace"></use></svg>
+        <span data-menu="true" class="toolbar__icon toolbar__icon--history" data-type="replaceHistory">
+            <svg class="svg--mid"><use xlink:href="#iconReplace"></use></svg>
+            <svg class="svg--smaller"><use xlink:href="#iconDown"></use></svg>
+        </span>
         <input id="toolbarReplace" class="toolbar__title">
         <svg class="fn__rotate fn__none toolbar__icon"><use xlink:href="#iconRefresh"></use></svg>
         <div class="fn__space"></div>
@@ -659,13 +899,13 @@ export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOC
     <div id="searchPath" class="b3-chips${config.hPath ? "" : " fn__none"}" style="background-color: var(--b3-theme-background);">
         <div class="b3-chip b3-chip--middle">
             ${escapeHtml(config.hPath)}
-            <svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconCloseRound"></use></svg>
+            <svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconClose"></use></svg>
         </div>
     </div>
-    <div class="toolbar">
+    <div class="toolbar toolbar--bottom">
         <span class="fn__flex-1"></span>
-        <svg data-type="toggle-replace" class="toolbar__icon${config.hasReplace ? " toolbar__icon--active" : ""}"><use xlink:href="#iconReplace"></use></svg>
-        <svg ${enableIncludeChild ? "" : "disabled"} data-type="include" class="toolbar__icon${includeChild ? " toolbar__icon--active" : ""}"><use xlink:href="#iconCopy"></use></svg>
+        <svg data-type="toggle-replace" class="toolbar__icon${window.siyuan.isPublish ? " fn__none" : ""}${config.hasReplace ? " toolbar__icon--active" : ""}"><use xlink:href="#iconReplace"></use></svg>
+        <svg ${enableIncludeChild ? "" : "disabled"} data-type="include" class="toolbar__icon${includeChild ? " toolbar__icon--active" : ""}"><use xlink:href="#iconInclude"></use></svg>
         <svg data-type="path" class="toolbar__icon"><use xlink:href="#iconFolder"></use></svg>
         <svg ${document.querySelector("#empty").classList.contains("fn__none") ? "" : "disabled"} data-type="currentPath" class="toolbar__icon"><use xlink:href="#iconFocus"></use></svg>
         <svg data-type="expand" class="toolbar__icon${config.group === 0 ? " fn__none" : ""}"><use xlink:href="#iconExpand"></use></svg>
@@ -676,8 +916,11 @@ export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOC
      </div>
      <div class="fn__none fn__flex-column" style="position: fixed;top: 0;width: 100%;background: var(--b3-theme-surface);height: 100%;" id="searchAssetsPanel">
         <div class="toolbar toolbar--border">
-            <svg class="toolbar__icon"><use xlink:href="#iconSearch"></use></svg>
-            <input id="searchAssetInput" placeholder="${window.siyuan.languages.keyword}" class="toolbar__title fn__block">
+           <span data-menu="true" class="toolbar__icon toolbar__icon--history" data-type="assetHistory">
+                <svg class="svg--mid"><use xlink:href="#iconSearch"></use></svg>
+                <svg class="svg--smaller"><use xlink:href="#iconDown"></use></svg>
+            </span>
+            <input spellcheck="false" id="searchAssetInput" placeholder="${window.siyuan.languages.keyword}" class="toolbar__title fn__block">
         </div>
         <div class="toolbar">
             <span class="fn__space"></span>
@@ -688,7 +931,7 @@ export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOC
         </div>
         <div id="searchAssetList" style="overflow:auto;" class="fn__flex-1 b3-list b3-list--background"></div>
         <div id="searchAssetPreview" class="fn__flex-1 search__preview b3-typography" style="padding: 8px;border-bottom: 1px solid var(--b3-border-color);"></div>
-        <div class="toolbar">
+        <div class="toolbar toolbar--bottom">
             <span class="fn__flex-1"></span>
             <svg data-type="queryAsset" class="toolbar__icon"><use xlink:href="#iconRegex"></use></svg>
             <svg data-type="filterAsset" class="toolbar__icon"><use xlink:href="#iconFilter"></use></svg>
@@ -706,20 +949,44 @@ export const popSearch = (app: App, config = window.siyuan.storage[Constants.LOC
             <svg data-type="unRefNext" disabled="disabled" class="toolbar__icon"><use xlink:href="#iconRight"></use></svg>
         </div>
         <div id="searchUnRefList" style="overflow:auto;" class="fn__flex-1 b3-list b3-list--background"></div>
-        <div class="toolbar">
+        <div class="toolbar toolbar--bottom">
             <span class="fn__flex-1"></span>
             <svg data-type="refreshUnRef" class="toolbar__icon"><use xlink:href="#iconRefresh"></use></svg>
             <svg data-type="goSearch" class="toolbar__icon"><use xlink:href="#iconBack"></use></svg>
             <span class="fn__flex-1"></span>
          </div>
     </div>
-     <div class="fn__loading fn__loading--top"><img width="120px" src="/stage/loading-pure.svg"></div>
+     <div class="fn__loading"><span class="b3-loading b3-loading--large" aria-hidden="true"></span></div>
 </div>`,
+        destroyCallback() {
+            destroyed = true;
+            destroySearchEvent?.();
+            activeBlur(true);
+            cancelSearchRequest(document.getElementById("modelMain"));
+        },
         bindEvent(element) {
             document.querySelector("#toolbarSearchNew").addEventListener("click", () => {
-                newFileByName(app, (document.querySelector("#toolbarSearch") as HTMLInputElement).value);
+                newFile(app, (document.querySelector("#toolbarSearch") as HTMLTextAreaElement).value);
             });
-            initSearchEvent(app, element.firstElementChild, config);
+            const historyElement = document.querySelector('.toolbar [data-type="history"]');
+            historyElement.addEventListener("click", () => {
+                toggleSearchHistory(document.querySelector("#model"), config, undefined, element);
+            });
+            destroySearchEvent = initSearchEvent(app, element, config);
+            if (focusInput && isInIOS()) {
+                focusSearchInput(document.querySelector("#toolbarSearch"));
+                // 快捷键先同步打开搜索，路径名称随后补全，保留用户已经切换的搜索范围。
+                void refreshSearchConfigHPath({
+                    config,
+                    resolveHPath: resolveCurrentSearchHPath,
+                    isCurrent: () => !destroyed && element.isConnected,
+                    render: hPath => {
+                        const pathElement = element.querySelector("#searchPath");
+                        pathElement.classList.remove("fn__none");
+                        pathElement.innerHTML = `<div class="b3-chip b3-chip--middle">${escapeHtml(hPath)}<svg data-type="remove-path" class="b3-chip__close"><use xlink:href="#iconClose"></use></svg></div>`;
+                    },
+                });
+            }
             updateSearchResult(config, element);
         }
     });
@@ -747,10 +1014,14 @@ const goAsset = () => {
         }
         assetInputEvent(assetsElement, localSearch);
     });
+    inputElement.addEventListener("blur", () => {
+        saveAssetKeyList(inputElement);
+    });
     assetInputEvent(assetsElement, localSearch);
     addClearButton({
         inputElement,
         className: "toolbar__icon",
+        icon: "iconClear",
         clearCB() {
             assetInputEvent(assetsElement, localSearch);
         }
@@ -778,7 +1049,7 @@ const getUnRefListMobile = (element: Element, page = 1) => {
     fetchPost("/api/search/listInvalidBlockRefs", {
         page,
     }, (response) => {
-        element.parentElement.querySelector(".fn__loading--top").classList.add("fn__none");
+        element.parentElement.querySelector(".fn__loading").classList.add("fn__none");
         const nextElement = element.querySelector('[data-type="unRefNext"]');
         if (page < response.data.pageCount) {
             nextElement.removeAttribute("disabled");
@@ -787,17 +1058,17 @@ const getUnRefListMobile = (element: Element, page = 1) => {
         }
         let resultHTML = "";
         response.data.blocks.forEach((item: IBlock, index: number) => {
-            const title = getNotebookName(item.box) + getDisplayName(item.hPath, false);
+            const title = escapeHtml(getNotebookName(item.box)) + getDisplayName(item.hPath, false);
             resultHTML += `<div class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-type="search-item" data-node-id="${item.id}">
 <div class="b3-list-item__first">
     <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
     ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
     <span class="b3-list-item__text">${item.content}</span>
 </div>
-<span class="b3-list-item__text b3-list-item__meta">${escapeGreat(title)}</span>
+<span class="b3-list-item__text b3-list-item__meta">${title}</span>
 </div>`;
         });
-        element.querySelector("#searchUnRefResult").innerHTML = `<span class="fn__flex-center">${window.siyuan.languages.findInDoc.replace("${x}", response.data.matchedRootCount).replace("${y}", response.data.matchedBlockCount)}</span>
+        element.querySelector("#searchUnRefResult").innerHTML = `<span class="fn__flex-center">${window.siyuan.languages.findInDoc.replace("${x}", String(response.data.matchedRootCount)).replace("${y}", String(response.data.matchedBlockCount))}</span>
 <span class="fn__flex-1"></span>
 <span class="fn__flex-center">${page}/${response.data.pageCount || 1}</span>`;
         element.querySelector("#searchUnRefList").innerHTML = resultHTML || `<div class="search__empty">

@@ -1,25 +1,83 @@
 {
 	"ID": "20210721112206-mhr9wxi",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
-		"updated": "20231120213154"
+		"type": "doc",
+		"updated": "20261211132408"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-ulx7ax3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-ulx7ax3",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set up sync and add devices"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-lm9h041",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-lm9h041",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start on the device with the most complete set of notes. Back up your data, set up the repository key, choose cloud storage, and let the first sync finish."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-g2bdt0x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-g2bdt0x",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On each additional device, select the same cloud directory and use the same repository key. If it already has notes you want to keep, back them up and check the sync direction before overwriting anything."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-ru8ubrs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-ru8ubrs",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To check the setup, write a note with an image. Sync the first device, then the second, and open the note there. With “Download on demand”, the image may download only when you open the note. If something goes wrong, investigate before clearing data or resetting the key."
+				}
+			]
+		},
 		{
 			"ID": "20210721112403-8no39l4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-8no39l4",
-				"updated": "20210721112403"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "What gets synced?"
 				}
 			]
 		},
@@ -28,7 +86,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210721112403-0ft3r91",
-				"updated": "20210721113101"
+				"updated": "20260917202413"
 			},
 			"Children": [
 				{
@@ -42,7 +100,212 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " folder data consistent on multiple devices, including asset files, templates, widgets, and notebook data."
+					"Data": "​ folder logically consistent across devices, including assets, custom icons, third-party theme and icon packages, plugins, code snippets, templates, widgets, and document data. With on-demand downloads, some asset content may not yet be stored on this device."
+				}
+			]
+		},
+		{
+			"ID": "20261102100000-9iwlyi8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102100000-9iwlyi8",
+				"updated": "20261102100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Synchronization transfers documents in their original format even when this version cannot read them. Unsupported documents cannot be opened or edited and are excluded from the local content index; upgrade to a version supporting their format to read them. Other compatible documents continue to synchronize normally. This does not guarantee safe mixed use with older clients: editing caches in older versions may still overwrite newer content."
+				}
+			]
+		},
+		{
+			"ID": "20220831004158-x62olku",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220831004158-x62olku",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​​: "
+				}
+			]
+		},
+		{
+			"ID": "20230220103708-l6sdi3r",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230220103708-l6sdi3r",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"ID": "20210721160159-gc5tin2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20210721160159-gc5tin2",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20210721160159-keim8rq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210721160159-keim8rq",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not use a third-party sync disk and SiYuan sync at the same time, it may cause data damage"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614203414-pbzjiyc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614203414-pbzjiyc",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20260614203414-jn0eoni",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614203414-jn0eoni",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "SiYuan will automatically detect if the workspace is located in a third-party sync directory. If detected, it will force exit to prevent data corruption"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230220103711-5uo9kru",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230220103711-5uo9kru",
+						"updated": "20230220103712"
+					},
+					"Children": [
+						{
+							"ID": "20230220103711-ur0xszr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230220103711-ur0xszr",
+								"updated": "20230220103712"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Before enabling synchronization, please ensure that the system time of all devices participating in the synchronization is consistent"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230220103708-fmphm6k",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230220103708-fmphm6k",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20230220103708-ml52xbc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230220103708-ml52xbc",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "For a large dataset, export a Data archive using "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "App"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Export Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", transfer it to the new device, and use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Import Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ on the same settings page there before configuring synchronization"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -52,7 +315,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20210721112403"
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
@@ -66,23 +329,37 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220703231817-nbhxxb6",
-				"updated": "20220821170709"
+				"updated": "20261024161816"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After "
+					"Data": "First "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220615120602-iya2886",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "initializing the data repo key"
+					"TextMarkTextContent": "initialize the data repository key"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", if all goes well, the synchronization is already configured. If you are not familiar with synchronization configuration, it is recommended to open the synchronization configuration wizard by clicking the synchronization button. It is easier to configure through the wizard."
+					"Data": ", then choose a storage provider, configure a sync target, and enable synchronization. Use the sync button to open the setup wizard if you need guidance."
+				}
+			]
+		},
+		{
+			"ID": "20261103104841-cb869f1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261103104841-cb869f1",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the preview has expired, refresh it and review the changes before choosing a sync direction."
 				}
 			]
 		},
@@ -117,7 +394,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If you need to pause sync, you can turn off the option "
+									"Data": "To pause sync, turn off "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -131,7 +408,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cloud"
+									"TextMarkTextContent": "Account & Sync"
 								},
 								{
 									"Type": "NodeText",
@@ -140,7 +417,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enable cloud sync"
+									"TextMarkTextContent": "Sync"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Cloud sync"
 								}
 							]
 						}
@@ -180,110 +466,430 @@
 			]
 		},
 		{
-			"ID": "20220831004158-x62olku",
-			"Type": "NodeParagraph",
+			"ID": "20261011151543-4pvea6y",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20220831004158-x62olku",
-				"updated": "20220831004508"
+				"id": "20261011151543-4pvea6y",
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​: "
+					"Data": "Configure third-party sync"
 				}
 			]
 		},
 		{
-			"ID": "20230220103708-l6sdi3r",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261011151543-l4oq2bn",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230220103708-l6sdi3r",
-				"updated": "20230220103712"
+				"id": "20261011151543-l4oq2bn",
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
-					"ID": "20230220103711-5uo9kru",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230220103711-5uo9kru",
-						"updated": "20230220103712"
-					},
-					"Children": [
-						{
-							"ID": "20230220103711-ur0xszr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230220103711-ur0xszr",
-								"updated": "20230220103712"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Before enabling synchronization, please ensure that the system time of all devices participating in the synchronization is consistent"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Under "
 				},
 				{
-					"ID": "20230220103708-fmphm6k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230220103708-fmphm6k",
-						"updated": "20230220103708"
-					},
-					"Children": [
-						{
-							"ID": "20230220103708-ml52xbc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230220103708-ml52xbc",
-								"updated": "20230220103710"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If the amount of data is large, it is recommended to export the data package through "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export-Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ in the settings, and then send the data package to the new device by manual copying or other methods, and export the data package on the new device. Go to "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import - Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, and finally configure synchronization"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", select S3, WebDAV, or Local file system and open its settings. Local file system is available only with the standard desktop and Docker kernels. Enter a path on the machine or inside the container running the kernel."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-ztfy57c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-ztfy57c",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On macOS or Linux, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
+				}
+			]
+		},
+		{
+			"ID": "20261020224352-z87gp3i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020224352-z87gp3i",
+				"updated": "20261211132408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enter the WebDAV address, refresh the list under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud sync directory"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and choose a directory. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Test connection"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to check the connection before saving."
+				}
+			]
+		},
+		{
+			"ID": "20261102160000-9592b55",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102160000-9592b55",
+				"updated": "20261102160000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For S3 and WebDAV endpoints without a protocol, dotted hostnames use HTTPS by default; IP addresses, localhost, and single-label hostnames use HTTP. To connect to an HTTP-only service using a dotted hostname, enter http:// explicitly. Explicit http:// and https:// addresses are preserved, including saved configurations."
+				}
+			]
+		},
+		{
+			"ID": "20261122184916-ucidw1n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122184916-ucidw1n",
+				"updated": "20261122184916"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When configuring WebDAV sync, use an explicit https:// endpoint with a trusted server certificate and set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "TLS Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261102113000-c64909d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102113000-c64909d",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before changing the sync location, SiYuan saves open edits and takes a local snapshot. The first sync to an empty location uploads local data. If the new location already contains data, review what will be uploaded, replaced, or deleted, then choose to upload local data or restore from the new location. If the preview changes, check it and confirm again. The pre-switch snapshot is available in Data history."
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-h1km9eh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-h1km9eh",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To stop using a service, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Clear configuration"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its configuration dialog and confirm. This removes the saved address and credentials, and disables sync if this is the current service. Local notes and cloud data remain intact."
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-hbd6s1c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-hbd6s1c",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If changing or clearing the current source is blocked because resources or historical snapshots are incomplete, restore access to the original source and finish downloading all resources before trying again. A failed save or clear keeps the effective configuration and the draft."
+				}
+			]
+		},
+		{
+			"ID": "20261020231029-lr7z60a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-lr7z60a",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sync usually runs in the background. Click the sync icon to see its progress. Resume editing when local changes have been applied and documents have refreshed. To stop partway through, choose Cancel and wait for recovery to finish."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fm1y55t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fm1y55t",
+				"updated": "20261202181022"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync. If a window times out before confirming its edits are saved, bring it to the foreground. You can sync manually, or wait five minutes for automatic sync to become available again."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-n2h2yit",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-n2h2yit",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Editing pauses only while local changes are applied and affected documents are refreshed, including recovery after cancellation. Click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cancel"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to request cancellation of preparation, network transfer, or file restoration."
+				}
+			]
+		},
+		{
+			"ID": "20261020231029-kuhlekv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-kuhlekv",
+				"updated": "20261020231029"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Canceling keeps the files already transferred. Sync again to finish the rest. If the device is low on space, free up space before retrying."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-022q2es",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260905184908-022q2es",
+				"updated": "20261105042900"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Asset downloads"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-jpha7l7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-jpha7l7",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose how to download assets under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Asset downloads"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". This setting applies only to this device."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-5jlxwbn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-5jlxwbn",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Download all is the default. On-demand mode still fully syncs documents, database definitions, and the asset list. Required assets are downloaded when displaying images, audio, video, PDFs, or other content, or when opening asset links. Encrypted notebook assets still require the notebook to be unlocked."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-2t2p88b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-2t2p88b",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Downloaded assets remain on this device and continue to receive updates during subsequent syncs. Enabling on-demand downloads does not remove existing files or immediately free their storage space."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-bb2w63n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-bb2w63n",
+				"updated": "20260905191024"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You need a connection to open assets that are still in the cloud. Local snapshots may rely on the cloud, so keep a separate offline backup. If SiYuan cannot retrieve a required asset when downloading a full snapshot, exporting, or restoring data, it reports an error."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-yzvkosv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-yzvkosv",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before changing the sync destination, resetting the repository, or opening this workspace in an older version of SiYuan, switch to “Download all”. Wait for current assets and older versions needed by local snapshots to finish downloading. If the download fails, the current mode stays in effect. Reconnect and try again."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-1wxzlh9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-1wxzlh9",
+				"updated": "20261105042900"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only the account or cloud region is wrong, sign in to the original account in its original region and try again. You can switch while signed out or with sync off if the download state is valid and all required data is local. Signing in cannot fix a changed cloud directory or repository key, or a missing or damaged download state. Keep the workspace and original backups. Never delete state files or repository markers to bypass checks."
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-ws3euhl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-ws3euhl",
+				"updated": "20261012014859"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Themes and icons"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260917190844-p6hrspl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260917190844-p6hrspl",
+				"updated": "20260918195936"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Installing, updating, or removing a theme or icon pack affects all synced devices. Each device can choose which theme and icons to use. Images, fonts, and other files in each pack always download in full. Rolling back to a snapshot that lacks a pack removes it."
 				}
 			]
 		},
@@ -293,12 +899,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121305-3yj6w9y",
-				"updated": "20230219121305"
+				"updated": "20261203182003"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Synchronous mode"
+					"Data": "Sync modes"
 				}
 			]
 		},
@@ -307,12 +913,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230219121305-p0gorey",
-				"updated": "20230219121334"
+				"updated": "20261024163013"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Three synchronization modes are supported in "
+					"Data": "Choose a mode under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -321,25 +927,34 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud"
+					"TextMarkTextContent": "Account & Sync"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud Sync Mode"
+					"TextMarkTextContent": "Sync"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​:"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud sync mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -349,7 +964,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230219121305-c1bb9y3",
-				"updated": "20230219121414"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
@@ -361,7 +976,7 @@
 					},
 					"Properties": {
 						"id": "20230219121305-e5kvdxk",
-						"updated": "20230219121414"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -374,74 +989,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Auto"
-								}
-							]
-						},
-						{
-							"ID": "20230219121305-8v43t1f",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230219121305-8v43t1f",
-								"updated": "20230219121305"
-							},
-							"Children": [
-								{
-									"ID": "20230219121305-oeasqmw",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230219121305-oeasqmw",
-										"updated": "20230219121305"
-									},
-									"Children": [
-										{
-											"ID": "20230219121305-0tp4568",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230219121305-0tp4568",
-												"updated": "20230219121305"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "A synchronization will be performed when starting and exiting, and a synchronization will be performed 30 seconds after the data in use is no longer changed"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230219121305-1v7emdo",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230219121305-1v7emdo",
-										"updated": "20230219121305"
-									},
-									"Children": [
-										{
-											"ID": "20230219121305-zbe6x4l",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230219121305-zbe6x4l",
-												"updated": "20230219121305"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Data merging and overwriting are determined by the synchronization algorithm, please refer to the following working principle introduction"
-												}
-											]
-										}
-									]
+									"Data": "Auto syncs when you start SiYuan, quit normally, or stop making changes for the set interval"
 								}
 							]
 						}
@@ -469,74 +1017,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Manual"
-								}
-							]
-						},
-						{
-							"ID": "20230219121305-loytnxh",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230219121305-loytnxh",
-								"updated": "20230219121305"
-							},
-							"Children": [
-								{
-									"ID": "20230219121305-zwmdofi",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230219121305-zwmdofi",
-										"updated": "20230219121305"
-									},
-									"Children": [
-										{
-											"ID": "20230219121305-c0jme5p",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230219121305-c0jme5p",
-												"updated": "20230219121305"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Only one synchronization is performed when starting and exiting, and manual triggering of synchronization is required during use"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230219121305-etdc7gq",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230219121305-etdc7gq",
-										"updated": "20230219121305"
-									},
-									"Children": [
-										{
-											"ID": "20230219121305-75n6qwb",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230219121305-75n6qwb",
-												"updated": "20230219121305"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Data merging and overwriting are determined by the synchronization algorithm, please refer to the following working principle introduction"
-												}
-											]
-										}
-									]
+									"Data": "Manual syncs at startup and on normal exit. During a session, start sync yourself"
 								}
 							]
 						}
@@ -564,11 +1045,53 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Full manual sync: no sync at startup and exit, fully manual control of sync timing and sync direction"
+									"Data": "With Full manual sync, you decide when to sync and whether to upload or download. Nothing syncs automatically at startup or exit"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261203182003-6bb0379",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203182003-6bb0379",
+				"updated": "20261203182003"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Full manual sync shows the local and cloud file counts and how many files are expected to be sent, overwritten, or deleted before you confirm. Downloading applies the cloud snapshot and may delete files that exist only on this device. If there is no cloud snapshot yet, only upload is available. If either snapshot changes, review the updated preview and confirm the direction again."
+				}
+			]
+		},
+		{
+			"ID": "20261126185000-c2e9d5b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126185000-c2e9d5b",
+				"updated": "20261126185000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When downloading older widgets, SiYuan fixes file paths. If several paths now point to one file, SiYuan keeps the version whose path was already correct and saves other versions in data history. If it cannot decide which version to keep, sync stops and reports the conflict."
+				}
+			]
+		},
+		{
+			"ID": "20261026111206-481cuuh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026111206-481cuuh",
+				"updated": "20261026115057"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If sync holds up exit for more than 12 seconds, you can skip sync and quit. Unsynced changes stay on this device only."
 				}
 			]
 		},
@@ -578,12 +1101,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121305-n0v0nlb",
-				"updated": "20230219121539"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How Auto/Manual mode works"
+					"Data": "How do Auto and Manual merge changes?"
 				}
 			]
 		},
@@ -597,7 +1120,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan performs corresponding operations by comparing cloud data snapshots and local data snapshots:"
+					"Data": "SiYuan compares the local and cloud snapshots and syncs only changes."
 				}
 			]
 		},
@@ -607,37 +1130,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220703232248-j1dq9w6",
-				"updated": "20220703232358"
+				"updated": "20260918195936"
 			},
 			"Children": [
-				{
-					"ID": "20220703232248-anr56yy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220703232248-anr56yy",
-						"updated": "20220703232248"
-					},
-					"Children": [
-						{
-							"ID": "20220703232248-sq7sqfd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703232248-sq7sqfd",
-								"updated": "20220703232248"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If the snapshots are the same, ignore this synchronization"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20220703232248-nuapm43",
 					"Type": "NodeListItem",
@@ -647,7 +1142,7 @@
 					},
 					"Properties": {
 						"id": "20220703232248-nuapm43",
-						"updated": "20220703232358"
+						"updated": "20260918195936"
 					},
 					"Children": [
 						{
@@ -660,7 +1155,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the snapshots are different, upload the local changes from the last sync to the cloud, and merge the latest changes from the cloud to the local"
+									"Data": "Edits to different files merge automatically. SiYuan uploads your local changes and downloads changes from the cloud"
 								}
 							]
 						},
@@ -670,37 +1165,9 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20220703232248-kl3io11",
-								"updated": "20220703232358"
+								"updated": "20260918195936"
 							},
 							"Children": [
-								{
-									"ID": "20220703232248-z2ww7lp",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220703232248-z2ww7lp",
-										"updated": "20220703232248"
-									},
-									"Children": [
-										{
-											"ID": "20220703232248-qj3gsdd",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220703232248-qj3gsdd",
-												"updated": "20220703232248"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Merge directly if there is no conflict between the changes at both ends"
-												}
-											]
-										}
-									]
-								},
 								{
 									"ID": "20220703232248-jneoxfm",
 									"Type": "NodeListItem",
@@ -710,7 +1177,7 @@
 									},
 									"Properties": {
 										"id": "20220703232248-jneoxfm",
-										"updated": "20220703232358"
+										"updated": "20260918195936"
 									},
 									"Children": [
 										{
@@ -718,12 +1185,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20220703232248-x7l12qz",
-												"updated": "20220703232358"
+												"updated": "20260918195936"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "If there is a file conflict, the local will overwrite the cloud, and the conflicting files from the cloud will be generated in the data history."
+													"Data": "If two devices edit the same file independently, SiYuan keeps one version and saves the other in Data history on the device that detected the conflict. This also applies to theme and icon files"
 												}
 											]
 										}
@@ -745,7 +1212,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The automatic synchronization time interval algorithm is described as follows:"
+					"Data": "In Auto mode, the last change determines when the next sync starts."
 				}
 			]
 		},
@@ -755,7 +1222,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220510105000-03p25i0",
-				"updated": "20220510105000"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
@@ -767,7 +1234,7 @@
 					},
 					"Properties": {
 						"id": "20220510105000-soqifkx",
-						"updated": "20220510105000"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -775,12 +1242,48 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220510105000-p9xg0yf",
-								"updated": "20220510105000"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After 30 seconds of data change, if there is no further change, a comparison will be made, and if it continues to change, it will be delayed by 30 seconds"
+									"Data": "Set the delay under "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Account & Sync"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Sync"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Sync interval"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". The default is 30 seconds and the range is 30 to 43,200 seconds. Each new change restarts the timer"
 								}
 							]
 						}
@@ -795,7 +1298,7 @@
 					},
 					"Properties": {
 						"id": "20220510105000-ouj6xo5",
-						"updated": "20220510105000"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -803,16 +1306,145 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220510105000-eps1jp2",
-								"updated": "20220510105000"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If there is no data change, it will be incremented by 5 minutes, 8 minutes, 16 minutes, 32 minutes..."
+									"Data": "When no data changes are found, the interval between automatic checks increases; new data changes schedule sync using the configured interval again"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261016111431-tjkwrig",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261016111431-tjkwrig",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sync perception and LAN acceleration"
+				}
+			]
+		},
+		{
+			"ID": "20261016111431-8v5b36n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016111431-8v5b36n",
+				"updated": "20261016111710"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync perception"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to start syncing sooner when the SiYuan cloud sends a notification. This works only in Auto mode and is unavailable in Docker."
+				}
+			]
+		},
+		{
+			"ID": "20261016111431-hvkyscs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016111431-hvkyscs",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "LAN sync acceleration"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " enabled, SiYuan tries to download encrypted data from nearby devices on the same network first. They must use the same repository key and sync destination. For S3, match Endpoint, Bucket, and Region exactly. Do not mix auto with a named Region. Sync still needs a cloud connection and downloads from the cloud if the local transfer fails."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-sqpyaj7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-sqpyaj7",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Docker kernels do not provide LAN acceleration. LAN notifications trigger synchronization only in automatic mode."
 				}
 			]
 		},
@@ -822,12 +1454,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220307095105-is2jz8h",
-				"updated": "20220307095105"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Scenario example"
+					"Data": "Continue a note on another device"
 				}
 			]
 		},
@@ -836,12 +1468,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220307095105-pdveh7f",
-				"updated": "20220307095118"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "From the above working principle, we can know that SiYuan only supports alternate synchronization of data on multiple devices: after synchronization is completed on device A, synchronization is performed on device B. Simultaneous synchronization of multiple devices cannot be supported, so unexpected data overwriting will occur."
+					"Data": "Editing a note on two devices at once can cause a conflict even with sync perception and LAN acceleration enabled."
 				}
 			]
 		},
@@ -851,12 +1483,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220307095105-xr4ht8a",
-				"updated": "20220703232432"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Normal scenario"
+					"Data": "When to sync"
 				}
 			]
 		},
@@ -868,7 +1500,7 @@
 			},
 			"Properties": {
 				"id": "20220307095105-z02ucyo",
-				"updated": "20220307095105"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
@@ -881,19 +1513,21 @@
 						"Num": 1
 					},
 					"Properties": {
-						"id": "20220307095105-hbj4ovp"
+						"id": "20220307095105-hbj4ovp",
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
 							"ID": "20220307095105-i864hxu",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20220307095105-i864hxu"
+								"id": "20220307095105-i864hxu",
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Execute synchronization after editing on device A (by triggering synchronization automatically or manually), at this time, the cloud data will be overwritten by the data of device A, that is, the cloud and device A keep the same data"
+									"Data": "After writing on your laptop, wait for sync to finish before closing the lid"
 								}
 							]
 						}
@@ -909,93 +1543,25 @@
 						"Num": 2
 					},
 					"Properties": {
-						"id": "20220307095105-q12j7j7"
+						"id": "20220307095105-q12j7j7",
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
 							"ID": "20220307095105-l0xxcoe",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20220307095105-l0xxcoe"
+								"id": "20220307095105-l0xxcoe",
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Execute synchronization on device B. At this time, the data of device B will be overwritten by the cloud data, that is, the cloud and devices A and B keep the same data"
+									"Data": "Sync your phone and check that your latest edits are there before continuing. Do the same when you switch back"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220307095105-3mv34vh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20220307095105-3mv34vh"
-					},
-					"Children": [
-						{
-							"ID": "20220307095105-2adzw18",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220307095105-2adzw18"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After editing on device B, perform synchronization again. At this time, the cloud data will be overwritten by device B data, that is, the cloud and device B keep the same data."
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220307095105-pwlmtr3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20220307095105-pwlmtr3"
-					},
-					"Children": [
-						{
-							"ID": "20220307095105-bivgvtw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220307095105-bivgvtw"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Execute synchronization on device A. At this time, the data of device A will be overwritten by the cloud data, that is, the cloud and devices A and B keep the same data"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220307095105-imseszh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220307095105-imseszh",
-				"updated": "20220307095105"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In this scenario, the process of using synchronization is performed alternately on devices A and B, which can ensure that data synchronization is completed normally as expected."
 				}
 			]
 		},
@@ -1005,12 +1571,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220703232421-8zpzkw4",
-				"updated": "20220703232435"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Conflict scenario"
+					"Data": "What if both copies changed?"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-7bl63bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-7bl63bn",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
 				}
 			]
 		},
@@ -1022,7 +1602,7 @@
 			},
 			"Properties": {
 				"id": "20220703232421-gmxxahn",
-				"updated": "20221009104451"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1036,7 +1616,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-tfvngal",
-						"updated": "20220703232625"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -1044,12 +1624,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-vhp8oio",
-								"updated": "20220703232625"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Sync after editing the file a on device A"
+									"Data": "You edit a note on your laptop and sync it to the cloud"
 								}
 							]
 						}
@@ -1066,7 +1646,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-wfhhavr",
-						"updated": "20220703232627"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -1074,12 +1654,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-2wl7eyb",
-								"updated": "20220703232627"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Sync after editing the file a on device B"
+									"Data": "You continue editing the old copy on your phone before it receives those changes, then sync the phone"
 								}
 							]
 						}
@@ -1096,7 +1676,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-axvmpcs",
-						"updated": "20221009104451"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1104,12 +1684,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-r4nw5op",
-								"updated": "20221009104451"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "At this time, the cloud file a will be overwritten by a of the B device, and the history of the previous A device file a will be generated on the B device"
+									"Data": "If the edits conflict, open Data history on your phone to find the other version. Copy anything you want to keep into the current note"
 								}
 							]
 						}
@@ -1123,7 +1703,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-b62c3ph",
-				"updated": "20210901163529"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1139,7 +1719,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210721112403-th2r6zf",
-				"updated": "20231120213154"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1164,71 +1744,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Synchronization will not be triggered in the case "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "of"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " sudden disconnection such "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "as"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " sleep or shutdown, please manually click the synchronization button to synchronize"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210721160159-gc5tin2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210721160159-gc5tin2",
-						"updated": "20210721160206"
-					},
-					"Children": [
-						{
-							"ID": "20210721160159-keim8rq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160159-keim8rq",
-								"updated": "20210721160206"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " not use a third-party sync disk and "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " sync "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "at"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " the same time, it may cause data damage"
+									"Data": "Sleep, shutdown, or a lost connection can interrupt sync. Sync manually after reconnecting"
 								}
 							]
 						}
@@ -1270,7 +1786,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20231120213145-qvushc7"
+						"id": "20231120213145-qvushc7",
+						"updated": "20231120213145"
 					},
 					"Children": [
 						{
@@ -1283,7 +1800,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In the automatic synchronization mode, if you need to exit, please use the normal exit method (for example, do not use sliding to remove on the mobile APP, do not use the end process to force close on the desktop) to ensure data sync"
+									"Data": "Quit SiYuan normally to sync on exit. Swiping away the mobile app or forcing the process to stop can skip sync"
 								}
 							]
 						}
@@ -1298,7 +1815,7 @@
 					},
 					"Properties": {
 						"id": "20231120213153-tpjbi5o",
-						"updated": "20231120213154"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -1306,12 +1823,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231120213154-sjzx64a",
-								"updated": "20231120213154"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the data snapshot takes more than 12 seconds before data synchronization, you will be prompted to clean up the data warehouse. If you need to change the default time, you can use the following two methods."
+									"Data": "If creating a snapshot before sync takes more than 12 seconds, SiYuan suggests cleaning up the repository. You can adjust this threshold in either of two ways"
 								}
 							]
 						},
@@ -1346,7 +1863,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Environment variable "
+													"Data": "Set the environment variable "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1355,7 +1872,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​, for example "
+													"Data": " in milliseconds. For example, "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1364,7 +1881,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​, the unit is milliseconds"
+													"Data": " sets the threshold to 30 seconds"
 												}
 											]
 										}
@@ -1392,7 +1909,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Directly modify "
+													"Data": "Quit SiYuan and edit "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1401,7 +1918,12 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ in workspace/conf/conf.json"
+													"Data": " in "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "workspace/conf/conf.json"
 												}
 											]
 										}
@@ -1414,12 +1936,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231120213154-aoykqw3",
-								"updated": "20231120213154"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The minimum value can only be configured to "
+									"Data": "The minimum is "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1428,7 +1950,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ (12 seconds), and the maximum value is not limited; when starting, environment variables will be read first to overwrite the values in the conf file."
+									"Data": " (12 seconds). At startup the environment variable takes priority"
 								}
 							]
 						}

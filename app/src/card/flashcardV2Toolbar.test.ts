@@ -1,0 +1,186 @@
+import * as assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import {runInNewContext} from "node:vm";
+import {ScriptTarget, transpileModule} from "typescript";
+
+const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+const start = source.indexOf("let flashcardReviewPickerPending =");
+const end = source.indexOf("export const openFlashcardV2ReviewSets =", start);
+const compiled = transpileModule(source.slice(start, end).replaceAll("export const", "const") +
+    "\n({openFlashcardV2ReviewPicker, openFlashcardV2ToolbarMenu});", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+type OpeningMode = "choose" | "preferredOrChoose" | "preferredOrAll" | "all";
+
+const tick = () => new Promise<void>(resolve => setImmediate(resolve));
+
+const launcher = (preferredReviewSetID?: string) => {
+    let lists = 0;
+    let preferenceLookups = 0;
+    let dialogs = 0;
+    let resolveList: () => void;
+    let resolved = false;
+    let close: () => void;
+    const sessions: [string, string][] = [];
+    const config = {flashcard: {preferredReviewSetID}};
+    const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    const testState = runInNewContext(compiled, {
+        window: {siyuan: {config, languages, dialogs: []}},
+        isMobile: () => false,
+        ensureFlashcardV2: (callback: () => void) => callback(),
+        readFlashcardV2Revision: (value: unknown) => value,
+        getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
+        isFlashcardReviewSet: () => true,
+        availableFlashcardV2ReviewResume: (): undefined => undefined,
+        flashcardV2ReviewOptionsHTML: () => "",
+        flashcardV2StudyOrderHTML: () => "",
+        bindFlashcardV2ReviewOptions: () => () => ({}),
+        fetchSyncPost: async (url: string, payload: {entityID?: string}) => {
+            assert.equal(url, "/api/flashcard/getEntity");
+            preferenceLookups++;
+            const found = payload.entityID === "preferred";
+            return {code: 0, data: {found, revision: found ?
+                {entityID: "preferred", payload: {name: "Chosen deck", defaultReviewMode: "reinforcement"}} : null}};
+        },
+        fetchPost: (url: string, _params: unknown, callback: (r: object) => void) => {
+            assert.equal(url, "/api/flashcard/listEntities");
+            lists++;
+            return new Promise<void>(resolve => {
+                resolveList = () => {
+                    if (resolved) { return; }
+                    resolved = true;
+                    callback({data: {entities: []}});
+                    resolve();
+                };
+            });
+        },
+        openFlashcardV2ReviewSession: (_app: unknown, id: string, _name: string, options: {reviewMode: string}) => {
+            sessions.push([id, options.reviewMode]);
+        },
+        Dialog: class {
+            element = {isConnected: true, querySelectorAll: (): never[] => [], querySelector: () => ({}), addEventListener() {}};
+            constructor(options: {destroyCallback: () => void}) {
+                dialogs++;
+                close = () => { this.element.isConnected = false; options.destroyCallback(); };
+            }
+        },
+    }) as {openFlashcardV2ReviewPicker: (app: object, mode?: OpeningMode) => void};
+    return {sessions, show: (mode: OpeningMode = "preferredOrChoose") => testState.openFlashcardV2ReviewPicker({}, mode),
+        listCount: () => lists, preferenceCount: () => preferenceLookups, dialogCount: () => dialogs, finishList: () => resolveList(), close: () => close()};
+};
+
+test("toolbar opens a valid preferred deck using the deck's review mode", async () => {
+    const h = launcher("preferred");
+    h.show();
+    h.show();
+    await tick();
+    assert.deepEqual(h.sessions, [["preferred", "reinforcement"]]);
+    assert.equal(h.listCount(), 0);
+});
+
+test("unavailable or bypassed preference uses a single picker for concurrent clicks", async () => {
+    for (const [preferred, usePreferred] of [[undefined, "preferredOrChoose"], ["missing", "preferredOrChoose"], ["preferred", "choose"]] as const) {
+        const h = launcher(preferred);
+        h.show(usePreferred);
+        h.show(usePreferred);
+        await tick();
+        assert.equal(h.listCount(), 1);
+        h.finishList();
+        await tick();
+        h.show(usePreferred);
+        assert.equal(h.dialogCount(), 1);
+        assert.equal(h.listCount(), 1);
+        assert.deepEqual(h.sessions, []);
+        h.close();
+        h.show(usePreferred);
+        await tick();
+        assert.equal(h.listCount(), 2);
+    }
+});
+
+test("explicit all-card review opens the workspace without resolving the preferred deck or showing the picker", async () => {
+    const h = launcher("preferred");
+    h.show("all");
+    await tick();
+    assert.deepEqual(h.sessions, [["", "normal"]]);
+    assert.equal(h.listCount(), 0);
+    assert.equal(h.preferenceCount(), 0);
+    assert.equal(h.dialogCount(), 0);
+});
+
+test("global review uses a valid preferred deck and falls back to all cards without showing the picker", async () => {
+    for (const [preferred, expected] of [["preferred", ["preferred", "reinforcement"]],
+        [undefined, ["", "normal"]], ["missing", ["", "normal"]]] as const) {
+        const h = launcher(preferred);
+        h.show("preferredOrAll");
+        h.show("preferredOrAll");
+        await tick();
+        assert.deepEqual(h.sessions, [expected]);
+        assert.equal(h.listCount(), 0);
+        assert.equal(h.dialogCount(), 0);
+    }
+});
+
+test("deck management shows healthy counts and refreshes only the deck whose conflict was resolved", () => {
+    const renderStart = source.indexOf("const renderReviewSet =");
+    const renderEnd = source.indexOf("const editableReviewSetPredicates:");
+    const managementStart = source.indexOf("const showFlashcardV2ReviewSets =");
+    const management = transpileModule(source.slice(renderStart, renderEnd) + source.slice(managementStart, end) +
+        "\nshowFlashcardV2ReviewSets;", {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
+    const deck = (entityID: string, name: string) => ({entityID, revisionID: name, payload: {name}});
+    const rows = ["healthy", "conflicted"].map(id => ({dataset: {id}, contains: () => false, outerHTML: ""}));
+    const summaryRequests: string[][] = [];
+    let click: (event: {target: object}) => void;
+    let resolve: () => void;
+    let resolved = false;
+    const show = runInNewContext(management, {
+        window: {siyuan: {languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
+        document: {activeElement: null},
+        isMobile: () => false,
+        escapeHtml: (value: string) => value,
+        escapeAttr: (value: string) => value,
+        readFlashcardV2Revision: (value: unknown) => value,
+        getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
+        isFlashcardReviewSet: () => true,
+        Dialog: class {
+            element = {isConnected: true, querySelectorAll: () => rows,
+                addEventListener: (_event: string, listener: typeof click) => { click = listener; }};
+        },
+        fetchPost: (url: string, params: {reviewSetIDs?: string[]; entityID?: string}, callback: (r: object) => void) => {
+            if (url === "/api/flashcard/listEntities") {
+                callback({data: {entities: [deck("healthy", "Healthy"), deck("conflicted", "Conflicted")]}});
+            } else if (url === "/api/flashcard/getEntity") {
+                assert.equal(params.entityID, "conflicted");
+                callback({data: {found: true, revision: deck("conflicted", "Merged")}});
+            } else {
+                assert.equal(url, "/api/flashcard/summarizeReviewSets");
+                summaryRequests.push([...params.reviewSetIDs]);
+                callback({data: {summaries: resolved ? {conflicted: {cards: 14, due: 5}} : {healthy: {cards: 9, due: 3}}}});
+            }
+            return Promise.resolve();
+        },
+        openFlashcardV2Conflicts: (callback: () => void, id: string) => {
+            assert.equal(id, "conflicted");
+            resolve = () => { resolved = true; callback(); };
+            return Promise.resolve();
+        },
+    }) as (app: object) => void;
+    show({});
+    assert.match(rows[0].outerHTML, /__meta">[^<]+ 9</);
+    assert.match(rows[0].outerHTML, /__meta">[^<]+ 3</);
+    assert.doesNotMatch(rows[0].outerHTML, /reviewSetConflict/);
+    assert.match(rows[1].outerHTML, /data-type="reviewSetConflict"/);
+    assert.doesNotMatch(rows[1].outerHTML, /data-type="review"/);
+    const button = {
+        disabled: false,
+        closest: (selector: string) => selector === ".b3-list-item" ? rows[1] : button,
+        getAttribute: () => "reviewSetConflict",
+    };
+    click({target: button});
+    resolve();
+    assert.deepEqual(summaryRequests, [["healthy", "conflicted"], ["conflicted"]]);
+    assert.match(rows[1].outerHTML, /Merged/);
+    assert.match(rows[1].outerHTML, /__meta">[^<]+ 14</);
+    assert.match(rows[1].outerHTML, /__meta">[^<]+ 5</);
+    assert.match(rows[1].outerHTML, /data-type="review"/);
+    assert.doesNotMatch(rows[1].outerHTML, /reviewSetConflict/);
+});

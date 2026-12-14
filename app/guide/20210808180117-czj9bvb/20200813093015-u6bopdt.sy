@@ -1,22 +1,1230 @@
 {
 	"ID": "20200813093015-u6bopdt",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "2753",
 		"id": "20200813093015-u6bopdt",
 		"title": "常见问题",
 		"type": "doc",
-		"updated": "20230820183254"
+		"updated": "20261201183337"
 	},
 	"Children": [
+		{
+			"ID": "20261002224424-luj4eko",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261002224424-luj4eko",
+				"updated": "20261002224424"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如何重置设置？"
+				}
+			]
+		},
+		{
+			"ID": "20261002224424-je9rmm7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224424-je9rmm7",
+				"updated": "20261002224424"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "应用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "维护"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可将当前工作空间的偏好、内置快捷键、菜单、移动端工具栏和当前窗口布局恢复为默认设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224424-65x3gs3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224424-65x3gs3",
+				"updated": "20261002224424"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "笔记、资源、历史、快照、闪卡进度和历史保留天数都不受影响。账号、鉴权、同步、加密密钥、AI 和 MCP 连接、凭据、变量、语言和网络设置也会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224424-4h4rx7c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224424-4h4rx7c",
+				"updated": "20261002224424"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源会切换到默认外观，已安装的主题和图标仍会保留。插件和代码片段的启用状态、插件快捷键、已保存的布局以及更新通道等全局设置都不变。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224424-dosrx3o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224424-dosrx3o",
+				"updated": "20261002224424"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重置前，连接到这个工作空间的所有客户端都会先保存修改。任何一端保存失败，重置就会取消。重置后各端会重新加载。从本机桌面端发起重置时，应用还会退出，需要重新启动。"
+				}
+			]
+		},
+		{
+			"ID": "20211222010224-qmstv96",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211222010224-qmstv96",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据仓库密钥丢了怎么办？"
+				}
+			]
+		},
+		{
+			"ID": "20261021111316-1f48qy9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021111316-1f48qy9",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据仓库密钥用来保护快照和同步数据。重置仓库找不回加密笔记本的主密码，也不能代替加密笔记本的密钥备份。"
+				}
+			]
+		},
+		{
+			"ID": "20261021111316-2xzo53c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021111316-2xzo53c",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重置会删除本机的仓库密钥和所有本地快照，关闭云端同步，工作空间里的文档会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20220708110122-ygojquy",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20220708110122-ygojquy",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20220708110317-qinyreu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220708110317-qinyreu",
+						"updated": "20261021111316"
+					},
+					"Children": [
+						{
+							"ID": "20220708110317-bm72kaa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220708110317-bm72kaa",
+								"updated": "20261021111316"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "先检查其他同步过这个工作空间的设备。如果密钥还在，选择 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "账号与同步"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "数据仓库"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "数据仓库密钥"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "复制密钥字符串"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，把密钥导入当前设备即可"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220708110319-8i1b89v",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220708110319-8i1b89v",
+						"updated": "20261021111316"
+					},
+					"Children": [
+						{
+							"ID": "20220708110319-t01rvor",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220708110319-t01rvor",
+								"updated": "20261021111316"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "所有设备上都找不到可用的密钥时，再按下面的步骤重置"
+								}
+							]
+						},
+						{
+							"ID": "20211222010251-cxpfurj",
+							"Type": "NodeList",
+							"ListData": {
+								"Typ": 1
+							},
+							"Properties": {
+								"id": "20211222010251-cxpfurj",
+								"updated": "20261021111316"
+							},
+							"Children": [
+								{
+									"ID": "20220708105959-z16oh3d",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "MS4=",
+										"Num": 1
+									},
+									"Properties": {
+										"id": "20220708105959-z16oh3d",
+										"updated": "20261021111316"
+									},
+									"Children": [
+										{
+											"ID": "20220708105959-rehb5y0",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20220708105959-rehb5y0",
+												"updated": "20261021111316"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "如果启用了按需下载，先切换到「全部下载」并等待完成。正常退出思源，备份整个工作空间。有加密笔记本时，还要另存密钥备份，并确认主密码可用"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20220708105945-eha9x8j",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "Mi4=",
+										"Num": 2
+									},
+									"Properties": {
+										"id": "20220708105945-eha9x8j",
+										"updated": "20261021111316"
+									},
+									"Children": [
+										{
+											"ID": "20220708105945-vphvmxv",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20220708105945-vphvmxv",
+												"updated": "20261021111316"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "重新启动思源，选择 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "设置"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "账号与同步"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "数据仓库"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "数据仓库密钥"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "重置数据仓库"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20211222010407-ze0dmor",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "My4=",
+										"Num": 3
+									},
+									"Properties": {
+										"id": "20211222010407-ze0dmor",
+										"updated": "20261021111316"
+									},
+									"Children": [
+										{
+											"ID": "20211222010407-cc9eipr",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20211222010407-cc9eipr",
+												"updated": "20261021111316"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "在一台设备上生成新的数据仓库密钥，在其他设备上导入同一把密钥"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20211222010438-yululiy",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "NC4=",
+										"Num": 4
+									},
+									"Properties": {
+										"id": "20211222010438-yululiy",
+										"updated": "20261021111316"
+									},
+									"Children": [
+										{
+											"ID": "20211222010438-jpbst6x",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20211222010438-jpbst6x",
+												"updated": "20261021111316"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "使用新的云端目录完成同步，检查笔记和资源文件是否齐全"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20220708111036-jlcjqa1",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "NS4=",
+										"Num": 5
+									},
+									"Properties": {
+										"id": "20220708111036-jlcjqa1",
+										"updated": "20261021111316"
+									},
+									"Children": [
+										{
+											"ID": "20220708111036-9ly6dz0",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20220708111036-9ly6dz0",
+												"updated": "20261021111316"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "确认数据完整、恢复所需的密钥和备份都已妥善保存后，再按需删除旧同步目录和旧云端快照"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-21mdmc9",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-21mdmc9",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "电脑上能看到图片，手机上为什么打不开？"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-nwayywu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-nwayywu",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先在电脑上查看图片的链接。如果以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 开头，它指向电脑上的原文件。回到电脑上的笔记，将原图按"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201210194734-lr6v0s2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "插入图片或文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的“复制为资源文件并插入”重新插入，再让两台设备完成同步。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-zedrdaa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-zedrdaa",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果链接以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 开头，先确认电脑已完成同步，手机上也能看到最新正文。手机启用按需下载时，请联网后重新打开含图的笔记，让思源下载图片。加密笔记本需先解锁。详见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-5o1vhpi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "资源文件下载"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260807094000-a1s2e3t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260807094000-a1s2e3t",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从笔记里删了图片，为什么原文件还在？"
+				}
+			]
+		},
+		{
+			"ID": "20260807094000-faqcn01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260807094000-faqcn01",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插入图片或附件时，笔记里保存的是指向资源文件的引用。删除图片或附件，只会去掉这一处引用。"
+				}
+			]
+		},
+		{
+			"ID": "20260807094000-faqcn02",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260807094000-faqcn02",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，两篇笔记用了同一张图，删掉其中一篇里的图片，另一篇仍然能显示它。数据库、题头图和 HTML 里也可能用到同一个文件。"
+				}
+			]
+		},
+		{
+			"ID": "20260807094000-faqcn03",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260807094000-faqcn03",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要释放空间，请在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "资源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "未引用的资源文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中核对文件，确认不再需要后再清理。误删时，可以在历史保留期内从《"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》找回。"
+				}
+			]
+		},
+		{
+			"ID": "20261111211629-8fe9e15",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261111211629-8fe9e15",
+				"updated": "20261111211629"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如何导出系统日志？"
+				}
+			]
+		},
+		{
+			"ID": "20261111211629-7dc19d7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111211629-7dc19d7",
+				"updated": "20261111211629"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在异常提示窗口中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导出日志"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可以把日志保存为 ZIP 文件。也可以从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "应用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "维护"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "系统日志"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 导出。"
+				}
+			]
+		},
+		{
+			"ID": "20220909095627-1vhq1bl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220909095627-1vhq1bl",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如何升级到新版本？"
+				}
+			]
+		},
+		{
+			"ID": "20220909100235-t30d1wi",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20220909100235-t30d1wi",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20220909100253-15etc5i",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220909100253-15etc5i",
+						"updated": "20220909100253"
+					},
+					"Children": [
+						{
+							"ID": "20220909100253-1st45ji",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220909100253-1st45ji",
+								"updated": "20220909100437"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从应用商店安装的版本，直接在原商店更新"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220909100320-uzt8n3d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220909100320-uzt8n3d"
+					},
+					"Children": [
+						{
+							"ID": "20220909100320-2a59jog",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220909100320-2a59jog",
+								"updated": "20220909100659"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Windows 和 macOS 用户通过安装包安装桌面版后，可以开启 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "关于"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "自动下载更新安装包"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。下载完成后，退出时可选择是否安装"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220909100659-fbfsm0k",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220909100659-fbfsm0k"
+					},
+					"Children": [
+						{
+							"ID": "20220909100659-bd8dtiv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220909100659-bd8dtiv",
+								"updated": "20220909100741"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "手动更新时，请下载对应系统的新版安装包"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20220909100742-liorixq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220909100742-liorixq",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关于"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "当前版本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "检查更新"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可以到"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://b3log.org/siyuan/",
+					"TextMarkTextContent": "官方网站"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "下载。"
+				}
+			]
+		},
+		{
+			"ID": "20261109130054-ip43hy3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109130054-ip43hy3",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果文档使用了当前版本不支持的新格式，文档树里可能只显示浅色的标题和图标。你仍然可以展开它查看下级文档。要打开或编辑这篇文档，请先升级思源。"
+				}
+			]
+		},
+		{
+			"ID": "20210918114843-6xo7hmr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210918114843-6xo7hmr",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以用第三方同步盘同步工作空间吗？"
+				}
+			]
+		},
+		{
+			"ID": "20220808181019-df3ssjs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220808181019-df3ssjs",
+				"updated": "20220808181532"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不可以。用同步盘直接同步工作空间可能会损坏数据。要使用自己的存储服务，请参阅《"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805230131-sn7obzb",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "对接第三方云端存储"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》。"
+				}
+			]
+		},
+		{
+			"ID": "20221112210416-e7d4nd2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221112210416-e7d4nd2",
+				"updated": "20261128162031"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果只想把笔记转移到另一台设备，可以手动导出和导入 Data。导入前请先备份目标工作空间。具体步骤见「导入导出」。"
+				}
+			]
+		},
+		{
+			"ID": "20220619171630-l6d80j9",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20220619171630-l6d80j9",
+				"updated": "20261016191102"
+			},
+			"Children": [
+				{
+					"ID": "20220619171640-j9yl9en",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220619171640-j9yl9en",
+						"updated": "20261016191102"
+					},
+					"Children": [
+						{
+							"ID": "20220619171640-gqfe61q",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220619171640-gqfe61q",
+								"updated": "20261016191102"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "桌面端和移动端都可以在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "应用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "数据"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中选择 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "导出 Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 或 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "导入 Data"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20250518102159-j2jxzeb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20250518102159-j2jxzeb",
+				"updated": "20250518102608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 macOS 上，思源会访问「桌面」「文稿」和 iCloud 云盘文件夹，以检查工作空间是否在 iCloud 同步目录下。"
+				}
+			]
+		},
+		{
+			"ID": "20220501230739-whydmx1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220501230739-whydmx1",
+				"updated": "20261018005815"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "找不到段落等内容块的块标怎么办？"
+				}
+			]
+		},
+		{
+			"ID": "20261017212429-ssbwd82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017212429-ssbwd82",
+				"updated": "20261018005815"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源默认精简显示块标。比如，列表项里第一个段落的块标可能会隐藏。开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "显示完整块标"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，就能用相应的块标打开菜单或拖动这个块。"
+				}
+			]
+		},
+		{
+			"ID": "20220501230748-wvrcnzu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220501230748-wvrcnzu",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "也可以把光标放进块里，反复按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 直到选中整个块，再按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开块标菜单。macOS 上用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
 		{
 			"ID": "20210428213311-2hv9zwx",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428213311-2hv9zwx",
-				"updated": "20210428213320"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -34,12 +1242,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428213320-fwferhb",
-				"updated": "20230112002504"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据保存在"
+					"Data": "笔记和相关文件保存在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -50,7 +1258,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "文件夹下，在工作空间/data/ 文件夹下："
+					"Data": "的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录下。各个文件夹的用途如下。"
 				}
 			]
 		},
@@ -60,7 +1277,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210428213927-rbcfx2y",
-				"updated": "20230622164014"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -84,17 +1301,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "assets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存所有插入的"
+									"Data": " 存放插入笔记的"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -128,17 +1341,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "emojis"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存自定义图标表情图片"
+									"Data": " 存放自定义表情图片"
 								}
 							]
 						}
@@ -165,17 +1374,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "snippets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存代码片段"
+									"Data": " 存放代码片段"
 								}
 							]
 						}
@@ -202,17 +1407,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "storage"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存查询条件、布局和"
+									"Data": " 存放查询条件、布局和"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -250,17 +1451,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "templates"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -294,17 +1491,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "widgets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -338,17 +1531,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "plugins"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -356,6 +1545,28 @@
 									"TextMarkBlockRefID": "20230506210010-houyyvy",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "插件"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "themes"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "icons"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分别存放第三方主题和图标包"
 								}
 							]
 						}
@@ -382,17 +1593,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "public"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存公开的数据"
+									"Data": " 存放公开数据"
 								}
 							]
 						}
@@ -407,7 +1614,7 @@
 					},
 					"Properties": {
 						"id": "20210428214049-1kebc1m",
-						"updated": "20210512152317"
+						"updated": "20261016191102"
 					},
 					"Children": [
 						{
@@ -415,12 +1622,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428214054-0vorr4s",
-								"updated": "20210512152317"
+								"updated": "20261016191102"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "其余文件夹就是用户自己创建的笔记本文件夹，笔记本文件夹下 "
+									"Data": "每个笔记本都有自己的文件夹，里面的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -429,1071 +1636,18 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​​​ 后缀的文件用于保存文档数据，数据格式为 JSON"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20210918114843-6xo7hmr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210918114843-6xo7hmr",
-				"updated": "20220808181126"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "支持通过第三方同步盘进行"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "数据同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "吗？"
-				}
-			]
-		},
-		{
-			"ID": "20220808181019-df3ssjs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220808181019-df3ssjs",
-				"updated": "20220808181532"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "不支持通过第三方同步盘进行数据同步，否则可能会导致数据损坏。虽然不支持第三方同步盘，但是支持"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230805230131-sn7obzb",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "对接第三方云端存储"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20221112210416-e7d4nd2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20221112210416-e7d4nd2",
-				"updated": "20221112210426"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "另外，也可以考虑手动导出导入 Data 实现数据同步："
-				}
-			]
-		},
-		{
-			"ID": "20220619171630-l6d80j9",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220619171630-l6d80j9",
-				"updated": "20220619172004"
-			},
-			"Children": [
-				{
-					"ID": "20220619171640-j9yl9en",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619171640-j9yl9en",
-						"updated": "20220619171858"
-					},
-					"Children": [
-						{
-							"ID": "20220619171640-gqfe61q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619171640-gqfe61q",
-								"updated": "20220619171858"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "桌面端："
+									"Data": " 文件保存文档内容。普通笔记本使用 JSON 格式，"
 								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导入 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220619171850-ldv3f31",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619171850-ldv3f31",
-						"updated": "20220619172004"
-					},
-					"Children": [
-						{
-							"ID": "20220619171850-jx3xl19",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619171850-jx3xl19",
-								"updated": "20220619172004"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "移动端："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "右侧栏"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "关于"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导入 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20211129190023-eezo4zh",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211129190023-eezo4zh",
-				"updated": "20211129190629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源是开源的吗？"
-				}
-			]
-		},
-		{
-			"ID": "20220526112824-pwyh65i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220526112824-pwyh65i",
-				"updated": "20230820183254"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源笔记是完全开源的，在 GitHub 上可以找到完整的源代码。"
-				}
-			]
-		},
-		{
-			"ID": "20220909095627-1vhq1bl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220909095627-1vhq1bl",
-				"updated": "20220909095639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如何升级到新版本？"
-				}
-			]
-		},
-		{
-			"ID": "20220909100235-t30d1wi",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220909100235-t30d1wi",
-				"updated": "20220909100253"
-			},
-			"Children": [
-				{
-					"ID": "20220909100253-15etc5i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100253-15etc5i",
-						"updated": "20220909100253"
-					},
-					"Children": [
-						{
-							"ID": "20220909100253-1st45ji",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100253-1st45ji",
-								"updated": "20220909100437"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果是通过应用商店安装的，请通过应用商店更新"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220909100320-uzt8n3d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100320-uzt8n3d"
-					},
-					"Children": [
-						{
-							"ID": "20220909100320-2a59jog",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100320-2a59jog",
-								"updated": "20220909100659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果是桌面端通过安装包安装的，可打开 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "关于"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "自动下载更新安装包"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 选项，这样思源会自动下载最新版安装包并提示安装"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220909100659-fbfsm0k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100659-fbfsm0k"
-					},
-					"Children": [
-						{
-							"ID": "20220909100659-bd8dtiv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100659-bd8dtiv",
-								"updated": "20220909100741"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果是通过手动安装包安装的，请再次下载安装包安装"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220909100742-liorixq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220909100742-liorixq",
-				"updated": "20230820182913"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "关于"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "当前版本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 中 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "检查更新"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，也可以通过关注"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://b3log.org/siyuan/",
-					"TextMarkTextContent": "官方网站"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "来获取新版本。"
-				}
-			]
-		},
-		{
-			"ID": "20201224120447-dscw9gl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20201224120447-dscw9gl",
-				"updated": "20211009092403"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "删除文档有什么"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "事项吗？"
-				}
-			]
-		},
-		{
-			"ID": "20210323173015-i71ug1u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210323173015-i71ug1u",
-				"updated": "20220502163327"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文档被删除后不会出现在操作系统回收站中，而是直接删除，删除时思源会生成"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615211733-v6rzowm",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "数据历史"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20210106192152-d2k9itt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210106192152-d2k9itt"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "如何才能只换行不新起段落？"
-				}
-			]
-		},
-		{
-			"ID": "20210106192252-gntht9d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210106192252-gntht9d",
-				"updated": "20210417112649"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "请使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20220501230739-whydmx1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220501230739-whydmx1",
-				"updated": "20220501231230"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有的块（比如在列表项中的段落块）找不到块标怎么办？"
-				}
-			]
-		},
-		{
-			"ID": "20220501230748-wvrcnzu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220501230748-wvrcnzu",
-				"updated": "20220501231314"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在列表项下的第一个子块是省略块标的。可以将光标移到这个块中，然后通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 触发它的块标菜单。"
-				}
-			]
-		},
-		{
-			"ID": "20220615152404-l82qznd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220615152404-l82qznd",
-				"updated": "20220615152911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如何分享笔记？"
-				}
-			]
-		},
-		{
-			"ID": "20220615152536-f4nlbj7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220615152536-f4nlbj7",
-				"updated": "20230104152617"
-			},
-			"Children": [
-				{
-					"ID": "20230104151724-x91g23n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104151724-x91g23n",
-						"updated": "20230104152617"
-					},
-					"Children": [
-						{
-							"ID": "20230104151724-3iih56y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104151724-3iih56y",
-								"updated": "20230104152617"
-							},
-							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20230104144904-39br4c6",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "分享文档到链滴"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615152536-96hx986",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220615152536-96hx986",
-						"updated": "20230104151817"
-					},
-					"Children": [
-						{
-							"ID": "20220615152536-4rt924r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615152536-4rt924r",
-								"updated": "20220615152553"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "导出导入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".sy.zip"
+									"TextMarkBlockRefID": "20260907120000-crycn01",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "加密笔记本"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 数据包"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615152554-2ql7au9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220615152554-2ql7au9",
-						"updated": "20230104151817"
-					},
-					"Children": [
-						{
-							"ID": "20220615152554-m0cit86",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615152554-m0cit86",
-								"updated": "20220615152658"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通过网络伺服"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615152700-addn4x1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220615152700-addn4x1",
-						"updated": "20230104151817"
-					},
-					"Children": [
-						{
-							"ID": "20220615152700-154ebdp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615152700-154ebdp",
-								"updated": "20220615152928"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "导出导入 Markdown"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615152929-r71jyer",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220615152929-r71jyer",
-						"updated": "20230104151816"
-					},
-					"Children": [
-						{
-							"ID": "20220615152929-qb4fspb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615152929-qb4fspb",
-								"updated": "20220615153006"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出预览"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中复制到第三方在线服务"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20211222010224-qmstv96",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211222010224-qmstv96",
-				"updated": "20220708105750"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "数据仓库密钥遗失怎么办？"
-				}
-			]
-		},
-		{
-			"ID": "20220708110122-ygojquy",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220708110122-ygojquy",
-				"updated": "20220708111119"
-			},
-			"Children": [
-				{
-					"ID": "20220708110317-qinyreu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220708110317-qinyreu",
-						"updated": "20220708110317"
-					},
-					"Children": [
-						{
-							"ID": "20220708110317-bm72kaa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220708110317-bm72kaa",
-								"updated": "20220708110319"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果之前在多个设备上正确初始化过数据仓库密钥的话，那么该密钥在所有设备上都是相同的，可以在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "关于"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据仓库密钥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制密钥字符串"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 找回"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220708110319-8i1b89v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220708110319-8i1b89v",
-						"updated": "20220708111119"
-					},
-					"Children": [
-						{
-							"ID": "20220708110319-t01rvor",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220708110319-t01rvor",
-								"updated": "20220708110411"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果之前没有正确配置（比如多个设备上密钥不一致）或者所有设备均不可用，已经无法获得密钥字符串，则可通过如下步骤重置密钥："
-								}
-							]
-						},
-						{
-							"ID": "20211222010251-cxpfurj",
-							"Type": "NodeList",
-							"ListData": {
-								"Typ": 1
-							},
-							"Properties": {
-								"id": "20211222010251-cxpfurj",
-								"updated": "20220708111119"
-							},
-							"Children": [
-								{
-									"ID": "20220708105959-z16oh3d",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "MS4=",
-										"Num": 1
-									},
-									"Properties": {
-										"id": "20220708105959-z16oh3d"
-									},
-									"Children": [
-										{
-											"ID": "20220708105959-rehb5y0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220708105959-rehb5y0",
-												"updated": "20220708110033"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "手动备份好数据，可通过 "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "导出 Data"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " 或者直接在文件系统上复制 "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "工作空间/data/"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " 文件夹"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220708105945-eha9x8j",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "Mi4=",
-										"Num": 2
-									},
-									"Properties": {
-										"id": "20220708105945-eha9x8j"
-									},
-									"Children": [
-										{
-											"ID": "20220708105945-vphvmxv",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220708105945-vphvmxv",
-												"updated": "20220708105947"
-											},
-											"Children": [
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "设置"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "关于"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "数据仓库密钥"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "重置数据仓库"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20211222010407-ze0dmor",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "My4=",
-										"Num": 3
-									},
-									"Properties": {
-										"id": "20211222010407-ze0dmor"
-									},
-									"Children": [
-										{
-											"ID": "20211222010407-cc9eipr",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20211222010407-cc9eipr",
-												"updated": "20220708110523"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "重新初始化数据仓库密钥，在一台设备上初始化密钥以后，其他设备导入密钥"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20211222010438-yululiy",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "NC4=",
-										"Num": 4
-									},
-									"Properties": {
-										"id": "20211222010438-yululiy",
-										"updated": "20220708111112"
-									},
-									"Children": [
-										{
-											"ID": "20211222010438-jpbst6x",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20211222010438-jpbst6x",
-												"updated": "20220708111112"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "云端使用新的同步目录，旧的同步目录已经无法使用，可以删除"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220708111036-jlcjqa1",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "NS4=",
-										"Num": 5
-									},
-									"Properties": {
-										"id": "20220708111036-jlcjqa1",
-										"updated": "20220708111119"
-									},
-									"Children": [
-										{
-											"ID": "20220708111036-9ly6dz0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220708111036-9ly6dz0",
-												"updated": "20220708111119"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "已有的云端快照已经无法使用，可以删除"
-												}
-											]
-										}
-									]
+									"Data": "中的文件经过加密，不能直接当作 JSON 读取或编辑"
 								}
 							]
 						}
@@ -1506,7 +1660,8 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20201224120447-kp1qdga"
+				"id": "20201224120447-kp1qdga",
+				"updated": "20261016202635"
 			},
 			"Children": [
 				{
@@ -1529,7 +1684,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "大部分功能是免费的，即使是在商业环境下使用。"
+					"Data": "大部分功能都可以免费使用，包括商用。"
 				}
 			]
 		},
@@ -1542,6 +1697,10 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "付费功能和订阅服务见《"
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805222417-2lj3dvk",
@@ -1550,7 +1709,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "需要付费后才能使用，请参考"
+					"Data": "》，价格请查看"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1569,18 +1728,51 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230406111610-s0vr122",
-				"updated": "20230806002852"
+				"updated": "20261016202635"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你没有会员特权需求但又想支持开发，欢迎进行捐赠："
+					"Data": "如果你想支持思源的开发，也欢迎通过"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://ld246.com/sponsor",
 					"TextMarkTextContent": "靠爱发电 - 链滴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "捐赠。"
+				}
+			]
+		},
+		{
+			"ID": "20211129190023-eezo4zh",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211129190023-eezo4zh",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源是开源的吗？"
+				}
+			]
+		},
+		{
+			"ID": "20220526112824-pwyh65i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220526112824-pwyh65i",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源是开源软件，完整源代码可以在 GitHub 上查看。"
 				}
 			]
 		},
@@ -1609,7 +1801,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源这个名字取自中国古代成语“饮水思源”，其字面意思是“喝水的时候，要想到水是从哪里来的”，比喻不忘本、知感恩。"
+					"Data": "「思源」取自成语「饮水思源」。喝水时想起水的源头，寓意不忘本、懂得感恩。"
 				}
 			]
 		},
@@ -1623,7 +1815,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我们希望用户在使用思源笔记进行知识管理的时候不要忘记知识的出处和关联，更重要的是不要忘记通过自己的所学回报社会，回报全人类。"
+					"Data": "我们希望你在记笔记时，能记住知识从哪里来，发现知识之间的联系，也能用所学回报社会。"
 				}
 			]
 		}

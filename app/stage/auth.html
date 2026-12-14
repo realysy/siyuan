@@ -2,9 +2,24 @@
 <html style="height: 100%">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, height=device-height, interactive-widget=resizes-content, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>{{.l6}}</title>
+    <script>
+        // 在正文解析前确定主题，避免认证页先绘制浅色背景。
+        if ({{.appearanceModeOS}} && window.matchMedia("(prefers-color-scheme: dark)").matches || {{.appearanceMode}} === 1) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
     <style>
+        html {
+            background-color: #fff;
+        }
+
+        html.dark {
+            background-color: #1e1e1e;
+            color-scheme: dark;
+        }
+
         body {
             margin: 0;
             display: flex;
@@ -12,28 +27,36 @@
             height: 100%;
             justify-content: center;
             font-family: "Helvetica Neue", "Luxi Sans", "DejaVu Sans", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
-            --b3-theme-on-surface: #5f6368;
+            --b3-theme-on-surface: rgba(0, 0, 0, .6);
             --b3-protyle-code-background: rgba(27, 31, 35, .05);
-            --b3-protyle-inline-link-color: #4285f4;
-            --b3-theme-primary: #3573f0;
-            --b3-theme-primary-lighter: rgba(53, 115, 240, 0.38);
-            --b3-theme-primary-lightest: rgba(53, 115, 240, 0.12);
+            --b3-protyle-inline-link-color: #355b9f;
+            --b3-theme-primary: #426bbc;
+            --b3-focus-color: rgba(66, 107, 188, .8);
+            --b3-focus-shadow-color: rgba(66, 107, 188, .24);
+            --b3-border-color: #e0e4ea;
+            --b3-field-hover-border-color: #b3bdcc;
+            --b3-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 2px 4px rgba(22, 34, 52, .16);
+            --b3-button-active-shadow: inset 0 1px 3px rgba(22, 34, 52, .28);
             --b3-theme-background: #fff;
             --b3-theme-on-background: #202124;
             --b3-theme-on-primary: #fff;
+            background-color: var(--b3-theme-background);
         }
 
-        .dark {
+        .dark body {
             --b3-theme-on-surface: #9aa0a6;
             --b3-protyle-code-background: rgba(240, 246, 252, .15);
-            --b3-protyle-inline-link-color: #8ab4f8;
-            --b3-theme-primary: #3573f0;
-            --b3-theme-primary-lighter: rgba(53, 115, 240, 0.48);
-            --b3-theme-primary-lightest: rgba(53, 115, 240, 0.24);
+            --b3-protyle-inline-link-color: #a0bff2;
+            --b3-theme-primary: #5074c0;
+            --b3-focus-color: rgba(137, 174, 239, .8);
+            --b3-focus-shadow-color: rgba(137, 174, 239, .3);
+            --b3-border-color: #42454a;
+            --b3-field-hover-border-color: #646b76;
+            --b3-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(0, 0, 0, .26);
+            --b3-button-active-shadow: inset 0 1px 3px rgba(0, 0, 0, .32);
             --b3-theme-background: #1e1e1e;
             --b3-theme-on-background: #c9d1d9;
             --b3-theme-on-primary: #fff;
-            background-color: var(--b3-theme-background);
         }
 
         .b3-button {
@@ -41,14 +64,13 @@
             width: 240px;
             cursor: pointer;
             color: #fff;
-            border-radius: 4px;
+            border-radius: 6px;
             line-height: 20px;
             padding: 4px 8px;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
             border: 0;
             box-sizing: border-box;
             text-align: center;
@@ -62,49 +84,76 @@
             margin-right: 4px;
         }
 
-        .b3-button:hover, .b3-button:focus {
-            outline: none;
+        .b3-button:enabled:hover,
+        .b3-button:focus-visible {
             text-decoration: none;
-            box-shadow: 0px 5px 5px -3px rgb(0 0 0 / 0.2), 0px 8px 10px 1px rgb(0 0 0 / 0.14), 0px 3px 14px 2px rgb(0 0 0 / 0.12);
+            box-shadow: var(--b3-button-shadow);
         }
 
-        .b3-button:active {
-            outline: none;
-            box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, .12);
+        .b3-button:focus-visible {
+            outline: 2px solid var(--b3-focus-color);
+            outline-offset: 2px;
+        }
+
+        .b3-button:enabled:active {
+            box-shadow: var(--b3-button-active-shadow);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .b3-button,
+            .b3-text-field {
+                transition: box-shadow 140ms cubic-bezier(.2, 0, 0, 1);
+            }
         }
 
         .b3-button--white {
-            color: rgb(13, 60, 97);
-            background-color: #d6eaf9;
+            color: var(--b3-protyle-inline-link-color);
+            background-color: var(--b3-theme-background);
+            outline: 1px solid var(--b3-field-hover-border-color);
+            outline-offset: -1px;
         }
 
         .b3-text-field {
             width: 240px;
             border: 0;
-            border-radius: 4px;
-            box-shadow: inset 0 0 0 1px var(--b3-theme-on-surface);
+            border-radius: 6px;
+            box-shadow: inset 0 0 0 1px var(--b3-border-color);
             padding: 4px 8px;
             line-height: 20px;
             box-sizing: border-box;
             color: var(--b3-theme-on-background);
-            transition: box-shadow 120ms 0ms cubic-bezier(0, 0, 0.2, 1);
             background-color: var(--b3-theme-background);
             -webkit-appearance: none;
         }
 
-        .b3-text-field:hover {
-            border-color: var(--b3-theme-on-background);
+        .b3-text-field::placeholder {
+            color: var(--b3-theme-on-surface);
+        }
+
+        .b3-text-field:where(:enabled):hover {
+            box-shadow: inset 0 0 0 1px var(--b3-field-hover-border-color);
         }
 
         .b3-text-field:focus {
-            outline: none;
-            box-shadow: inset 0 0 0 1px var(--b3-theme-primary), 0 0 0 3px var(--b3-theme-primary-lightest);
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: -1px;
+            box-shadow: 0 0 0 .6px var(--b3-focus-shadow-color);
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--b3-theme-primary);
+        }
+
+        input[type="checkbox"]:focus-visible {
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: 2px;
         }
 
         .b3-snackbar {
             position: fixed;
             top: 0;
             z-index: 502;
+            app-region: no-drag;
             transform: translate3d(0, -100px, 0);
             opacity: 0;
             transition: opacity 0.15s cubic-bezier(0, 0, 0.2, 1) 0ms, transform 0.15s cubic-bezier(0, 0, 0.2, 1) 0ms;
@@ -156,6 +205,11 @@
             text-decoration: underline;
         }
 
+        a:focus-visible {
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: 2px;
+        }
+
         .b3-code {
             padding: 0.2em 0.4em;
             margin: 0;
@@ -168,32 +222,241 @@
             background-color: var(--b3-protyle-code-background);
         }
 
-        .ft__on-surface {
-            color: var(--b3-theme-on-surface);
-            font-size: 12px;
-            margin: 16px 0;
+        .auth-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
+
+        .auth-actions > .b3-button {
+            margin: 16px 0 0;
+        }
+
+        body.wallpaper-pending #authPanel,
+        body.wallpaper-pending #authDefaultBackground {
+            visibility: hidden;
+        }
+
+        #lockScreenWallpaper {
+            height: 100%;
+            inset: 0;
+            object-fit: cover;
+            pointer-events: none;
+            position: fixed;
+            width: 100%;
+            z-index: 1;
+        }
+
+        body.has-wallpaper #authPanel {
+            background-color: var(--b3-theme-background);
+            border-radius: 12px;
+            box-sizing: border-box;
+            margin: 40px 16px 16px;
+            max-height: calc(100% - 56px);
+            max-width: calc(100% - 32px);
+            overflow: auto;
+            overflow-wrap: anywhere;
+            padding: 24px;
+            width: 480px;
+        }
+
+        @supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
+            body.has-wallpaper #authPanel {
+                --auth-text-outline: #000;
+                --auth-panel-text: #fff;
+                --auth-panel-secondary: #f4f6fa;
+                background-color: rgba(255, 255, 255, .08);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(255, 255, 255, .4);
+                -webkit-backdrop-filter: blur(8px) saturate(105%);
+                backdrop-filter: blur(8px) saturate(105%);
+            }
+
+            .dark body.has-wallpaper #authPanel {
+                background-color: rgba(0, 0, 0, .06);
+            }
+
+            body.has-wallpaper #authPanel h1,
+            body.has-wallpaper #authPanel label {
+                text-shadow: 0 1px 3px var(--auth-text-outline);
+            }
+        }
+
+        @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+            body.has-wallpaper #authPanel,
+            .dark body.has-wallpaper #authPanel {
+                --auth-text-outline: transparent;
+                --auth-panel-text: var(--b3-theme-on-background);
+                --auth-panel-secondary: var(--b3-theme-on-surface);
+                background-color: var(--b3-theme-background);
+                box-shadow: none;
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+            }
+        }
+
+        #lockScreenCover {
+            align-items: center;
+            background: transparent;
+            border: 0;
+            box-sizing: border-box;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            font: inherit;
+            height: 100%;
+            justify-content: center;
+            left: 0;
+            margin: 0;
+            padding: 32px 24px;
+            pointer-events: none;
+            position: fixed;
+            text-align: center;
+            text-shadow: 0 2px 8px #000, 0 0 24px #000;
+            top: 0;
+            width: 100%;
+            z-index: 2;
+        }
+
+        #lockScreenCover[hidden] {
+            display: none;
+        }
+
+        #lockScreenCover:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -8px;
+        }
+
+        #lockScreenClock {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            max-width: 100%;
+            opacity: var(--auth-clock-open-opacity, 0);
+            transform: translateY(var(--auth-clock-open-y, -24px)) scale(.65);
+        }
+
+        #lockScreenTime {
+            font-size: clamp(48px, 9vw, 112px);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        #lockScreenDate {
+            font-size: clamp(18px, 2.5vw, 28px);
+            margin-top: 8px;
+        }
+
+        #lockScreenHint {
+            bottom: clamp(16px, 6vh, 48px);
+            font-size: 14px;
+            left: 16px;
+            position: absolute;
+            right: 16px;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #authPanel h1 {
+            margin-bottom: 48px;
+        }
+
+        body.wallpaper-cover #authPanel {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+
+        body.has-wallpaper {
+            --auth-motion-duration: 200ms;
+            overflow: hidden;
+        }
+
+        body.wallpaper-cover #lockScreenCover {
+            pointer-events: auto;
+        }
+
+        body.wallpaper-cover #lockScreenClock {
+            opacity: 1;
+            transform: none;
+        }
+
+        body.wallpaper-cover #lockScreenHint {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        body.wallpaper-transition #authPanel {
+            transition: opacity var(--auth-motion-duration) ease, transform var(--auth-motion-duration) ease;
+        }
+
+        body.wallpaper-transition #lockScreenClock {
+            transition: opacity var(--auth-motion-duration) cubic-bezier(.16, 1, .3, 1),
+                transform var(--auth-motion-duration) cubic-bezier(.16, 1, .3, 1);
+        }
+
+        body.wallpaper-transition.wallpaper-cover #lockScreenClock {
+            transition-timing-function: cubic-bezier(.7, 0, .84, 0);
+        }
+
+        body.wallpaper-transition #lockScreenHint {
+            transition: opacity var(--auth-motion-duration) ease, visibility 0s var(--auth-motion-duration);
+        }
+
+        body.wallpaper-transition.wallpaper-cover #lockScreenHint {
+            transition-delay: 0s, 0s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.has-wallpaper {
+                --auth-motion-duration: 0ms;
+            }
+        }
+
+        body.has-wallpaper #authPanel h1 {
+            font-size: 24px;
+            margin: 0 0 16px;
+        }
+
+        body.has-wallpaper .auth-actions > .b3-button {
+            margin-top: 8px;
+        }
+
     </style>
 </head>
-<body>
-<div style="-webkit-app-region: drag;height: 32px;width: 100%;position: absolute;top: 0;"></div>
-<div style="position: relative;z-index: 2;text-align: center">
-    <h1 style="margin-bottom: 48px;color:var(--b3-theme-on-background)">{{.workspace}}</h1>
-    <input class="b3-text-field" id="authCode" type="password" placeholder="{{.l0}}"/><br>
-    <div style="position: relative;width: 240px;margin: 8px auto 0;display: none">
-        <img id="captchaImg" style="top: 1px;position: absolute;height: 27px;right: 1px;cursor: pointer">
-        <input id="captcha" class="b3-text-field" placeholder="{{.l3}}">
-    </div>
-    <button class="b3-button" onclick="submitAuth()">{{.l1}}</button>
-    <div class="ft__on-surface">
-        {{.l2}}
-    </div>
-    <button class="b3-button b3-button--white" onclick="exitSiYuan()">{{.l5}}</button>
-    <div class="ft__on-surface">
-        {{.l7}}
-    </div>
+<body class="wallpaper-pending">
+<img id="lockScreenWallpaper" alt="" hidden>
+<button id="lockScreenCover" type="button" aria-labelledby="lockScreenHint" hidden>
+    <span id="lockScreenClock">
+        <time id="lockScreenTime" aria-live="off"></time>
+        <span id="lockScreenDate"></span>
+    </span>
+    <span id="lockScreenHint">{{.lockScreenReveal}}</span>
+</button>
+<div data-auth-drag style="-webkit-app-region: drag;height: 32px;width: 100%;position: absolute;top: 0;z-index: 3;"></div>
+<div id="authPanel" style="position: relative;z-index: 2;text-align: center">
+    <h1 style="color:var(--auth-panel-text, var(--b3-theme-on-background))">{{.workspace}}</h1>
+    <form id="authForm" method="post" action="/check-auth">
+        <div id="authCodePanel"{{if not .accessAuthCodeEnabled}} style="display: none"{{end}}>
+            <input class="b3-text-field" id="authCode" name="password" type="password"
+                   autocomplete="current-password" aria-label="{{.l0}}" placeholder="{{.l0}}"/><br>
+            <div style="position: relative;width: 240px;margin: 8px auto 0;display: none">
+                <img id="captchaImg" style="top: 1px;position: absolute;height: 26px;right: 1px;cursor: pointer">
+                <input id="captcha" class="b3-text-field" autocomplete="off" placeholder="{{.l3}}">
+            </div>
+        </div>
+        <div class="auth-actions">
+            {{if .accessAuthCodeEnabled}}<button class="b3-button" id="authSubmit" type="submit">{{.l1}}</button>{{end}}
+            {{if .oidcEnabled}}<button class="b3-button" id="oidcLogin" type="button" onclick="startOIDC()">{{.l12}}</button>{{end}}
+            <div style="width: 240px; margin: 8px auto; text-align: left; display: flex; align-items: center;">
+                <input type="checkbox" id="rememberMe" style="margin-right: 8px;">
+                <label for="rememberMe" style="color: var(--auth-panel-secondary, var(--b3-theme-on-surface)); font-size: 14px;">{{.l10}}</label>
+            </div>
+            <button class="b3-button b3-button--white" type="button" onclick="exitSiYuan()">{{.l5}}</button>
+        </div>
+    </form>
 </div>
-<div style="overflow: hidden;position: absolute;height: 100%;width: 100%;top: 0;left: 0;">
+<div id="authDefaultBackground" style="overflow: hidden;position: absolute;height: 100%;width: 100%;top: 0;left: 0;">
     <svg style="top: 50%;left: 50%;width: 200%;transform: translate(-50%, -50%);position: absolute;z-index: 1;"
          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" height="1602"
          viewBox="0 0 2769 1602" width="2769">
@@ -411,20 +674,213 @@
     <div class="b3-snackbar__content"></div>
 </div>
 <script>
+    const loadLockScreenWallpaper = () => {
+        const wallpaper = document.getElementById("lockScreenWallpaper");
+        const cover = document.getElementById("lockScreenCover");
+        const clock = document.getElementById("lockScreenClock");
+        const panel = document.getElementById("authPanel") || document.querySelector("main");
+        let pending = true;
+        let interacted = false;
+        let covered = false;
+        let composing = false;
+        let clockShown = false;
+        let resumeTarget;
+        let clockTimer;
+        const focusInput = () => {
+            const candidates = [resumeTarget, document.getElementById("authCode"),
+                ...panel.querySelectorAll("button:not(:disabled), a[href]")];
+            const target = candidates.find(item => item && !item.disabled && item.getClientRects().length);
+            target?.focus({preventScroll: true});
+            return target;
+        };
+        const stopClock = () => {
+            clearInterval(clockTimer);
+            clockTimer = undefined;
+        };
+        const positionClock = () => {
+            const height = clock.offsetHeight * .65;
+            const top = panel.offsetTop - 16 - height;
+            clockShown = top >= 40;
+            cover.style.setProperty("--auth-clock-open-y", `${clockShown ? top + height / 2 - window.innerHeight / 2 : -24}px`);
+            cover.style.setProperty("--auth-clock-open-opacity", clockShown ? "1" : "0");
+        };
+        const updateClock = () => {
+            const now = new Date();
+            const time = document.getElementById("lockScreenTime");
+            time.textContent = now.toLocaleTimeString(undefined, {hour: "2-digit", minute: "2-digit"});
+            time.dateTime = now.toISOString();
+            document.getElementById("lockScreenDate").textContent = now.toLocaleDateString(undefined,
+                {weekday: "long", month: "long", day: "numeric"});
+            positionClock();
+        };
+        const refreshClock = () => {
+            stopClock();
+            if (!wallpaper.hidden && !document.hidden) {
+                updateClock();
+                if (covered || clockShown) clockTimer = setInterval(updateClock, 1000);
+            }
+        };
+        const setCovered = show => {
+            covered = show;
+            cover.inert = !show;
+            cover.setAttribute("aria-hidden", String(!show));
+            panel.inert = show;
+            document.body.classList[show ? "add" : "remove"]("wallpaper-cover");
+            refreshClock();
+        };
+        const finishPending = () => {
+            clearTimeout(fallbackTimer);
+            pending = false;
+            document.body.classList.remove("wallpaper-pending");
+        };
+        const reveal = () => {
+            interacted = true;
+            if (pending) {
+                finishPending();
+                return focusInput();
+            }
+            if (!covered) return;
+            document.body.classList.add("wallpaper-transition");
+            setCovered(false);
+            return focusInput();
+        };
+        const conceal = () => {
+            if (wallpaper.hidden || covered) return false;
+            const active = document.activeElement;
+            resumeTarget = panel.contains(active) ? active : undefined;
+            document.body.classList.add("wallpaper-transition");
+            setCovered(true);
+            cover.focus({preventScroll: true});
+            return true;
+        };
+        cover.addEventListener("click", reveal);
+        document.addEventListener("pointerdown", event => {
+            if (event.target.closest("#windowBar, [data-auth-drag]")) return;
+            if (covered) event.preventDefault();
+            reveal();
+        }, true);
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                if (event.isComposing || composing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return;
+                if (conceal()) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                }
+                return;
+            }
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "v") {
+                reveal();
+                return;
+            }
+            const altGraph = event.getModifierState?.("AltGraph");
+            if ((event.ctrlKey || event.metaKey || event.altKey) && !altGraph) return;
+            const wasCovered = covered;
+            const target = reveal();
+            if (!wasCovered || event.isComposing || event.key === "Process" || event.key === "Dead") return;
+            // 唤起按键不触发登录；可直接输入的首字符只写入当前输入框一次。
+            if ((target?.type === "password" || target?.type === "text") && Array.from(event.key).length === 1 && event.key !== " ") {
+                target.setRangeText(event.key, target.selectionStart, target.selectionEnd, "end");
+                target.dispatchEvent(new Event("input", {bubbles: true}));
+            }
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }, true);
+        document.addEventListener("compositionstart", () => { composing = true; reveal(); }, true);
+        document.addEventListener("compositionend", () => { composing = false; }, true);
+        document.addEventListener("visibilitychange", refreshClock);
+        window.addEventListener("resize", refreshClock);
+        window.addEventListener("pagehide", stopClock);
+        window.addEventListener("pageshow", refreshClock);
+        wallpaper.onload = () => {
+            finishPending();
+            wallpaper.hidden = false;
+            cover.hidden = false;
+            document.body.classList.add("has-wallpaper");
+            const background = document.getElementById("authDefaultBackground");
+            if (background) background.hidden = true;
+            // 慢加载不打断已经开始的输入，也不遮住密码管理器填入的内容。
+            setCovered(!interacted && !document.getElementById("authCode")?.value);
+            if (covered) cover.focus({preventScroll: true});
+            else if (!interacted) focusInput();
+        };
+        wallpaper.onerror = () => {
+            finishPending();
+            const shouldFocus = !interacted || covered;
+            wallpaper.hidden = true;
+            cover.hidden = true;
+            setCovered(false);
+            document.body.classList.remove("has-wallpaper", "wallpaper-transition");
+            const background = document.getElementById("authDefaultBackground");
+            if (background) background.hidden = false;
+            if (shouldFocus) focusInput();
+        };
+        // 壁纸请求超时后先开放登录，稍后加载成功也不再遮住表单。
+        const fallbackTimer = setTimeout(reveal, 1500);
+        wallpaper.src = "/api/system/getLockScreenWallpaper";
+        return {focus: () => {
+            if (pending) return;
+            refreshClock();
+            if (covered) cover.focus({preventScroll: true});
+            else focusInput();
+        }};
+    };
+    const lockScreenWallpaperState = loadLockScreenWallpaper();
+
+    window.showKeyboardToolbar = function () {}
+    // 认证页使用原生输入框，收起键盘时保留焦点，避免 Android 禁用 WebView 的触摸聚焦。
+    // 返回值与移动端 KeyboardHideResult.PreserveSelection 一致。
+    window.hideKeyboardToolbar = function () { return 1; }
+    if (window.JSAndroid && window.JSAndroid.setWebViewFocusable) {
+        window.JSAndroid.setWebViewFocusable(true);
+    }
+
     const exitApp = () => {
         try {
             const {ipcRenderer} = require('electron')
             ipcRenderer.send('siyuan-quit', window.location.port)
         } catch (e) {
-            if ((window.webkit && window.webkit.messageHandlers) || window.JSAndroid) {
-                window.location.href = 'siyuan://api/system/exit'
-            } else {
-                window.location.reload()
+            if (window.JSAndroid) {
+                window.JSAndroid.exit();
+                return;
             }
+
+            if (window.webkit && window.webkit.messageHandlers) {
+                window.webkit.messageHandlers.exit.postMessage("");
+                return;
+            }
+
+            if (window.JSHarmony) {
+                window.JSHarmony.exit();
+                return;
+            }
+
+            window.location.reload()
         }
     }
 
+    const url = new URL(window.location)
+    // 仅允许跳转到同源地址，避免 javascript: 等伪协议在授权页执行
+    // https://github.com/siyuan-note/siyuan/security/advisories/GHSA-fmj3-xc2f-6w4w
+    const safeRedirectTarget = (target) => {
+        try {
+            const resolved = new URL(target, window.location.origin);
+            if (resolved.origin !== window.location.origin) {
+                return "/";
+            }
+            return resolved.pathname + resolved.search + resolved.hash;
+        } catch (e) {
+            return "/";
+        }
+    };
+    toPath = safeRedirectTarget(url.searchParams.get("to") || "/");
+
     const exitSiYuan = () => {
+        if (toPath.indexOf("/stage/build/app/window.html") > -1) {
+            const {ipcRenderer} = require('electron');
+            ipcRenderer.send("siyuan-cmd", "destroy");
+            return;
+        }
+
         document.querySelector('#message').classList.add('b3-snackbar--show')
         document.querySelector('#message').firstElementChild.innerHTML = "{{.l8}}"
         try {
@@ -460,21 +916,144 @@
         }
     }
 
+    const showMessage = (msg) => {
+        document.querySelector('#message').classList.add('b3-snackbar--show')
+        document.querySelector('#message').firstElementChild.innerHTML = msg
+        setTimeout(() => {
+            document.querySelector('#message').classList.remove('b3-snackbar--show')
+            document.querySelector('#message').firstElementChild.textContent = ''
+        }, 6000)
+    }
+
+    const showOIDCError = (message) => {
+        const messageElement = document.querySelector('#message')
+        messageElement.classList.add('b3-snackbar--show')
+        messageElement.firstElementChild.textContent = String(message || '{{.l13}}')
+        setTimeout(() => {
+            messageElement.classList.remove('b3-snackbar--show')
+            messageElement.firstElementChild.textContent = ''
+        }, 6000)
+    }
+    window.handleOIDCAuthError = showOIDCError
+
+    let desktopOIDC
+    let desktopElectron
+    try {
+        desktopElectron = require('electron')
+    } catch (e) {
+        // 浏览器使用当前页面完成回调
+    }
+    desktopElectron?.ipcRenderer?.on('siyuan-open-url', (_event, link) => {
+        const match = /^siyuan:\/\/oidc-login\/[1-9][0-9]{0,4}\/([A-Za-z0-9_-]{43})\/([A-Za-z0-9_-]{43})$/.exec(link)
+        if (!match || !desktopOIDC || match[1] !== desktopOIDC.state) {
+            return
+        }
+        const {pollToken} = desktopOIDC
+        desktopOIDC = undefined
+        fetch('/api/system/oidc/poll', {
+            method: 'POST',
+            body: JSON.stringify({pollToken, handoffToken: match[2]}),
+        }).then((response) => response.json()).then((response) => {
+            if (response.code !== 0 || response.data.status !== 'completed') {
+                showOIDCError(response.msg)
+                return
+            }
+            window.location.href = response.data.to || toPath
+        }).catch(() => showOIDCError('{{.l13}}'))
+    })
+
+    const handleOIDCCallback = (callbackURL, retryCount = 0) => {
+        fetch('/api/system/oidc/mobileCallback', {
+            method: 'POST',
+            body: JSON.stringify({callbackURL}),
+        }).then((response) => response.json()).then((response) => {
+            if (response.code === 0) {
+                window.location.href = response.data.to || toPath
+            } else {
+                showOIDCError(response.msg)
+            }
+        }).catch(() => {
+            if (retryCount < 4) {
+                setTimeout(() => handleOIDCCallback(callbackURL, retryCount + 1), 1000 * (retryCount + 1))
+                return
+            }
+            showOIDCError('{{.l13}}')
+        })
+    }
+    window.handleOIDCCallback = handleOIDCCallback
+    window.handleOidcCallbackLink = handleOIDCCallback
+
+    const startOIDC = () => {
+        let flow = 'web'
+        if (window.JSAndroid || window.JSHarmony || window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.openAuthURL) {
+            flow = 'mobile'
+        } else if (desktopElectron?.ipcRenderer && desktopElectron.shell) {
+            flow = 'desktop'
+        }
+        const button = document.getElementById('oidcLogin')
+        button.disabled = true
+        fetch('/api/system/oidc/start', {
+            method: 'POST',
+            body: JSON.stringify({flow, to: toPath, rememberMe: document.getElementById('rememberMe').checked}),
+        }).then((response) => response.json()).then(async (response) => {
+            if (response.code !== 0) {
+                showOIDCError(response.msg)
+                return
+            }
+            if (flow === 'mobile') {
+                if (window.JSAndroid) {
+                    window.JSAndroid.openAuthURL(response.data.authURL)
+                } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.openAuthURL) {
+                    window.webkit.messageHandlers.openAuthURL.postMessage(response.data.authURL)
+                } else {
+                    window.JSHarmony.openAuthURL(response.data.authURL)
+                }
+                return
+            }
+            if (flow === 'desktop') {
+                const state = new URL(response.data.authURL).searchParams.get('state')
+                if (!state || !response.data.pollToken) {
+                    showOIDCError('{{.l13}}')
+                    return
+                }
+                desktopOIDC = {state, pollToken: response.data.pollToken}
+                await desktopElectron.shell.openExternal(response.data.authURL)
+                return
+            }
+            window.location.href = response.data.authURL
+        }).catch(() => {
+            desktopOIDC = undefined
+            showOIDCError('{{.l13}}')
+        }).finally(() => {
+            button.disabled = false
+        })
+    }
+
     const submitAuth = () => {
         const inputElement = document.getElementById('authCode')
         const captchaElement = document.getElementById('captcha')
+        const rememberMeElement = document.getElementById('rememberMe')
+        let code = inputElement.value.trim();
+        if ("" === code) {
+            showMessage({{.l9}})
+            inputElement.value = ''
+            captchaElement.value = ''
+            inputElement.focus()
+            return
+        }
+
         fetch('/api/system/loginAuth', {
             method: 'POST',
             body: JSON.stringify({
-                authCode: inputElement.value,
+                authCode: code,
                 captcha: captchaElement.value,
+                rememberMe: rememberMeElement.checked
             }),
         }).then((response) => {
             return response.json()
         }).then((response) => {
             if (0 === response.code) {
-                const url = new URL(window.location)
-                window.location.href = url.searchParams.get("to") || "/"
+                window.location.href = toPath
                 return
             }
 
@@ -486,34 +1065,40 @@
                 captchaElement.previousElementSibling.src = ''
             }
 
-            document.querySelector('#message').classList.add('b3-snackbar--show')
-            document.querySelector('#message').firstElementChild.textContent = response.msg
+            showMessage(response.msg)
             inputElement.value = ''
             captchaElement.value = ''
             inputElement.focus()
-            setTimeout(() => {
-                document.querySelector('#message').classList.remove('b3-snackbar--show')
-                document.querySelector('#message').firstElementChild.textContent = ''
-            }, 6000)
         })
     }
 
+    // 认证走前端 fetch，须阻止表单默认提交（内核不接收 POST /check-auth）；监听在同步阶段挂载，
+    // 让回车与提交按钮统一走 submit 事件，密码管理器也依赖标准表单结构识别登录表单
+    document.getElementById('authForm').addEventListener('submit', (event) => {
+        event.preventDefault()
+        submitAuth()
+    })
+
     const init = async () => {
-        if ({{.appearanceModeOS}} && window.matchMedia('(prefers-color-scheme: dark)').matches || {{.appearanceMode}} ===1) {
-            document.body.classList.add('dark')
+        const isDark = document.documentElement.classList.contains('dark')
+        // 同步外观到原生壳：让 iOS 顶/底条与认证页背景一致
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.changeStatusBar) {
+            window.webkit.messageHandlers.changeStatusBar.postMessage((isDark ? "#1e1e1e" : "#fff") + " " + (isDark ? 1 : 0))
         }
         if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
             document.querySelector('.b3-button--white').remove()
+        } else if (toPath.indexOf("/stage/build/app/window.html") > -1) {
+            document.querySelector('.b3-button--white').textContent = "{{.l11}}"
         }
 
         try {
             const {ipcRenderer} = require('electron')
+            ipcRenderer.send("siyuan-ready-to-show");
             ipcRenderer.on('siyuan-save-close', (event, close) => {
                 exitSiYuan()
             })
             await ipcRenderer.invoke("siyuan-init", {
                 languages: {{.trayMenuLangs}},
-                workspaceDir: '{{.workspaceDir}}',
                 port: location.port
             });
             ipcRenderer.send("siyuan-hotkey", {
@@ -523,24 +1108,47 @@
         } catch (e) {
             // console.log(e)
         }
-
-        const inputElement = document.getElementById('authCode')
-        const captchaElement = document.getElementById('captcha')
-        inputElement.focus()
-        inputElement.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                submitAuth()
+        if (window.JSAndroid && window.JSAndroid.getOIDCCallback) {
+            const callbackURL = window.JSAndroid.getOIDCCallback()
+            if (callbackURL) {
+                handleOIDCCallback(callbackURL)
             }
-        })
+        }
+        if (window.JSHarmony && window.JSHarmony.getOIDCCallback) {
+            const callbackURL = window.JSHarmony.getOIDCCallback()
+            if (callbackURL) {
+                handleOIDCCallback(callbackURL)
+            }
+        }
+
+        const captchaElement = document.getElementById('captcha')
+        lockScreenWallpaperState.focus();
 
         captchaElement.previousElementSibling.addEventListener('click', function () {
             this.src = `/api/system/getCaptcha?v=${new Date().getTime()}`
         })
 
         // 用于授权页保持连接，避免非常驻内存内核自动退出 https://github.com/siyuan-note/insider/issues/1099
-        new WebSocket((window.location.protocol === 'https:' ? 'wss' : 'ws') + '://' + window.location.host + '/ws?app=siyuan&id=auth')
+        const ws = new WebSocket((window.location.protocol === 'https:' ? 'wss' : 'ws') + '://' + window.location.host + '/ws?app=siyuan' + Math.random().toString(36).substring(8) + '&id=auth&type=auth')
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.cmd === "loginAuth") {
+                window.location.href = toPath
+            }
+        };
     }
     init();
+    window.addEventListener("click", (event) => {
+        if (event.target.tagName === "INPUT" &&
+            ["email", "number", "password", "search", "tel", "text", "url", "", null].includes(event.target.getAttribute("type")) &&
+            event.target.getAttribute("readonly") !== "readonly") {
+            if (window.JSAndroid && window.JSAndroid.showKeyboard) {
+                window.JSAndroid.showKeyboard();
+            } else if (window.JSHarmony && window.JSHarmony.showKeyboard) {
+                window.JSHarmony.showKeyboard();
+            }
+        }
+    })
 </script>
 </body>
 </html>

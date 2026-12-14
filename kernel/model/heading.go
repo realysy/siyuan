@@ -1,31 +1,20 @@
-// SiYuan - Refactor your thinking
+// SiYuan - https://github.com/siyuan-note/siyuan
 // Copyright (c) 2020-present, b3log.org
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 package model
 
 import (
 	"errors"
-	"os"
 	"path"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
+	"github.com/88250/lute/render"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/sql"
@@ -33,10 +22,67 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+// GetHeadingFoldTransaction 生成直接子标题或同级标题的批量折叠事务。
+func GetHeadingFoldTransaction(id, scope string) (transaction *Transaction, err error) {
+	tree, err := LoadTreeByBlockID(id)
+	if err != nil {
+		return
+	}
+
+	heading := treenode.GetNodeInTree(tree, id)
+	transaction = &Transaction{}
+	if nil == heading || ast.NodeHeading != heading.Type {
+		return
+	}
+
+	var headings []*ast.Node
+	switch scope {
+	case "children":
+		if treenode.IsSelfFolded(heading) {
+			headings = []*ast.Node{heading}
+		} else {
+			headings = treenode.HeadingDirectChildren(heading)
+		}
+	case "siblings":
+		headings = treenode.HeadingSiblings(heading)
+	default:
+		err = errors.New("invalid heading fold scope")
+		return
+	}
+	transaction = buildHeadingFoldTransaction(headings)
+	return
+}
+
+func buildHeadingFoldTransaction(headings []*ast.Node) (transaction *Transaction) {
+	transaction = &Transaction{}
+	foldAll := false
+	for _, heading := range headings {
+		if !treenode.IsSelfFolded(heading) {
+			foldAll = true
+			break
+		}
+	}
+
+	for i := len(headings) - 1; 0 <= i; i-- {
+		heading := headings[i]
+		if treenode.IsSelfFolded(heading) == foldAll {
+			continue
+		}
+
+		action, undoAction := "unfoldHeading", "foldHeading"
+		if foldAll {
+			action, undoAction = undoAction, action
+		}
+		transaction.DoOperations = append(transaction.DoOperations, &Operation{Action: action, ID: heading.ID})
+		transaction.UndoOperations = append(transaction.UndoOperations, &Operation{Action: undoAction, ID: heading.ID})
+	}
+	return
+}
+
 func (tx *Transaction) doFoldHeading(operation *Operation) (ret *TxErr) {
 	headingID := operation.ID
 	tree, err := tx.loadTree(headingID)
-	if nil != err {
+	if err != nil {
 		return &TxErr{code: TxErrCodeBlockNotFound, id: headingID}
 	}
 
@@ -49,25 +95,12 @@ func (tx *Transaction) doFoldHeading(operation *Operation) (ret *TxErr) {
 	children := treenode.HeadingChildren(heading)
 	for _, child := range children {
 		childrenIDs = append(childrenIDs, child.ID)
-		ast.Walk(child, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering || !n.IsBlock() {
-				return ast.WalkContinue
-			}
+	}
+	treenode.SetSelfFolded(heading, true)
 
-			n.SetIALAttr("heading-fold", "1")
-			return ast.WalkContinue
-		})
-	}
-	heading.SetIALAttr("fold", "1")
-	if err = tx.writeTree(tree); nil != err {
-		return &TxErr{code: TxErrCodeWriteTree, msg: err.Error(), id: headingID}
-	}
+	tx.writeTree(tree)
 	IncSync()
-
-	cache.PutBlockIAL(headingID, parse.IAL2Map(heading.KramdownIAL))
-	for _, child := range children {
-		cache.PutBlockIAL(child.ID, parse.IAL2Map(child.KramdownIAL))
-	}
+	cache.PutBlockIALInBox(headingID, tree.Box, parse.IAL2Map(heading.KramdownIAL))
 	sql.UpsertTreeQueue(tree)
 	operation.RetData = childrenIDs
 	return
@@ -77,7 +110,7 @@ func (tx *Transaction) doUnfoldHeading(operation *Operation) (ret *TxErr) {
 	headingID := operation.ID
 
 	tree, err := tx.loadTree(headingID)
-	if nil != err {
+	if err != nil {
 		return &TxErr{code: TxErrCodeBlockNotFound, id: headingID}
 	}
 
@@ -87,39 +120,73 @@ func (tx *Transaction) doUnfoldHeading(operation *Operation) (ret *TxErr) {
 	}
 
 	children := treenode.HeadingChildren(heading)
+	legacyNodes := map[string]*ast.Node{}
 	for _, child := range children {
 		ast.Walk(child, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering {
+			if !entering || !n.IsBlock() {
 				return ast.WalkContinue
 			}
 
-			n.RemoveIALAttr("heading-fold")
-			n.RemoveIALAttr("fold")
+			if treenode.ClearLegacyHeadingFold(n) {
+				legacyNodes[n.ID] = n
+			}
 			return ast.WalkContinue
 		})
 	}
-	heading.RemoveIALAttr("fold")
-	heading.RemoveIALAttr("heading-fold")
-	if err = tx.writeTree(tree); nil != err {
-		return &TxErr{code: TxErrCodeWriteTree, msg: err.Error(), id: headingID}
+	if "1" == heading.IALAttr("heading-fold") {
+		legacyNodes[heading.ID] = heading
 	}
+	treenode.SetSelfFolded(heading, false)
+
+	tx.writeTree(tree)
 	IncSync()
 
-	cache.PutBlockIAL(headingID, parse.IAL2Map(heading.KramdownIAL))
-	for _, child := range children {
-		cache.PutBlockIAL(child.ID, parse.IAL2Map(child.KramdownIAL))
+	cache.PutBlockIALInBox(headingID, tree.Box, parse.IAL2Map(heading.KramdownIAL))
+	for _, node := range legacyNodes {
+		cache.PutBlockIALInBox(node.ID, tree.Box, parse.IAL2Map(node.KramdownIAL))
 	}
 	sql.UpsertTreeQueue(tree)
 
-	luteEngine := NewLute()
-	operation.RetData = renderBlockDOMByNodes(children, luteEngine)
+	// 展开折叠的标题后显示块引用计数 Display reference counts after unfolding headings https://github.com/siyuan-note/siyuan/issues/13618
+	fillBlockRefCount(children, tree.Box)
+
+	visible := cleanRenderNodes(children, true)
+	if !IsEncryptedBox(tree.Box) {
+		fillFlashcardSourceMarkers(visible, "")
+	}
+	operation.RetData = renderBlockDOMByNodes(visible, NewLute())
+	if 0 < len(legacyNodes) {
+		go func() {
+			tx.WaitForCommit()
+			ReloadProtyle(tree.ID)
+		}()
+	}
 	return
 }
 
 func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath string, err error) {
-	srcTree, _ := LoadTreeByBlockID(srcID)
+	return doc2Heading(srcID, targetID, after, defaultHeadingConversionIO())
+}
+
+func doc2Heading(srcID, targetID string, after bool, io headingConversionIO) (srcTreeBox, srcTreePath string, err error) {
+	if !ast.IsNodeIDPattern(srcID) || !ast.IsNodeIDPattern(targetID) {
+		return
+	}
+
+	FlushTxQueue()
+	flushLock.Lock()
+	defer flushLock.Unlock()
+
+	srcTree, sourceBefore, loadErr := loadBatchMutationTree(srcID)
+	if loadErr != nil {
+		return "", "", loadErr
+	}
 	if nil == srcTree {
 		err = ErrBlockNotFound
+		return
+	}
+	if IsBoxDoc(srcTree.Box, srcTree.ID) {
+		err = errors.New(Conf.Language(341))
 		return
 	}
 
@@ -130,14 +197,32 @@ func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath st
 			return
 		}
 
-		if removeErr := os.Remove(subDir); nil != removeErr { // 移除空文件夹不会有副作用
+		if removeErr := util.RemoveEmptyDir(subDir); nil != removeErr { // 移除空文件夹不会有副作用
 			logging.LogWarnf("remove empty dir [%s] failed: %s", subDir, removeErr)
 		}
 	}
 
-	targetTree, _ := LoadTreeByBlockID(targetID)
+	if nil == treenode.GetBlockTree(targetID) {
+		// 目标块不存在时忽略处理
+		return
+	}
+
+	targetTree, targetBefore, loadErr := loadBatchMutationTree(targetID)
+	if loadErr != nil {
+		return "", "", loadErr
+	}
 	if nil == targetTree {
-		err = ErrBlockNotFound
+		// 目标块不存在时忽略处理
+		return
+	}
+	if targetTree.ID == srcTree.ID {
+		return "", "", errors.New("cannot convert a document into itself")
+	}
+
+	// 禁止跨加密边界：Doc2Heading 会合并 srcTree 和 targetTree 的内容，
+	// 不同加密笔记本各有独立 DEK，跨边界合并会导致密文用错 DEK 损坏数据
+	if !IsSameCryptoBoundary(srcTree.Box, targetTree.Box) {
+		err = errors.New(Conf.Language(391))
 		return
 	}
 
@@ -146,10 +231,14 @@ func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath st
 		err = ErrBlockNotFound
 		return
 	}
+	titleParagraph, titleErr := treenode.DocumentTitleParagraph(srcTree.Root)
+	if titleErr != nil {
+		err = titleErr
+		return
+	}
 
-	// 移动前先删除引用 https://github.com/siyuan-note/siyuan/issues/7819
-	sql.DeleteRefsTreeQueue(srcTree)
-	sql.DeleteRefsTreeQueue(targetTree)
+	// 生成文档历史 https://github.com/siyuan-note/siyuan/issues/14359
+	generateOpTypeHistory(srcTree, HistoryOpUpdate)
 
 	if ast.NodeListItem == pivot.Type {
 		pivot = pivot.LastChild
@@ -180,12 +269,18 @@ func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath st
 	srcTree.Root.RemoveIALAttr("tags")
 	heading := &ast.Node{ID: srcTree.Root.ID, Type: ast.NodeHeading, HeadingLevel: headingLevel, KramdownIAL: srcTree.Root.KramdownIAL}
 	heading.SetIALAttr("updated", util.CurrentTimeSecondsStr())
-	heading.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(srcTree.Root.IALAttr("title"))})
+	for child := titleParagraph.FirstChild; child != nil; {
+		next := child.Next
+		heading.AppendChild(child)
+		child = next
+	}
+	heading.RemoveIALAttr("title")
+	heading.RemoveIALAttr(treenode.DocumentTitleEmptyAttr)
 	heading.Box, heading.Path = targetTree.Box, targetTree.Path
 	if "" != tagIAL && 0 < len(tags) {
 		// 带标签的文档块转换为标题块时将标签移动到标题块下方 https://github.com/siyuan-note/siyuan/issues/6550
 
-		tagPara := treenode.NewParagraph()
+		tagPara := treenode.NewParagraph("")
 		for i, tag := range tags {
 			if "" == tag {
 				continue
@@ -218,10 +313,7 @@ func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath st
 
 	for _, n := range nodes {
 		if ast.NodeHeading == n.Type {
-			n.HeadingLevel = n.HeadingLevel + deltaLevel
-			if 6 < n.HeadingLevel {
-				n.HeadingLevel = 6
-			}
+			n.HeadingLevel = min(6, n.HeadingLevel+deltaLevel)
 		}
 		n.Box = targetTree.Box
 		n.Path = targetTree.Path
@@ -236,35 +328,45 @@ func Doc2Heading(srcID, targetID string, after bool) (srcTreeBox, srcTreePath st
 		pivot.InsertAfter(heading)
 	}
 
-	if contentPivot := treenode.GetNodeInTree(targetTree, targetID); nil != contentPivot && ast.NodeParagraph == contentPivot.Type && nil == contentPivot.FirstChild { // 插入到空的段落块下
-		contentPivot.Unlink()
+	targetTree.Root.SetIALAttr("updated", util.CurrentTimeSecondsStr())
+	if err = commitHeadingConversion(srcTree, targetTree, sourceBefore, targetBefore, true, io); err != nil {
+		return "", "", err
 	}
-
 	box := Conf.Box(srcTree.Box)
-	if removeErr := box.Remove(srcTree.Path); nil != removeErr {
-		logging.LogWarnf("remove tree [%s] failed: %s", srcTree.Path, removeErr)
-	}
 	box.removeSort([]string{srcTree.ID})
-	RemoveRecentDoc([]string{srcTree.ID})
 	evt := util.NewCmdResult("removeDoc", 0, util.PushModeBroadcast)
-	evt.Data = map[string]interface{}{
+	evt.Data = map[string]any{
 		"ids": []string{srcTree.ID},
 	}
 	util.PushEvent(evt)
 
 	srcTreeBox, srcTreePath = srcTree.Box, srcTree.Path // 返回旧的文档块位置，前端后续会删除旧的文档块
-	targetTree.Root.SetIALAttr("updated", util.CurrentTimeSecondsStr())
-	treenode.RemoveBlockTreesByRootID(srcTree.ID)
-	treenode.RemoveBlockTreesByRootID(targetTree.ID)
-	err = indexWriteTreeUpsertQueue(targetTree)
 	IncSync()
-	RefreshBacklink(srcTree.ID)
-	RefreshBacklink(targetTree.ID)
+	backgroundRefreshWaitGroup.Add(1)
+	go func() {
+		defer backgroundRefreshWaitGroup.Done()
+		time.Sleep(util.SQLFlushInterval)
+		RefreshBacklink(srcTree.ID)
+		RefreshBacklink(targetTree.ID)
+		ResetVirtualBlockRefCache()
+	}()
 	return
 }
 
-func Heading2Doc(srcHeadingID, targetBoxID, targetPath string) (srcRootBlockID, newTargetPath string, err error) {
-	srcTree, _ := LoadTreeByBlockID(srcHeadingID)
+func Heading2Doc(srcHeadingID, targetBoxID, targetPath, previousPath string, toTop bool) (srcRootBlockID, newTargetPath string, err error) {
+	return heading2Doc(srcHeadingID, targetBoxID, targetPath, previousPath, toTop, defaultHeadingConversionIO())
+}
+
+func heading2Doc(srcHeadingID, targetBoxID, targetPath, previousPath string, toTop bool, io headingConversionIO) (srcRootBlockID, newTargetPath string, err error) {
+	targetPath = normalizeBoxDocTarget(targetBoxID, targetPath)
+	FlushTxQueue()
+	flushLock.Lock()
+	defer flushLock.Unlock()
+
+	srcTree, sourceBefore, loadErr := loadBatchMutationTree(srcHeadingID)
+	if loadErr != nil {
+		return "", "", loadErr
+	}
 	if nil == srcTree {
 		err = ErrBlockNotFound
 		return
@@ -272,7 +374,7 @@ func Heading2Doc(srcHeadingID, targetBoxID, targetPath string) (srcRootBlockID, 
 	srcRootBlockID = srcTree.Root.ID
 
 	headingBlock, err := getBlock(srcHeadingID, srcTree)
-	if nil != err {
+	if err != nil {
 		return
 	}
 	if nil == headingBlock {
@@ -280,94 +382,140 @@ func Heading2Doc(srcHeadingID, targetBoxID, targetPath string) (srcRootBlockID, 
 		return
 	}
 	headingNode := treenode.GetNodeInTree(srcTree, srcHeadingID)
-	if nil == headingNode {
+	if nil == headingNode || headingNode.Type != ast.NodeHeading {
 		err = ErrBlockNotFound
 		return
 	}
 
 	box := Conf.Box(targetBoxID)
-	headingText := getNodeRefText0(headingNode)
-	headingText = util.FilterFileName(headingText)
+	if box == nil {
+		err = ErrBlockNotFound
+		return
+	}
+	if !IsSameCryptoBoundary(srcTree.Box, targetBoxID) {
+		err = errors.New(Conf.Language(391))
+		return
+	}
+	titleParagraph, titleErr := headingDocTitle(headingNode)
+	if titleErr != nil {
+		err = titleErr
+		return
+	}
+	headingText := treenode.DocumentTitleText(titleParagraph)
 
 	moveToRoot := "/" == targetPath
-	toHP := path.Join("/", headingText)
+	toHP := "/" + headingText
 	toFolder := "/"
-
-	if !moveToRoot {
-		toBlock := treenode.GetBlockTreeRootByPath(targetBoxID, targetPath)
-		if nil == toBlock {
+	if "" != previousPath {
+		previousDoc := treenode.GetBlockTreeRootByPath(targetBoxID, previousPath)
+		if nil == previousDoc {
 			err = ErrBlockNotFound
 			return
 		}
-		toHP = path.Join(toBlock.HPath, headingText)
-		toFolder = path.Join(path.Dir(targetPath), toBlock.ID)
-	}
-
-	newTargetPath = path.Join(toFolder, srcHeadingID+".sy")
-	if !box.Exist(toFolder) {
-		if err = box.MkdirAll(toFolder); nil != err {
-			return
+		parentPath := path.Dir(previousPath)
+		if "/" != parentPath {
+			parentPath = strings.TrimSuffix(parentPath, "/") + ".sy"
+			parentDoc := treenode.GetBlockTreeRootByPath(targetBoxID, parentPath)
+			if nil == parentDoc {
+				err = ErrBlockNotFound
+				return
+			}
+			toHP = parentDoc.HPath + "/" + headingText
+			toFolder = path.Join(path.Dir(parentPath), parentDoc.ID)
+		}
+	} else {
+		if !moveToRoot {
+			parentDoc := treenode.GetBlockTreeRootByPath(targetBoxID, targetPath)
+			if nil == parentDoc {
+				err = ErrBlockNotFound
+				return
+			}
+			toHP = parentDoc.HPath + "/" + headingText
+			toFolder = path.Join(path.Dir(targetPath), parentDoc.ID)
 		}
 	}
 
-	// 折叠标题转换为文档时需要自动展开下方块 https://github.com/siyuan-note/siyuan/issues/2947
+	newTargetPath = path.Join(toFolder, srcHeadingID+".sy")
+	if box.Exist(newTargetPath) {
+		return "", "", errors.New("heading conversion destination already exists")
+	}
+
+	// 标题转换为文档时清理旧版标题折叠派生状态，并保留下方块各自的折叠状态。
 	children := treenode.HeadingChildren(headingNode)
 	for _, child := range children {
 		ast.Walk(child, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering {
+			if !entering || !n.IsBlock() {
 				return ast.WalkContinue
 			}
 
-			n.RemoveIALAttr("heading-fold")
-			n.RemoveIALAttr("fold")
+			treenode.ClearLegacyHeadingFold(n)
 			return ast.WalkContinue
 		})
 	}
-	headingNode.RemoveIALAttr("fold")
-	headingNode.RemoveIALAttr("heading-fold")
+	treenode.SetSelfFolded(headingNode, false)
 
 	luteEngine := util.NewLute()
 	newTree := &parse.Tree{Root: &ast.Node{Type: ast.NodeDocument, ID: srcHeadingID}, Context: &parse.Context{ParseOption: luteEngine.ParseOptions}}
+	for _, ial := range headingNode.KramdownIAL {
+		newTree.Root.KramdownIAL = append(newTree.Root.KramdownIAL, append([]string(nil), ial...))
+	}
+	newTree.Root.SetIALAttr("type", "doc")
+	newTree.Root.SetIALAttr("id", srcHeadingID)
+	newTree.Root.RemoveIALAttr(DocHiddenAttr)
+	if err = treenode.SetDocumentTitleParagraph(newTree.Root, titleParagraph); err != nil {
+		return
+	}
 	for _, c := range children {
 		newTree.Root.AppendChild(c)
+	}
+	if newTree.Root.FirstChild == nil {
+		newTree.Root.AppendChild(treenode.NewParagraph(""))
 	}
 	newTree.ID = srcHeadingID
 	newTree.Path = newTargetPath
 	newTree.HPath = toHP
-	headingNode.SetIALAttr("type", "doc")
-	headingNode.SetIALAttr("id", srcHeadingID)
-	headingNode.SetIALAttr("title", headingText)
-	newTree.Root.KramdownIAL = headingNode.KramdownIAL
 
 	topLevel := treenode.TopHeadingLevel(newTree)
 	for c := newTree.Root.FirstChild; nil != c; c = c.Next {
 		if ast.NodeHeading == c.Type {
-			c.HeadingLevel = c.HeadingLevel - topLevel + 2
-			if 6 < c.HeadingLevel {
-				c.HeadingLevel = 6
-			}
+			c.HeadingLevel = min(6, c.HeadingLevel-topLevel+2)
 		}
 	}
 
 	headingNode.Unlink()
 	srcTree.Root.SetIALAttr("updated", util.CurrentTimeSecondsStr())
 	if nil == srcTree.Root.FirstChild {
-		srcTree.Root.AppendChild(treenode.NewParagraph())
+		srcTree.Root.AppendChild(treenode.NewParagraph(""))
 	}
-	treenode.RemoveBlockTreesByRootID(srcTree.ID)
-	if err = indexWriteTreeUpsertQueue(srcTree); nil != err {
-		return "", "", err
-	}
-
 	newTree.Box, newTree.Path = targetBoxID, newTargetPath
 	newTree.Root.SetIALAttr("updated", util.CurrentTimeSecondsStr())
-	newTree.Root.Spec = "1"
-	box.addMinSort(path.Dir(newTargetPath), newTree.ID)
-	if err = indexWriteTreeUpsertQueue(newTree); nil != err {
+	newTree.Root.Spec = treenode.BaseSpec
+	if err = commitHeadingConversion(srcTree, newTree, sourceBefore, nil, false, io); err != nil {
 		return "", "", err
 	}
+	if "" != previousPath {
+		box.addSort(previousPath, newTree.ID)
+	} else if toTop {
+		box.addMinSort(path.Dir(newTargetPath), newTree.ID)
+	} else {
+		box.setSortByConf(path.Dir(newTargetPath), newTree.ID)
+	}
 	IncSync()
-	RefreshBacklink(srcTree.ID)
-	RefreshBacklink(newTree.ID)
+	backgroundRefreshWaitGroup.Add(1)
+	go func() {
+		defer backgroundRefreshWaitGroup.Done()
+		RefreshBacklink(srcTree.ID)
+		RefreshBacklink(newTree.ID)
+		ResetVirtualBlockRefCache()
+	}()
 	return
+}
+
+// headingDocTitle 验证并复制全部行级源，保留原块与正文，临时片段不具有独立块身份。
+func headingDocTitle(heading *ast.Node) (*ast.Node, error) {
+	source, err := render.NewDocumentTitle(heading)
+	if err != nil {
+		return nil, err
+	}
+	return parse.ParseDocumentTitle(source)
 }

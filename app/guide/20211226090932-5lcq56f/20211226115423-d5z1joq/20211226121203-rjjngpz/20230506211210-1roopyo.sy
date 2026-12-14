@@ -1,11 +1,12 @@
 {
 	"ID": "20230506211210-1roopyo",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230506211210-1roopyo",
-		"title": "插件",
-		"updated": "20230820184231"
+		"title": "外掛",
+		"type": "doc",
+		"updated": "20261128150301"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-qhnwy60",
-				"updated": "20230506211224"
+				"updated": "20261024160716"
 			},
 			"Children": [
 				{
@@ -28,20 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506211224-e8zojdm",
-				"updated": "20230506211739"
+				"updated": "20261024160716"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "插件主要用於擴展"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "思源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "整體功能。"
+					"Data": "外掛可以為思源新增選單、面板和編輯器操作，還能改變內容區塊的顯示方式。"
 				}
 			]
 		},
@@ -50,12 +43,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512195251-z81h9wi",
-				"updated": "20230512195305"
+				"updated": "20261024160716"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "相較於"
+					"Data": "如果只想在文件裡插入獨立的小工具，可以參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -66,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "而言，插件主要面向程序功能擴展，不面向內容塊擴展。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -76,7 +69,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-q293o5x",
-				"updated": "20230506211224"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -90,30 +83,57 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506211224-uqq704u",
-				"updated": "20230512195538"
+				"updated": "20261016191345"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "插件通過插件集市安裝，安裝後插件將被放置到 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/plugins/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 文件夾下，你可以在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插件集市"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外掛"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中安裝外掛，再到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -122,16 +142,82 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插件"
+					"TextMarkTextContent": "外掛"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 中啟用或禁用插件。"
+					"Data": " 中啟用或停用。外掛儲存在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "工作空間/data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果目前裝置的思源版本過舊，集市會提示所需版本。這台裝置會暫時略過載入，並保留已同步的啟用設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-qgfk3b8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-qgfk3b8",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各外掛程式的入口和支援平台不同，詳見外掛程式說明。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-u1uyurd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128150301-u1uyurd",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更新與停用"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261109164000-d6b8e2d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109164000-d6b8e2d",
+				"updated": "20261109164000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面版停用外掛後，它的分頁仍會保留，重新啟動也不會關閉。要繼續使用這些分頁，請重新啟用外掛，等載入完成後選擇「重試」。解除安裝外掛時，思源會關閉屬於它的分頁並清除相應的關閉記錄。無法確定歸屬的分頁會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261108053000-ubokh04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-ubokh04",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果不想讓某個外掛隨「全部更新」一起升級，可以在更新清單中為它開啟「略過全部更新」。你仍可單獨更新它。主題、圖示、範本和掛件也能這樣設定。這項偏好只儲存在目前裝置的工作空間中。"
 				}
 			]
 		},
@@ -141,12 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-p7vkirt",
-				"updated": "20230506211224"
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上架插件集市"
+					"Data": "開發者參考：上架外掛"
 				}
 			]
 		},
@@ -155,7 +241,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506211224-n2giwy1",
-				"updated": "20230820184231"
+				"updated": "20260809232000"
 			},
 			"Children": [
 				{
@@ -165,7 +251,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://b3log.org/siyuan/community.html",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
 					"TextMarkTextContent": "社區集市倉庫"
 				},
 				{

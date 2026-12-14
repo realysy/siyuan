@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-@import "pdf_viewer";
+@use "pdf_viewer" as *;
 
 .pdf {
   &__toolbar {
@@ -24,21 +24,37 @@
   }
 
   &__outer {
+    --b3-pdf-background1: var(--b3-pdf-background1-light);
+    --b3-pdf-background2: var(--b3-pdf-background2-light);
+    --b3-pdf-background3: var(--b3-pdf-background3-light);
+    --b3-pdf-background4: var(--b3-pdf-background4-light);
+    --b3-pdf-background5: var(--b3-pdf-background5-light);
+    --b3-pdf-background6: var(--b3-pdf-background6-light);
+    --b3-pdf-background7: var(--b3-pdf-background7-light);
+
     user-select: text;
     overflow: hidden;
     width: 100%;
     height: 100%;
     position: relative;
 
-    .textLayer,
-    .pdf__resize {
+    &--maximized {
+      position: fixed;
+      inset: var(--pdf-maximized-top, 0px) 0 0;
+      width: auto;
+      height: auto;
+      z-index: 8;
+      background-color: var(--b3-theme-background);
+    }
+
+    .textLayer {
       /* dark 蓝色、紫色背景显示不清楚，文档位于 https://github.com/siyuan-note/siyuan/issues/5351 */
       mix-blend-mode: multiply;
     }
   }
 
   &__util {
-    z-index: 4;
+    z-index: 9999; // https://github.com/siyuan-note/siyuan/issues/13928
     padding: 8px;
 
     &--hide .pdf__util__hide {
@@ -51,7 +67,10 @@
   }
 
   &__rect {
+    --pdf-annotation-color: var(--b3-pdf-background1);
+
     cursor: pointer;
+    pointer-events: none;
 
     &--hl > div {
       transition: opacity 1500ms linear;
@@ -63,6 +82,9 @@
     & > div {
       box-sizing: border-box;
       position: absolute;
+      z-index: 1;
+      border: 2px solid var(--pdf-annotation-color);
+      pointer-events: auto;
 
       &:first-child {
         border-bottom-left-radius: var(--b3-border-radius);
@@ -74,17 +96,143 @@
         border-bottom-right-radius: var(--b3-border-radius);
       }
     }
+
+    &[data-mode="rect"] > div {
+      cursor: move;
+      pointer-events: none;
+    }
+
+    &-edge {
+      position: absolute;
+      pointer-events: auto;
+
+      &--n,
+      &--s {
+        left: -2px;
+        right: -2px;
+        height: 8px;
+      }
+
+      &--n {
+        top: -5px;
+      }
+
+      &--s {
+        bottom: -5px;
+      }
+
+      &--e,
+      &--w {
+        top: -2px;
+        bottom: -2px;
+        width: 8px;
+      }
+
+      &--e {
+        right: -5px;
+      }
+
+      &--w {
+        left: -5px;
+      }
+    }
+
+    &--selected > div {
+      z-index: 2;
+    }
+
+    &--dragging > div {
+      cursor: grabbing;
+    }
+
+    &-resize {
+      position: absolute;
+      z-index: 3;
+      width: 10px;
+      height: 10px;
+      box-sizing: border-box;
+      border: 2px solid var(--pdf-annotation-color);
+      border-radius: 50%;
+      background-color: var(--b3-theme-surface);
+      pointer-events: auto;
+
+      &--nw {
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+      }
+
+      &--ne {
+        top: 0;
+        right: 0;
+        transform: translate(50%, -50%);
+      }
+
+      &--sw {
+        bottom: 0;
+        left: 0;
+        transform: translate(-50%, 50%);
+      }
+
+      &--se {
+        right: 0;
+        bottom: 0;
+        transform: translate(50%, 50%);
+      }
+
+      &[data-direction="nw"],
+      &[data-direction="se"] {
+        cursor: nwse-resize;
+      }
+
+      &[data-direction="ne"],
+      &[data-direction="sw"] {
+        cursor: nesw-resize;
+      }
+    }
+
+    &:not([data-type="border"]) > div {
+      background-color: var(--pdf-annotation-color);
+      background-color: color-mix(in srgb, var(--pdf-annotation-color) 35%, transparent);
+
+      @supports not (background-color: color-mix(in srgb, red, transparent)) {
+        opacity: .35;
+      }
+    }
   }
 
   &__resize {
     position: fixed;
+    z-index: 3;
     border: 2px solid var(--b3-pdf-background1);
     box-sizing: border-box;
     border-radius: var(--b3-border-radius);
   }
 }
 
+.pdf__rects {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.textLayer[hidden] ~ .pdf__rects {
+  display: none;
+}
+
 .pdf__outer--dark {
+  --b3-pdf-selection: var(--b3-pdf-selection-dark, #779170);
+  --b3-pdf-background1: var(--b3-pdf-background1-dark, var(--b3-pdf-background1-light));
+  --b3-pdf-background2: var(--b3-pdf-background2-dark, var(--b3-pdf-background2-light));
+  --b3-pdf-background3: var(--b3-pdf-background3-dark, var(--b3-pdf-background3-light));
+  --b3-pdf-background4: var(--b3-pdf-background4-dark, var(--b3-pdf-background4-light));
+  --b3-pdf-background5: var(--b3-pdf-background5-dark, var(--b3-pdf-background5-light));
+  --b3-pdf-background6: var(--b3-pdf-background6-dark, var(--b3-pdf-background6-light));
+  --b3-pdf-background7: var(--b3-pdf-background7-dark, var(--b3-pdf-background7-light));
+
   .pdfViewer .page canvas,
   .thumbnailImage {
     filter: grayscale(0%) invert(100%) contrast(100%) brightness(100%) hue-rotate(180deg);
@@ -94,8 +242,7 @@
     background-color: var(--b3-pdf-dark);
   }
 
-  .textLayer,
-  .pdf__resize {
+  .textLayer {
     z-index: 2; // pdf 缩放后 canvas 会出现在末尾，导致无法选中和查看标注
     mix-blend-mode: screen;
   }
@@ -136,15 +283,15 @@
 
 #sidebarContainer {
   position: absolute;
-  top: 32px;
+  top: 42px;
   bottom: 0;
-  width: var(--b3-pdf-sidebar-width);
+  width: var(--sidebar-width);
   visibility: hidden;
   z-index: 3;
   transition-duration: 200ms;
   transition-timing-function: ease;
   transition-property: left;
-  left: calc(0px - var(--b3-pdf-sidebar-width));
+  left: calc(0px - var(--sidebar-width));
   background-color: var(--b3-theme-surface);
 }
 
@@ -174,7 +321,7 @@
 }
 
 #sidebarContent {
-  top: 32px;
+  top: 42px;
   bottom: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
@@ -187,7 +334,7 @@
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   position: absolute;
-  top: 32px;
+  top: 42px;
   right: 0;
   bottom: 0;
   left: 0;
@@ -207,20 +354,21 @@
 #outerContainer.sidebarOpen
 #viewerContainer:not(.pdfPresentationMode) {
   transition-property: left;
-  left: var(--b3-pdf-sidebar-width);
+  left: var(--sidebar-width);
 }
 
 #toolbarSidebar,
 #toolbarViewer {
   width: 100%;
-  height: 32px;
+  height: 42px;
   display: flex;
   padding-left: 8px;
   box-sizing: border-box;
+  align-items: center;
 }
 
 #toolbarViewer #numPages {
-  line-height: 32px;
+  line-height: 42px;
   padding-left: 4px;
 }
 
@@ -233,17 +381,16 @@
   cursor: ew-resize;
   right: -6px;
 
-  &:after {
+  &::after {
     content: "";
     width: 1px;
     height: 100%;
-    background-color: var(--b3-border-color);
     position: absolute;
     top: 0;
     left: 3px;
   }
 
-  &:hover:after {
+  &:hover::after {
     background-color: var(--b3-scroll-color);
   }
 }
@@ -264,7 +411,7 @@
 }
 
 #outerContainer.sidebarOpen #loadingBar {
-  left: var(--b3-pdf-sidebar-width);
+  left: var(--sidebar-width);
 }
 
 #outerContainer.sidebarResizing #loadingBar {
@@ -316,15 +463,15 @@
 }
 
 .findbar {
-  left: 64px;
+  left: 40px;
   position: absolute;
-  top: 36px;
+  top: 42px;
   padding: 4px 8px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   overflow: initial;
-  z-index: 3;
+  z-index: 99; // https://github.com/siyuan-note/siyuan/issues/13614
 
   #findInput {
     width: 120px;
@@ -334,10 +481,11 @@
 .secondaryToolbar {
   right: 4px;
   position: absolute;
-  top: 36px;
+  top: 42px;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  z-index: 3;
+  // 需高于 pdf 中的链接
+  z-index: 38;
 
   .b3-menu__items {
     max-height: 60vh;
@@ -361,24 +509,27 @@
   border: none;
   background: none;
   cursor: pointer;
-  padding: 0 4px;
-  line-height: 32px;
+  padding: 4px;
   user-select: none;
-  width: 20px;
+  width: 24px;
   box-sizing: border-box;
-  height: 32px;
+  height: 24px;
   margin-right: 8px;
   color: var(--b3-theme-on-surface);
   overflow: initial;
+  align-self: center;
+  border-radius: var(--b3-border-radius);
+  transition: var(--b3-background-transition) var(--b3-color-transition);
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled]),
+  &:focus:not([disabled]) {
     color: var(--b3-theme-on-background);
+    background-color: var(--b3-list-icon-hover);
   }
 
   & > svg {
-    height: 12px;
-    width: 12px;
+    height: 16px;
+    width: 16px;
   }
 
   &[disabled] {
@@ -386,9 +537,12 @@
   }
 }
 
-.toolbarButton.toggled,
 .secondaryToolbarButton.toggled {
   color: var(--b3-theme-primary);
+}
+
+.toolbarButton.toggled {
+  background-color: var(--b3-list-icon-hover);
 }
 
 .secondaryToolbarButton {
@@ -405,14 +559,11 @@
 .dropdownToolbarButton {
   --scale-select-width: 140px;
   width: var(--scale-select-width);
-  margin: 4px 8px 0 0;
+  margin-right: 8px;
+  align-self: center;
 
   select {
     width: inherit;
-    min-width: auto;
-    height: 24px;
-    line-height: 24px;
-    padding: 0 8px;
   }
 }
 
@@ -439,8 +590,7 @@
   min-width: 16px;
   text-align: right;
   width: 48px;
-  padding: 1px 8px;
-  margin: 4px 0;
+  align-self: center;
 }
 
 .toolbarField.pageNumber::-webkit-inner-spin-button,
@@ -459,10 +609,10 @@
 #outlineView,
 #attachmentsView,
 #layersView {
-  width: calc(100% - 16px);
+  width: calc(100% - 60px);
   top: 0;
   bottom: 0;
-  padding: 8px;
+  padding: 10px 30px;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   position: absolute;
@@ -474,16 +624,27 @@
 }
 
 #thumbnailView .thumbnail {
-  margin-bottom: 8px;
+  float: left;
+  width: var(--thumbnail-width);
+  height: var(--thumbnail-height);
+  margin: 0 10px 5px;
+  padding: 1px;
+  border: 7px solid transparent;
+  border-radius: 2px;
+
+  &:hover {
+    border-color: var(--b3-list-hover);
+  }
+
+  &.selected {
+    border-color: var(--b3-border-color);
+  }
 }
 
 .thumbnailImage {
-  border: 1px solid rgba(0, 0, 0, 0);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .3);
-  opacity: .8;
-  z-index: 99;
-  background-color: rgba(255, 255, 255, 1);
-  background-clip: content-box;
+  width: var(--thumbnail-width);
+  height: var(--thumbnail-height);
+  opacity: 0.9;
 }
 
 .thumbnailSelectionRing {
@@ -688,6 +849,20 @@ a:focus > .thumbnail > .thumbnailSelectionRing,
   }
 }
 
+.pdf-mobile-dialog {
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .buttonRow {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
 #passwordOverlay > dialog {
   text-align: center;
 }
@@ -740,7 +915,7 @@ a:focus > .thumbnail > .thumbnailSelectionRing,
   background: none repeat scroll 0 0 rgba(255, 255, 255, 1);
   border: 1px solid rgba(102, 102, 102, 1);
   position: fixed;
-  top: 32px;
+  top: 42px;
   right: 0;
   bottom: 0;
   font-size: 10px;
@@ -838,6 +1013,10 @@ a:focus > .thumbnail > .thumbnailSelectionRing,
 #viewer.textLayer-shadow .textLayer span {
   background-color: rgba(255, 255, 255, .6);
   color: rgba(0, 0, 0, 1);
+}
+
+.editToolbar {
+  display: none;
 }
 
 .rect-to-annotation {

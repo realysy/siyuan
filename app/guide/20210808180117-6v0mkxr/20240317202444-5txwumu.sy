@@ -1,13 +1,13 @@
 {
 	"ID": "20240317202444-5txwumu",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f9d1-200d-1f4bb",
 		"id": "20240317202444-5txwumu",
-		"title": "Extend development",
+		"title": "Extension development",
 		"type": "doc",
-		"updated": "20240407172201"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317202544-xj5ch3g",
-				"updated": "20240317202645"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,7 +28,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-c5z54x1",
-						"updated": "20240317202620"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -36,7 +36,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-0hekcrm",
-								"updated": "20240317202620"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -48,7 +48,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project github repo: siyuan-note/theme-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/theme-sample",
+									"TextMarkTextContent": "siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -63,7 +69,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-b8jcmff",
-						"updated": "20240317202612"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -71,7 +77,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-v0hh22d",
-								"updated": "20240317202612"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -83,7 +89,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project github repo: siyuan-note/icon-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/icon-sample",
+									"TextMarkTextContent": "siyuan-note/icon-sample"
 								}
 							]
 						}
@@ -98,7 +110,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-umh6dog",
-						"updated": "20240317202632"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -106,7 +118,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-8f0b1zo",
-								"updated": "20240317202632"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -118,7 +130,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project github repo: siyuan-note/widget-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+									"TextMarkTextContent": "siyuan-note/widget-sample"
 								}
 							]
 						}
@@ -133,7 +151,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-avlrd3r",
-						"updated": "20240317202639"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -141,7 +159,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-w7tf3lc",
-								"updated": "20240317202639"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -153,7 +171,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project github repo: siyuan-note/plugin-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+									"TextMarkTextContent": "siyuan-note/plugin-sample"
 								}
 							]
 						}
@@ -168,7 +192,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-fcp6rlc",
-						"updated": "20240317202645"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -176,7 +200,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-5enqxgk",
-								"updated": "20240317202645"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -188,7 +212,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project github repo: siyuan-note/template-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/template-sample",
+									"TextMarkTextContent": "siyuan-note/template-sample"
 								}
 							]
 						}
@@ -203,7 +233,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-g1fapz8",
-						"updated": "20240317202552"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -211,42 +241,18 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-eztxfoj",
-								"updated": "20240317202552"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Marketplace github repo: siyuan-note/bazaar"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240317202544-qdnea4l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240317202544-qdnea4l",
-						"updated": "20240317202544"
-					},
-					"Children": [
-						{
-							"ID": "20240317202544-qkqfisa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240317202544-qkqfisa",
-								"updated": "20240317202544"
-							},
-							"Children": [
+									"Data": "Marketplace repository: "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
-									"TextMarkAHref": "https://docs.siyuan-note.club/",
-									"TextMarkTextContent": "Community Developer Resources"
+									"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+									"TextMarkTextContent": "siyuan-note/bazaar"
 								}
 							]
 						}
@@ -283,7 +289,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317202702-wczm3on",
-				"updated": "20240407172201"
+				"updated": "20261016202856"
 			},
 			"Children": [
 				{
@@ -295,7 +301,7 @@
 					},
 					"Properties": {
 						"id": "20240317202705-o9fbjsh",
-						"updated": "20240317202840"
+						"updated": "20261016191102"
 					},
 					"Children": [
 						{
@@ -303,12 +309,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202745-905fln5",
-								"updated": "20240317202840"
+								"updated": "20261016191102"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If plugins or external extensions require direct reading or writing of files under the "
+									"Data": "Use the kernel’s "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " APIs, such as "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/getFile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", for files under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -317,12 +341,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ directory, please use the kernel API to achieve this. "
+									"Data": ". "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "Do not call"
+									"TextMarkTextContent": "Do not use"
 								},
 								{
 									"Type": "NodeText",
@@ -335,34 +359,14 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
+									"Data": " or other Electron or Node.js file APIs directly. Doing so can lose data during sync and corrupt the cloud copy. Raw file APIs cannot access encrypted notebooks. Unlock the notebook and use the document, block or asset APIs. See "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "or other electron or nodejs APIs directly"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", as it may result in data loss during synchronization and cause damage to cloud data. Related APIs can be found at: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (e.g., "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/getFile"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​)"
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-cryen01",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Encrypted Notebook"
 								}
 							]
 						}
@@ -377,7 +381,7 @@
 					},
 					"Properties": {
 						"id": "20240317202755-i4ttgax",
-						"updated": "20240407172201"
+						"updated": "20261016202856"
 					},
 					"Children": [
 						{
@@ -385,12 +389,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202837-vjq99pf",
-								"updated": "20240317202837"
+								"updated": "20261016202856"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When creating a daily note in SiYuan, a custom-dailynote-yyyymmdd attribute will be automatically added to the document to distinguish it from regular documents."
+									"Data": "SiYuan identifies daily notes by the document attribute "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-yyyymmdd"
 								}
 							]
 						},
@@ -399,26 +408,12 @@
 							"Type": "NodeBlockquote",
 							"Properties": {
 								"id": "20240317202837-ahu56j5",
-								"updated": "20240407172201"
+								"updated": "20261016202856"
 							},
 							"Children": [
 								{
 									"Type": "NodeBlockquoteMarker",
-									"Data": "\u003e"
-								},
-								{
-									"ID": "20240317202837-83ygog5",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20240317202837-83ygog5",
-										"updated": "20240407172201"
-									},
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "For more details, please refer to Github Issue #9807."
-										}
-									]
+									"Data": ">"
 								}
 							]
 						},
@@ -432,7 +427,21 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Developers should pay attention to the following when developing the functionality to manually create Daily Notes:"
+									"Data": "For example, a daily note for May 4, 2026 uses "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " with the value "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "20260504"
 								}
 							]
 						},
@@ -466,17 +475,13 @@
 											},
 											"Children": [
 												{
-													"Type": "NodeText",
-													"Data": "If "
-												},
-												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "/api/filetree/createDailyNote"
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ is called to create a daily note, the attribute will be automatically added to the document, and developers do not need to handle it separately"
+													"Data": " adds this attribute automatically"
 												}
 											]
 										}
@@ -504,7 +509,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "If a document is created manually by developer's code (e.g., using the "
+													"Data": "If you use a general document API such as "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -513,7 +518,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ API to create a daily note), please manually add this attribute to the document"
+													"Data": ", set the attribute yourself"
 												}
 											]
 										}
@@ -522,6 +527,127 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261209090000-sh2190h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261209090000-sh2190h",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile bottom sheets for plugins"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261209090000-sh2190p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261209090000-sh2190p",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Import "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openMobileSheetDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to display custom content in a mobile bottom sheet. For confirmation and input dialogs, pass "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mobileSheet: true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openInputDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Desktop apps still show a regular dialog. Calling "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "new Dialog(...)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " alone does not open a sheet."
+				}
+			]
+		},
+		{
+			"ID": "20261128154354-531rrqx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154354-531rrqx",
+				"updated": "20261128154354"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile theme reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107234500-fnmilo5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107234500-fnmilo5",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "#keyboardToolbar.keyboard--sheet-open"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to style the keyboard toolbar when it is visible alongside a bottom menu or dialog sheet. SiYuan removes the class when it hides the toolbar or closes the last sheet. Theme rules using this class do not change how SiYuan determines toolbar visibility."
 				}
 			]
 		}

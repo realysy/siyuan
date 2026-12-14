@@ -1,182 +1,179 @@
 import {adjustLayout, exportLayout, JSONToLayout, resetLayout, resizeTopBar} from "../layout/util";
-import {resizeTabs} from "../layout/tabUtil";
-import {setStorageVal} from "../protyle/util/compatibility";
+import {initAndroidTabletInsets} from "../layout/androidTabletInsets";
+import {resizeTabs, setTabPosition} from "../layout/tabUtil";
+/// #if BROWSER
+import {initHarmonyWindowControls} from "./harmonyWindowControls";
+/// #endif
+import {applyPlatformClasses, initWindowOpenOverride, isMac, setStorageVal, updateHotkeyTip} from "../protyle/util/compatibility";
+/// #if !BROWSER
+import {initNativeDialogOverride} from "../protyle/util/compatibility";
+/// #endif
 /// #if !BROWSER
 import {ipcRenderer, webFrame} from "electron";
-import * as fs from "fs";
 import * as path from "path";
 import {afterExport} from "../protyle/export/util";
+import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
+import {applyWindowState, initWindowControls} from "./windowControls";
+import {observeMacWindowButtonPosition} from "./macWindowButtons";
+import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
 import {Constants} from "../constants";
-import {appearance} from "../config/appearance";
+import {appearanceConfigApi} from "../config/tabs/appearanceRuntime";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import {addGA, initAssets, setInlineStyle} from "../util/assets";
+import {enqueueAppearanceUpdate, initAssets, setInlineStyle} from "../util/assets";
 import {renderSnippet} from "../config/util/snippets";
-import {openFile, openFileById} from "../editor/util";
+import {openFile} from "../editor/util";
 import {exitSiYuan} from "../dialog/processSystem";
-import {isWindow} from "../util/functions";
+import {isWindow, setToolbarLeftMac} from "../util/functions";
 import {initStatus} from "../layout/status";
 import {showMessage} from "../dialog/message";
-import {replaceLocalPath} from "../editor/rename";
-import {setTabPosition} from "../window/setHeader";
 import {initBar} from "../layout/topBar";
+import {openSetting} from "../config";
+import {mountHelp} from "../util/mount";
 import {openChangelog} from "./openChangelog";
-import {getIdFromSYProtocol, isSYProtocol} from "../util/pathName";
-import {App} from "../index";
+import type {App} from "../index";
 import {initWindowEvent} from "./globalEvent/event";
-import {sendGlobalShortcut} from "./globalEvent/keydown";
+import {sendGlobalShortcut} from "./globalEvent/globalShortcut";
 import {closeWindow} from "../window/closeWin";
-import {checkFold} from "../util/noRelyPCFunction";
+import {correctHotkey, syncAppMenuShortcuts} from "./globalEvent/commonHotkey";
+import {syncMarkdownKeymap} from "../markdown/keymapSync";
+import {recordBeforeResizeTop} from "../protyle/util/resize";
+import {processSiYuanUri} from "../util/uri";
+import {getAllEditor} from "../layout/getAll";
+import {openDesktopOnboarding} from "../onboarding";
+import {ensureUILayout} from "../util/ensureUILayout";
+import {dispatchPluginGlobalShortcut} from "../plugin/globalShortcut";
+import {requestResponsiveDockLayout} from "../layout/dock/responsive";
+import {getHostCapabilities, setHostConnection, type TKernelConnection} from "../util/hostCapabilities";
+import {setLastExportPath} from "../protyle/export/path";
 
-const matchKeymap = (keymap: Config.IKeys, key1: "general" | "editor", key2?: "general" | "insert" | "heading" | "list" | "table") => {
-    if (key1 === "general") {
-        if (!window.siyuan.config.keymap[key1]) {
-            window.siyuan.config.keymap[key1] = keymap as Config.IKeymapGeneral;
-            return false;
-        }
-    } else {
-        if (!window.siyuan.config.keymap[key1]) {
-            window.siyuan.config.keymap[key1] = JSON.parse(JSON.stringify(Constants.SIYUAN_KEYMAP.editor));
-            return false;
-        }
-        if (!window.siyuan.config.keymap[key1][key2]) {
-            (window.siyuan.config.keymap[key1][key2] as Config.IKeymapEditor[typeof key2]) = keymap as Config.IKeymapEditor[typeof key2];
-            return false;
-        }
-    }
-    let match = true;
-    Object.keys(keymap).forEach(key => {
-        if (key1 === "general") {
-            if (!window.siyuan.config.keymap[key1][key] || window.siyuan.config.keymap[key1][key].default !== keymap[key].default) {
-                match = false;
-                window.siyuan.config.keymap[key1][key] = keymap[key];
-            }
-        } else {
-            if (!window.siyuan.config.keymap[key1][key2][key] || window.siyuan.config.keymap[key1][key2][key].default !== keymap[key].default) {
-                match = false;
-                window.siyuan.config.keymap[key1][key2][key] = keymap[key];
-            }
-        }
-    });
-    return match;
-};
-
-const hasKeymap = (keymap: Record<string, IKeymapItem>, key1: "general" | "editor", key2?: "general" | "insert" | "heading" | "list" | "table") => {
-    let match = true;
-    if (key1 === "editor") {
-        if (Object.keys(window.siyuan.config.keymap[key1][key2]).length !== Object.keys(Constants.SIYUAN_KEYMAP[key1][key2]).length) {
-            Object.keys(window.siyuan.config.keymap[key1][key2]).forEach(item => {
-                if (!Constants.SIYUAN_KEYMAP[key1][key2][item]) {
-                    match = false;
-                    delete window.siyuan.config.keymap[key1][key2][item];
-                }
-            });
-        }
-    } else {
-        if (Object.keys(window.siyuan.config.keymap[key1]).length !== Object.keys(Constants.SIYUAN_KEYMAP[key1]).length) {
-            Object.keys(window.siyuan.config.keymap[key1]).forEach(item => {
-                if (!Constants.SIYUAN_KEYMAP[key1][item]) {
-                    match = false;
-                    delete window.siyuan.config.keymap[key1][item];
-                }
-            });
-        }
-    }
-    return match;
-};
-
-export const onGetConfig = (isStart: boolean, app: App) => {
-    const matchKeymap1 = matchKeymap(Constants.SIYUAN_KEYMAP.general, "general");
-    const matchKeymap2 = matchKeymap(Constants.SIYUAN_KEYMAP.editor.general, "editor", "general");
-    const matchKeymap3 = matchKeymap(Constants.SIYUAN_KEYMAP.editor.insert, "editor", "insert");
-    const matchKeymap4 = matchKeymap(Constants.SIYUAN_KEYMAP.editor.heading, "editor", "heading");
-    const matchKeymap5 = matchKeymap(Constants.SIYUAN_KEYMAP.editor.list, "editor", "list");
-    const matchKeymap6 = matchKeymap(Constants.SIYUAN_KEYMAP.editor.table, "editor", "table");
-
-    const hasKeymap1 = hasKeymap(Constants.SIYUAN_KEYMAP.general, "general");
-    const hasKeymap2 = hasKeymap(Constants.SIYUAN_KEYMAP.editor.general, "editor", "general");
-    const hasKeymap3 = hasKeymap(Constants.SIYUAN_KEYMAP.editor.insert, "editor", "insert");
-    const hasKeymap4 = hasKeymap(Constants.SIYUAN_KEYMAP.editor.heading, "editor", "heading");
-    const hasKeymap5 = hasKeymap(Constants.SIYUAN_KEYMAP.editor.list, "editor", "list");
-    const hasKeymap6 = hasKeymap(Constants.SIYUAN_KEYMAP.editor.table, "editor", "table");
-    if (!window.siyuan.config.readonly &&
-        (!matchKeymap1 || !matchKeymap2 || !matchKeymap3 || !matchKeymap4 || !matchKeymap5 || !matchKeymap6 ||
-            !hasKeymap1 || !hasKeymap2 || !hasKeymap3 || !hasKeymap4 || !hasKeymap5 || !hasKeymap6)) {
-        fetchPost("/api/setting/setKeymap", {
-            data: window.siyuan.config.keymap
-        }, () => {
-            sendGlobalShortcut(app);
-        });
-    }
+export const loadDesktopHostConnection = async () => {
     /// #if !BROWSER
-    ipcRenderer.invoke(Constants.SIYUAN_INIT, {
-        languages: window.siyuan.languages["_trayMenu"],
-        workspaceDir: window.siyuan.config.system.workspaceDir,
-        port: location.port
-    });
+    try {
+        // 加载扩展前先读取主进程的连接能力，信任状态不从远程配置或页面参数获取。
+        setHostConnection(await ipcRenderer.invoke(Constants.SIYUAN_GET, {cmd: "kernelConnection"}));
+    } catch (error) {
+        console.error("load desktop host connection failed:", error);
+    }
+    /// #endif
+};
+
+export const initDesktopHost = async () => {
+    /// #if !BROWSER
+    try {
+        const connection = await ipcRenderer.invoke(Constants.SIYUAN_INIT, {
+            languages: window.siyuan.languages["_trayMenu"],
+            workspaceDir: getHostCapabilities().workspaces ? window.siyuan.config.system.workspaceDir : "",
+            port: location.port,
+            remote: getHostCapabilities().remoteKernel,
+        }) as TKernelConnection | undefined;
+        setHostConnection(connection);
+    } catch (error) {
+        console.error("initialize desktop host failed:", error);
+    }
+    /// #endif
+};
+
+export const onGetConfig = async (isStart: boolean, app: App) => {
+    correctHotkey(app);
+    applyPlatformClasses();
+    /// #if !BROWSER
+    await initDesktopHost();
     webFrame.setZoomFactor(window.siyuan.storage[Constants.LOCAL_ZOOM]);
     /// #endif
-    if (!window.siyuan.config.uiLayout || (window.siyuan.config.uiLayout && !window.siyuan.config.uiLayout.left)) {
-        window.siyuan.config.uiLayout = Constants.SIYUAN_EMPTY_LAYOUT;
-    }
+    ensureUILayout();
     initWindowEvent(app);
-    fetchPost("/api/system/getEmojiConf", {}, response => {
-        window.siyuan.emojis = response.data as IEmoji[];
-        try {
-            JSONToLayout(app, isStart);
-            setTimeout(() => {
-                adjustLayout();
-            }); // 等待 dock 中 !this.pin 的 setTimeout
-            /// #if !BROWSER
-            sendGlobalShortcut(app);
-            /// #endif
-            openChangelog();
-        } catch (e) {
-            resetLayout();
-        }
+    const snippetReady = renderSnippet(Constants.TIMEOUT_SNIPPET_LOAD);
+    const layoutReady = new Promise<void>((resolve) => {
+        fetchPost("/api/system/getEmojiConf", {}, response => {
+            window.siyuan.emojis = response.data as IEmoji[];
+            snippetReady.then(() => {
+                try {
+                    JSONToLayout(app, isStart);
+                    /// #if !BROWSER
+                    sendGlobalShortcut(app);
+                    /// #endif
+                    openChangelog();
+                } catch (e) {
+                    resetLayout();
+                }
+                openDesktopOnboarding(app);
+                resolve();
+            });
+        });
     });
     initBar(app);
     initStatus();
-    initWindow(app);
-    appearance.onSetappearance(window.siyuan.config.appearance);
-    initAssets();
-    setInlineStyle();
-    renderSnippet();
+    /// #if BROWSER
+    initAndroidTabletInsets(() => {
+        resizeTopBar();
+        setTabPosition(true);
+    });
+    /// #endif
+    const windowReady = initWindow(app);
+    initWindowOpenOverride(app);
+    /// #if !BROWSER
+    initNativeDialogOverride();
+    /// #endif
+    appearanceConfigApi.apply(window.siyuan.config.appearance);
+    initAssets(true);
+    const inlineStyleReady = enqueueAppearanceUpdate(async () => {
+        await setInlineStyle();
+    });
+    if (window.siyuan.config.system.safeMode) {
+        // 安全模式已禁用代码片段、插件、自定义主题和图标
+        showMessage(window.siyuan.languages.safeModeTip);
+    }
     let resizeTimeout = 0;
+    let firstResize = true;
     window.addEventListener("resize", () => {
+        requestResponsiveDockLayout();
+        if (firstResize) {
+            recordBeforeResizeTop();
+            firstResize = false;
+        }
         window.clearTimeout(resizeTimeout);
         resizeTimeout = window.setTimeout(() => {
             adjustLayout();
             resizeTabs();
             resizeTopBar();
-        }, 200);
+            setTabPosition(true);
+            window.siyuan.menus.menu.resetPosition();
+            firstResize = true;
+            if (window.siyuan.menus.menu.element.classList.contains("fn__none") &&
+                getSelection().rangeCount > 0) {
+                const range = getSelection().getRangeAt(0);
+                getAllEditor().forEach(item => {
+                    if (item.protyle.wysiwyg.element.contains(range.startContainer)) {
+                        item.protyle.toolbar.render(item.protyle, range);
+                    }
+                });
+            }
+            window.siyuan.dialogs.forEach(item => {
+                item.resize();
+            });
+        }, Constants.TIMEOUT_RESIZE);
     });
-    addGA();
-};
-
-const winOnMaxRestore = async () => {
+    /// #if BROWSER
+    initHarmonyWindowControls();
+    /// #endif
+    await Promise.all([layoutReady, windowReady, inlineStyleReady]);
+    adjustLayout();
     /// #if !BROWSER
-    const maxBtnElement = document.getElementById("maxWindow");
-    const restoreBtnElement = document.getElementById("restoreWindow");
-    const isFullScreen = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-        cmd: "isFullScreen",
-    });
-    const isMaximized = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-        cmd: "isMaximized",
-    });
-    if (isMaximized || isFullScreen) {
-        restoreBtnElement.style.display = "flex";
-        maxBtnElement.style.display = "none";
-    } else {
-        restoreBtnElement.style.display = "none";
-        maxBtnElement.style.display = "flex";
-    }
+    observeMacWindowButtonPosition(document.getElementById("toolbar"));
     /// #endif
 };
 
 export const initWindow = async (app: App) => {
     /// #if !BROWSER
+    // 主窗口和独立窗口都先同步本地化菜单，不依赖后续异步窗口状态查询。
+    syncAppMenuShortcuts();
+    syncMarkdownKeymap(true);
+    ipcRenderer.send(Constants.SIYUAN_CMD, {
+        cmd: "setSpellCheckerLanguages",
+        languages: window.siyuan.config.editor.spellcheckLanguages
+    });
     const winOnClose = (close = false) => {
         exportLayout({
             cb() {
@@ -197,117 +194,43 @@ export const initWindow = async (app: App) => {
         });
     };
 
-    ipcRenderer.send(Constants.SIYUAN_EVENT, "onEvent");
     ipcRenderer.on(Constants.SIYUAN_EVENT, (event, cmd) => {
+        if (cmd === "undo" || cmd === "redo") {
+            if (!dispatchEditorHistory(cmd)) {
+                ipcRenderer.send(Constants.SIYUAN_CMD, cmd);
+            }
+            return;
+        }
+        applyWindowState(cmd);
         if (cmd === "focus") {
             // 由于 https://github.com/siyuan-note/siyuan/issues/10060 和新版 electron 应用切出再切进会保持光标，故移除 focus
             window.siyuan.altIsPressed = false;
             window.siyuan.ctrlIsPressed = false;
             window.siyuan.shiftIsPressed = false;
-            document.body.classList.remove("body--blur");
-        } else if (cmd === "blur") {
-            document.body.classList.add("body--blur");
         } else if (cmd === "enter-full-screen") {
-            if ("darwin" === window.siyuan.config.system.os) {
-                if (isWindow()) {
-                    setTabPosition();
-                } else {
-                    document.getElementById("toolbar").style.paddingLeft = "0";
-                }
-            } else {
-                winOnMaxRestore();
-            }
+            setTabPosition();
         } else if (cmd === "leave-full-screen") {
-            if ("darwin" === window.siyuan.config.system.os) {
-                if (isWindow()) {
-                    setTabPosition();
-                } else {
-                    document.getElementById("toolbar").setAttribute("style", "");
-                }
-            } else {
-                winOnMaxRestore();
-            }
-        } else if (cmd === "maximize") {
-            winOnMaxRestore();
-        } else if (cmd === "unmaximize") {
-            winOnMaxRestore();
+            setTabPosition();
         }
     });
     if (!isWindow()) {
+        void import("../card/flashcardV2ManagementWindow").then(({bindFlashcardManagementMainWindow}) =>
+            bindFlashcardManagementMainWindow());
         ipcRenderer.on(Constants.SIYUAN_OPEN_URL, (event, url) => {
-            let urlObj: URL;
-            try {
-                urlObj = new URL(url);
-                if (urlObj.protocol !== "siyuan:") {
-                    return;
-                }
-            } catch (error) {
-                return;
-            }
-            if (urlObj && urlObj.pathname.startsWith("//plugins/")) {
-                const pluginNameType = urlObj.pathname.replace("//plugins/", "");
-                if (!pluginNameType) {
-                    return;
-                }
-                app.plugins.find(plugin => {
-                    if (pluginNameType.startsWith(plugin.name)) {
-                        // siyuan://plugins/plugin-name/foo?bar=baz
-                        plugin.eventBus.emit("open-siyuan-url-plugin", {url});
-
-                        // https://github.com/siyuan-note/siyuan/pull/9256
-                        if (pluginNameType.split("/")[0] !== plugin.name) {
-                            // siyuan://plugins/plugin-samplecustom_tab?title=自定义页签&icon=iconFace&data={"text": "This is the custom plugin tab I opened via protocol."}
-                            let data = urlObj.searchParams.get("data");
-                            try {
-                                data = JSON.parse(data || "{}");
-                            } catch (e) {
-                                console.log("Error open plugin tab with protocol:", e);
-                            }
-                            openFile({
-                                app,
-                                custom: {
-                                    title: urlObj.searchParams.get("title"),
-                                    icon: urlObj.searchParams.get("icon"),
-                                    data,
-                                    id: pluginNameType
-                                },
-                            });
-                        }
-                        return true;
-                    }
-                });
-                return;
-            }
-            if (urlObj && isSYProtocol(url)) {
-                const id = getIdFromSYProtocol(url);
-                const focus = urlObj.searchParams.get("focus") === "1";
-                fetchPost("/api/block/checkBlockExist", {id}, existResponse => {
-                    if (existResponse.data) {
-                        checkFold(id, (zoomIn) => {
-                            openFileById({
-                                app,
-                                id,
-                                action: (zoomIn || focus) ? [Constants.CB_GET_FOCUS, Constants.CB_GET_ALL] : [Constants.CB_GET_FOCUS, Constants.CB_GET_CONTEXT, Constants.CB_GET_ROOTSCROLL],
-                                zoomIn: zoomIn || focus
-                            });
-                        });
-                        ipcRenderer.send(Constants.SIYUAN_CMD, "show");
-                    }
-                    app.plugins.forEach(plugin => {
-                        plugin.eventBus.emit("open-siyuan-url-block", {
-                            url,
-                            id,
-                            focus,
-                            exist: existResponse.data,
-                        });
-                    });
-                });
-                return;
-            }
+            processSiYuanUri(app, url);
         });
     }
     ipcRenderer.on(Constants.SIYUAN_OPEN_FILE, (event, data) => {
+        if (!data.app) {
+            data.app = app;
+        }
         openFile(data);
+    });
+    ipcRenderer.on(Constants.SIYUAN_OPEN_SETTING, () => {
+        openSetting(app);
+    });
+    ipcRenderer.on(Constants.SIYUAN_OPEN_HELP, () => {
+        mountHelp();
     });
     ipcRenderer.on(Constants.SIYUAN_SAVE_CLOSE, (event, close) => {
         if (isWindow()) {
@@ -316,47 +239,61 @@ export const initWindow = async (app: App) => {
             winOnClose(close);
         }
     });
+    ipcRenderer.send(Constants.SIYUAN_EVENT, {appMenuHistory: true});
     ipcRenderer.on(Constants.SIYUAN_SEND_WINDOWS, (e, ipcData: IWebSocketData) => {
         onWindowsMsg(ipcData);
     });
     ipcRenderer.on(Constants.SIYUAN_HOTKEY, (e, data) => {
-        let matchCommand = false;
-        app.plugins.find(item => {
-            item.commands.find(command => {
-                if (command.globalCallback && data.hotkey === command.customHotkey) {
-                    matchCommand = true;
-                    command.globalCallback();
-                    return true;
-                }
-            });
-            if (matchCommand) {
-                return true;
+        if (Array.isArray(data.newlyFailed)) {
+            if (data.newlyFailed.length) {
+                showMessage(window.siyuan.languages.keymapSystemScope + " " + window.siyuan.languages.conflict +
+                    " [" + data.newlyFailed.map(updateHotkeyTip).join("] [") + "]");
             }
-        });
+        } else if (!isWindow()) {
+            dispatchPluginGlobalShortcut(app.plugins, data.hotkey, window.siyuan.config.keymap.plugin, isMac());
+        }
     });
     ipcRenderer.on(Constants.SIYUAN_EXPORT_PDF, async (e, ipcData) => {
+        if (!getHostCapabilities().importExport) {
+            return;
+        }
+        const pdfFilePath = ipcData.filePath;
+        if (!pdfFilePath) {
+            return;
+        }
+        const savePath = path.dirname(pdfFilePath);
+        setLastExportPath(savePath);
         const msgId = showMessage(window.siyuan.languages.exporting, -1);
         window.siyuan.storage[Constants.LOCAL_EXPORTPDF] = {
+            titleImage: ipcData.titleImage !== false,
+            addTitle: ipcData.addTitle ?? window.siyuan.storage[Constants.LOCAL_EXPORTPDF]?.addTitle,
             removeAssets: ipcData.removeAssets,
             keepFold: ipcData.keepFold,
             mergeSubdocs: ipcData.mergeSubdocs,
+            mergeDocHeadingMode: ipcData.mergeDocHeadingMode,
+            mergeContentHeadingMode: ipcData.mergeContentHeadingMode,
             watermark: ipcData.watermark,
             landscape: ipcData.pdfOptions.landscape,
             marginType: ipcData.pdfOptions.marginType,
-            pageSize: ipcData.pdfOptions.pageSize,
+            pageSize: ipcData.pageSize,
             scale: ipcData.pdfOptions.scale,
             marginTop: ipcData.pdfOptions.margins.top,
             marginRight: ipcData.pdfOptions.margins.right,
             marginBottom: ipcData.pdfOptions.margins.bottom,
             marginLeft: ipcData.pdfOptions.margins.left,
+            paged: ipcData.paged,
+            headingPageBreakLevels: ipcData.headingPageBreakLevels,
         };
         setStorageVal(Constants.LOCAL_EXPORTPDF, window.siyuan.storage[Constants.LOCAL_EXPORTPDF]);
         try {
             if (window.siyuan.config.export.pdfFooter.trim()) {
                 const response = await fetchSyncPost("/api/template/renderSprig", {template: window.siyuan.config.export.pdfFooter});
+                if (response.code !== 0) {
+                    throw new Error(response.msg);
+                }
                 ipcData.pdfOptions.displayHeaderFooter = true;
                 ipcData.pdfOptions.headerTemplate = "<span></span>";
-                ipcData.pdfOptions.footerTemplate = `<div style="text-align:center;width:100%;font-size:8px;line-height:12px;">
+                ipcData.pdfOptions.footerTemplate = `<div style="text-align:center;width:100%;font-size:10px;line-height:12px;">
 ${response.data.replace("%pages", "<span class=totalPages></span>").replace("%page", "<span class=pageNumber></span>")}
 </div>`;
             }
@@ -365,138 +302,87 @@ ${response.data.replace("%pages", "<span class=totalPages></span>").replace("%pa
                 pdfOptions: ipcData.pdfOptions,
                 webContentsId: ipcData.webContentsId
             });
-            fetchPost("/api/export/exportHTML", {
-                id: ipcData.rootId,
-                pdf: true,
-                removeAssets: ipcData.removeAssets,
-                merge: ipcData.mergeSubdocs,
-                savePath: ipcData.filePaths[0]
-            }, () => {
-                const pdfFilePath = path.join(ipcData.filePaths[0], replaceLocalPath(ipcData.rootTitle) + ".pdf");
-                fs.writeFileSync(pdfFilePath, pdfData);
-                ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "destroy", webContentsId: ipcData.webContentsId});
-                fetchPost("/api/export/processPDF", {
+            const saved = await savePDF(pdfFilePath, pdfData, async (temporaryPath) => {
+                const processed = await fetchSyncPost("/api/export/processPDF", {
                     id: ipcData.rootId,
+                    exportAssets: true,
                     merge: ipcData.mergeSubdocs,
-                    path: pdfFilePath,
+                    mergeDocHeadingMode: ipcData.mergeDocHeadingMode,
+                    mergeContentHeadingMode: ipcData.mergeContentHeadingMode,
+                    path: temporaryPath,
                     removeAssets: ipcData.removeAssets,
                     watermark: ipcData.watermark
-                }, () => {
-                    afterExport(pdfFilePath, msgId);
-                    if (ipcData.removeAssets) {
-                        const removePromise = (dir: string) => {
-                            return new Promise(function (resolve) {
-                                //先读文件夹
-                                fs.stat(dir, function (err, stat) {
-                                    if (stat) {
-                                        if (stat.isDirectory()) {
-                                            fs.readdir(dir, function (err, files) {
-                                                files = files.map(file => path.join(dir, file)); // a/b  a/m
-                                                Promise.all(files.map(file => removePromise(file))).then(function () {
-                                                    fs.rmdir(dir, resolve);
-                                                });
-                                            });
-                                        } else {
-                                            fs.unlink(dir, resolve);
-                                        }
-                                    }
-                                });
-                            });
-                        };
-                        removePromise(path.join(ipcData.filePaths[0], "assets"));
-                    }
                 });
+                if (processed.code !== 0) {
+                    showMessage(processed.msg, 0, "error", msgId);
+                    return false;
+                }
+                return true;
             });
+            if (!saved) {
+                return;
+            }
+            ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "destroy", webContentsId: ipcData.webContentsId});
+            afterExport(pdfFilePath, msgId);
         } catch (e) {
-            showMessage("Export PDF failed: " + e, 0, "error", msgId);
+            console.error(e);
+            showMessage(window.siyuan.languages._kernel[290], 0, "error", msgId);
             ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "destroy", webContentsId: ipcData.webContentsId});
         }
         ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "hide", webContentsId: ipcData.webContentsId});
     });
 
     if (isWindow()) {
+        const isAlwaysOnTop = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
+            cmd: "isAlwaysOnTop",
+        });
         document.body.insertAdjacentHTML("beforeend", `<div class="toolbar__window">
-<div class="toolbar__item ariaLabel" aria-label="${window.siyuan.languages.pin}" id="pinWindow">
+<div class="toolbar__window-drag"></div>
+<div class="toolbar__item ariaLabel" data-window-topbar-entry="pinWindow" aria-label="${window.siyuan.languages[isAlwaysOnTop ? "unpinWindow" : "pinWindow"]}" id="pinWindow">
     <svg>
-        <use xlink:href="#iconPin"></use>
+        <use xlink:href="#icon${isAlwaysOnTop ? "Unpin" : "Pin"}"></use>
     </svg>
 </div></div>`);
         const pinElement = document.getElementById("pinWindow");
+        await import("../window/workspace").then(({initWindowWorkspace}) => initWindowWorkspace());
         pinElement.addEventListener("click", () => {
-            if (pinElement.getAttribute("aria-label") === window.siyuan.languages.pin) {
+            if (pinElement.getAttribute("aria-label") === window.siyuan.languages.pinWindow) {
                 pinElement.querySelector("use").setAttribute("xlink:href", "#iconUnpin");
-                pinElement.setAttribute("aria-label", window.siyuan.languages.unpin);
+                pinElement.setAttribute("aria-label", window.siyuan.languages.unpinWindow);
                 ipcRenderer.send(Constants.SIYUAN_CMD, "setAlwaysOnTopTrue");
             } else {
                 pinElement.querySelector("use").setAttribute("xlink:href", "#iconPin");
-                pinElement.setAttribute("aria-label", window.siyuan.languages.pin);
+                pinElement.setAttribute("aria-label", window.siyuan.languages.pinWindow);
                 ipcRenderer.send(Constants.SIYUAN_CMD, "setAlwaysOnTopFalse");
             }
         });
     }
-    if ("darwin" !== window.siyuan.config.system.os) {
-        document.body.classList.add("body--win32");
 
-        // 添加窗口控件
-        const controlsHTML = `<div class="toolbar__item ariaLabel toolbar__item--win" aria-label="${window.siyuan.languages.min}" id="minWindow">
-    <svg>
-        <use xlink:href="#iconMin"></use>
-    </svg>
-</div>
-<div aria-label="${window.siyuan.languages.max}" class="ariaLabel toolbar__item toolbar__item--win" id="maxWindow">
-    <svg>
-        <use xlink:href="#iconMax"></use>
-    </svg>
-</div>
-<div aria-label="${window.siyuan.languages.restore}" class="ariaLabel toolbar__item toolbar__item--win" id="restoreWindow">
-    <svg>
-        <use xlink:href="#iconRestore"></use>
-    </svg>
-</div>
-<div aria-label="${window.siyuan.languages.close}" class="ariaLabel toolbar__item toolbar__item--close" id="closeWindow">
-    <svg>
-        <use xlink:href="#iconClose"></use>
-    </svg>
-</div>`;
-        if (isWindow()) {
-            document.querySelector(".toolbar__window").insertAdjacentHTML("beforeend", controlsHTML);
-        } else {
-            document.getElementById("windowControls").innerHTML = controlsHTML;
-        }
-        const maxBtnElement = document.getElementById("maxWindow");
-        const restoreBtnElement = document.getElementById("restoreWindow");
+    const isFullScreen = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
+        cmd: "isFullScreen",
+    });
+    if (isFullScreen) {
+        document.body.classList.add("body--fullscreen");
+    }
+    // 全屏状态恢复后再同步一次，避免启动时按缩放设置的补偿覆盖 body--fullscreen 的 5px
+    setToolbarLeftMac(window.siyuan.storage[Constants.LOCAL_ZOOM]);
+    const isMaximized = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
+        cmd: "isMaximized",
+    });
+    if (isMaximized) {
+        document.body.classList.add("body--maximize");
+    }
 
-        restoreBtnElement.addEventListener("click", () => {
-            ipcRenderer.send(Constants.SIYUAN_CMD, "restore");
-        });
-        maxBtnElement.addEventListener("click", () => {
-            ipcRenderer.send(Constants.SIYUAN_CMD, "maximize");
-        });
-
-        winOnMaxRestore();
-        const minBtnElement = document.getElementById("minWindow");
-        const closeBtnElement = document.getElementById("closeWindow");
-        minBtnElement.addEventListener("click", () => {
-            if (minBtnElement.classList.contains("window-controls__item--disabled")) {
-                return;
-            }
-            ipcRenderer.send(Constants.SIYUAN_CMD, "minimize");
-        });
-        closeBtnElement.addEventListener("click", () => {
+    if (!isMac()) {
+        const controls = isWindow() ? document.querySelector<HTMLElement>(".toolbar__window") : document.getElementById("windowControls");
+        if (!isWindow()) controls.replaceChildren();
+        initWindowControls(controls, () => {
             if (isWindow()) {
                 closeWindow(app);
             } else {
                 winOnClose();
             }
         });
-    } else {
-        const toolbarElement = document.getElementById("toolbar");
-        const isFullScreen = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-            cmd: "isFullScreen",
-        });
-        if (isFullScreen && !isWindow()) {
-            toolbarElement.style.paddingLeft = "0";
-        }
     }
     /// #else
     if (!isWindow()) {

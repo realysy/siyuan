@@ -1,24 +1,381 @@
 {
 	"ID": "20230805232018-hgrq0ju",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230805232018-hgrq0ju",
 		"title": "Connect with third-party cloud storage",
-		"updated": "20240301091400"
+		"type": "doc",
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
-			"ID": "20230805232156-36i5l2n",
-			"Type": "NodeParagraph",
+			"ID": "20260614133312-hkct1ni",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230805232156-36i5l2n",
-				"updated": "20230805232213"
+				"id": "20260614133312-hkct1ni",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please configure in "
+					"Data": "Overview"
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-dxwim99",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-dxwim99",
+				"updated": "20260614133312"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can sync notes through an existing cloud account, a NAS, or a removable drive. Connecting third-party storage is a paid feature."
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-b58qzau",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Properties": {
+				"colgroup": "||",
+				"id": "20260614133312-b58qzau",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Option"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Characteristics"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Recommended For"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "S3-compatible object storage"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Good performance, supports large capacity"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Large data volumes, faster sync speeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "WebDAV"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Easy configuration, wide compatibility"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Smaller data volumes, existing WebDAV services"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Local filesystem"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Reads and writes a specified local directory; network mounts still depend on the network"
+								}
+							],
+							"Properties": {
+								"updated": "20261128161308"
+							}
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Use with local NAS or removable storage devices"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-4p5ipnw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-4p5ipnw",
+				"updated": "20260614133312"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With large collections, WebDAV can slow down startup and sync. Consider S3 for these collections."
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-xub7fhv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614133312-xub7fhv",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-lmoq2rm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-lmoq2rm",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Check the following before syncing."
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-3en7m5c",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260614133312-3en7m5c",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260614133312-2wucnot",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-2wucnot",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-77orkpi",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-77orkpi",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Multi-device system time is consistent, with an error within one minute"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133312-5wos8bo",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-5wos8bo",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-crzjx3r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-crzjx3r",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Choose a service that all your devices can reach reliably"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133312-iexh1wb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-iexh1wb",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-5qg2ivu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-5qg2ivu",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not enable CDN"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-7558xic",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614133312-7558xic",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Usage"
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-64q99zl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-64q99zl",
+				"updated": "20261024163013"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose a service under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -27,66 +384,80 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud"
+					"TextMarkTextContent": "Account & Sync"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud Storage Provider"
+					"TextMarkTextContent": "Sync"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, currently supported:"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud storage service provider"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and enter the connection details."
 				}
 			]
 		},
 		{
-			"ID": "20230805232156-kbi85az",
+			"ID": "20260614133312-idss7w5",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20230805232156-kbi85az",
-				"updated": "20240301091400"
+				"id": "20260614133312-idss7w5",
+				"updated": "20261024163429"
 			},
 			"Children": [
 				{
-					"ID": "20230805232156-7qr1p7z",
+					"ID": "20260614133312-4156bkr",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230805232156-7qr1p7z",
-						"updated": "20230805232156"
+						"id": "20260614133312-4156bkr",
+						"updated": "20261024163429"
 					},
 					"Children": [
 						{
-							"ID": "20230805232156-sttblb7",
+							"ID": "20260614133312-xffmzry",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230805232156-sttblb7",
-								"updated": "20230805232156"
+								"id": "20260614133312-xffmzry",
+								"updated": "20261024163429"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "S3-compatible object storage services"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "S3 compatible object storage services, such as "
+									"Data": ": such as "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://s.qiniu.com/VbQfeu",
-									"TextMarkTextContent": "Qiniu"
+									"TextMarkTextContent": "Qiniu Cloud"
 								},
 								{
 									"Type": "NodeText",
@@ -96,7 +467,7 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://www.aliyun.com/product/oss?userCode=yqovuas2",
-									"TextMarkTextContent": "Aliyun OSS"
+									"TextMarkTextContent": "Alibaba Cloud OSS"
 								},
 								{
 									"Type": "NodeText",
@@ -105,66 +476,84 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
-									"TextMarkAHref": "https://www.cloudflare.com/",
+									"TextMarkAHref": "https://www.cloudflare.com/developer-platform/r2/",
 									"TextMarkTextContent": "Cloudflare R2"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", etc"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20230805232156-vqfp7fz",
+					"ID": "20260614133312-rmktt2q",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230805232156-vqfp7fz",
-						"updated": "20240301091400"
+						"id": "20260614133312-rmktt2q",
+						"updated": "20260614133312"
 					},
 					"Children": [
 						{
-							"ID": "20230805232156-tliw65p",
+							"ID": "20260614133312-dgda7f3",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230805232156-tliw65p",
-								"updated": "20240301091400"
+								"id": "20260614133312-dgda7f3",
+								"updated": "20260614133312"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "WebDAV protocol"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "WebDAV protocol, such as "
+									"Data": ": such as "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://infini-cloud.net/",
 									"TextMarkTextContent": "InfiniCLOUD"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", "
-								},
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133312-zz6q1xl",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-zz6q1xl",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-foonsti",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-foonsti",
+								"updated": "20260614133312"
+							},
+							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://koofr.eu/",
-									"TextMarkTextContent": "Koofr"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Local filesystem"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " (Nutstore WebDAV is not supported because of its "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://help.jianguoyun.com/?p=2064",
-									"TextMarkTextContent": "interface limitations"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ")"
+									"Data": ": sync to a specified local directory. On macOS or Linux, when using a locally mounted exFAT volume, choose a sync directory dedicated to SiYuan and keep other apps from writing to it"
 								}
 							]
 						}
@@ -173,16 +562,40 @@
 			]
 		},
 		{
-			"ID": "20230805232156-0vkqwwy",
+			"ID": "20260614133312-ey2wu74",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230805232156-0vkqwwy",
-				"updated": "20230805232156"
+				"id": "20260614133312-ey2wu74",
+				"updated": "20260614133312"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Synchronizing data through third-party cloud storage services is also "
+					"Data": "Nutstore WebDAV is not supported due to its "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://help.jianguoyun.com/?p=2064",
+					"TextMarkTextContent": "API limitations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-icftstc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-icftstc",
+				"updated": "20260614133336"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data synchronized through third-party cloud storage services is also "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -193,125 +606,32 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and third-party cloud storage service providers cannot obtain our plaintext data."
+					"Data": ". Third-party storage providers cannot access plaintext data."
 				}
 			]
 		},
 		{
-			"ID": "20230805233729-4b7gh6h",
+			"ID": "20261128161308-n5uwv8z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230805233729-4b7gh6h",
-				"updated": "20230805233729"
+				"id": "20261128161308-n5uwv8z",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "For help setting up the key and adding devices, see "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210721112206-mhr9wxi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data sync"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: In order to ensure the availability of data synchronization, please ensure:"
-				}
-			]
-		},
-		{
-			"ID": "20230805233729-3jx41zo",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230805233729-3jx41zo",
-				"updated": "20231217111119"
-			},
-			"Children": [
-				{
-					"ID": "20230805233729-mqkxeu2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230805233729-mqkxeu2",
-						"updated": "20230805233805"
-					},
-					"Children": [
-						{
-							"ID": "20230805233729-1oo1zy1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230805233729-1oo1zy1",
-								"updated": "20230805233805"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The system time of multiple devices is consistent, please control the deviation within one minute"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230805233729-951k3f8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230805233729-951k3f8",
-						"updated": "20230805234114"
-					},
-					"Children": [
-						{
-							"ID": "20230805233729-3bxjki0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230805233729-3bxjki0",
-								"updated": "20230805234114"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The network is stable (For example, in mainland China, please do not use services in non-mainland China)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20231217111116-w4yackk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20231217111116-w4yackk",
-						"updated": "20231217111119"
-					},
-					"Children": [
-						{
-							"ID": "20231217111116-z71t0d2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20231217111116-z71t0d2",
-								"updated": "20231217111119"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not enable CDN"
-								}
-							]
-						}
-					]
+					"Data": ". After the first sync, check that you can open your documents and attachments on another device."
 				}
 			]
 		}

@@ -1,11 +1,12 @@
 {
 	"ID": "20220628204444-9n0y9h2",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20220628204444-9n0y9h2",
 		"title": "优化排版",
-		"updated": "20221006214307"
+		"type": "doc",
+		"updated": "20261024161440"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220628204444-yil2u2m",
-				"updated": "20220628204604"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -38,12 +39,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628204604-qom7yyl",
-				"updated": "20221006214307"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "为了快速记录内容，我们时常会忽略一些排版细节，比如行级代码前后或者加粗前后缺少空格、中文和西文之间缺少空格。"
+					"Data": "优化排版会为行级元素前后以及中文与西文之间补充空格，统一文档中的间距。表格富文本单元格中的文字也会参与排版。"
 				}
 			]
 		},
@@ -52,12 +53,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628205215-z3whiwr",
-				"updated": "20220628215004"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "这样会导致内容排版看上去不够精致，以后浏览该内容时也有一定视觉干扰。当然，这只是我们的感触，也许这并不是问题，甚至本来就需要这样紧凑排版。"
+					"Data": "优化排版会直接修改正文。如果特意保留了某些空格，请留意排版后的变化。"
 				}
 			]
 		},
@@ -67,7 +68,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220628205558-6krkd89",
-				"updated": "20220628205611"
+				"updated": "20260613191839"
 			},
 			"Children": [
 				{
@@ -91,45 +92,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628205611-ikc5gy0",
-				"updated": "20220628205851"
+				"updated": "20250115151317"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器右上角 ",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "打开编辑器右上角的 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "..."
+					"TextMarkTextContent": "︙"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 菜单中选择 ",
-					"Properties": {
-						"id": ""
-					}
+					"Data": " 菜单，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "优化排版"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，处理完成后文档中的如下元素前后会被自动插入一个空格：",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "。思源会在下列元素前后各加一个空格。"
 				}
 			]
 		},
@@ -139,7 +125,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220628205832-odovge3",
-				"updated": "20221006214303"
+				"updated": "20240506230250"
 			},
 			"Children": [
 				{
@@ -151,7 +137,7 @@
 					},
 					"Properties": {
 						"id": "20220628205833-kmfuhsp",
-						"updated": "20221006214303"
+						"updated": "20240506230250"
 					},
 					"Children": [
 						{
@@ -159,12 +145,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220628205833-iu4yxrq",
-								"updated": "20221006214303"
+								"updated": "20240506230250"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "行级代码"
+									"Data": "行级代码："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "Code"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
 								}
 							]
 						}
@@ -179,7 +174,7 @@
 					},
 					"Properties": {
 						"id": "20220628205855-jp2ks1q",
-						"updated": "20220916195220"
+						"updated": "20240506230242"
 					},
 					"Children": [
 						{
@@ -187,12 +182,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220628205855-1gfuu51",
-								"updated": "20220916195220"
+								"updated": "20240506230242"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "行级公式"
+									"Data": "行级公式："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "inline-math",
+									"TextMarkInlineMathContent": "a^2 + b^2 = \\color{red}c^2"
 								}
 							]
 						}
@@ -220,37 +220,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220630211006-svizyw7",
-				"updated": "20220630211109"
+				"updated": "20240506230814"
 			},
 			"Children": [
-				{
-					"ID": "20220630211007-dsx48yk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211007-dsx48yk",
-						"updated": "20220630211007"
-					},
-					"Children": [
-						{
-							"ID": "20220630211007-26zt41e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211007-26zt41e",
-								"updated": "20220630211032"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "标签"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20220630211033-fnlmuvi",
 					"Type": "NodeListItem",
@@ -259,7 +231,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220630211033-fnlmuvi"
+						"id": "20220630211033-fnlmuvi",
+						"updated": "20240506230814"
 					},
 					"Children": [
 						{
@@ -267,12 +240,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220630211033-b7xfx2z",
-								"updated": "20220630211037"
+								"updated": "20240506230814"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "高亮"
+									"Type": "NodeTextMark",
+									"TextMarkType": "mark",
+									"TextMarkTextContent": "标记"
 								}
 							]
 						}
@@ -286,7 +260,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220630211037-mntb5y9"
+						"id": "20220630211037-mntb5y9",
+						"updated": "20240506225731"
 					},
 					"Children": [
 						{
@@ -294,12 +269,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220630211037-lftq994",
-								"updated": "20220630211045"
+								"updated": "20240506225731"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "删除线"
+									"Type": "NodeTextMark",
+									"TextMarkType": "s",
+									"TextMarkTextContent": "删除线"
 								}
 							]
 						}
@@ -313,7 +289,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220630211045-4ve578l"
+						"id": "20220630211045-4ve578l",
+						"updated": "20240506230028"
 					},
 					"Children": [
 						{
@@ -321,12 +298,14 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220630211045-58vch5e",
-								"updated": "20220630211054"
+								"updated": "20240506230028"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "超链接锚文本"
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://ld246.com",
+									"TextMarkTextContent": "超链接锚文本"
 								}
 							]
 						}
@@ -340,7 +319,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220630211054-5om39qm"
+						"id": "20220630211054-5om39qm",
+						"updated": "20220630211054"
 					},
 					"Children": [
 						{
@@ -367,7 +347,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20220630211101-1txhfqw"
+						"id": "20220630211101-1txhfqw",
+						"updated": "20240506225743"
 					},
 					"Children": [
 						{
@@ -375,12 +356,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220630211101-zcj15cy",
-								"updated": "20220630211108"
+								"updated": "20240506225743"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "强调"
+									"Type": "NodeTextMark",
+									"TextMarkType": "em",
+									"TextMarkTextContent": "倾斜"
 								}
 							]
 						}
@@ -395,7 +377,7 @@
 					},
 					"Properties": {
 						"id": "20220630211108-356v085",
-						"updated": "20220630211109"
+						"updated": "20240506225745"
 					},
 					"Children": [
 						{
@@ -403,16 +385,31 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220630211108-wlwci62",
-								"updated": "20220630211109"
+								"updated": "20240506225745"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "加粗"
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "加粗"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20260613191839-szs8gqt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613191839-szs8gqt",
+				"updated": "20260613191839"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "优化排版仅处理当前打开的文档，不支持批量处理多个文档。"
 				}
 			]
 		},
@@ -441,7 +438,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在实际执行优化排版之前，思源会自动备份一次原有的文档，这样如果优化结果不满意也能够通过"
+					"Data": "思源会在排版前自动备份文档。要恢复原来的排版，可以从《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -452,7 +449,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "进行回滚。"
+					"Data": "》找回这个版本。"
 				}
 			]
 		}

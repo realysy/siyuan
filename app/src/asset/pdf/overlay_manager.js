@@ -13,10 +13,20 @@
  * limitations under the License.
  */
 
+import { openPdfMobileOverlay } from "./mobileOverlay";
+
 class OverlayManager {
   #overlays = new WeakMap();
 
   #active = null;
+  #mobileSheet = null;
+  #closing = null;
+
+  focus(element) {
+    if (!this.#mobileSheet) return false;
+    this.#mobileSheet.dialog.focusWhenReady(() => element);
+    return true;
+  }
 
   get active() {
     return this.#active;
@@ -37,42 +47,11 @@ class OverlayManager {
     }
     this.#overlays.set(dialog, { canForceClose });
 
-    // NOTE
-    // if (
-    //   typeof PDFJSDev !== "undefined" &&
-    //   PDFJSDev.test("GENERIC && !SKIP_BABEL") &&
-    //   !dialog.showModal
-    // ) {
-    //   const dialogPolyfill = require("dialog-polyfill/dist/dialog-polyfill.js");
-    //   dialogPolyfill.registerDialog(dialog);
-    //
-    //   if (!this._dialogPolyfillCSS) {
-    //     this._dialogPolyfillCSS = true;
-    //
-    //     const style = document.createElement("style");
-    //     style.textContent = PDFJSDev.eval("DIALOG_POLYFILL_CSS");
-    //
-    //     document.head.prepend(style);
-    //   }
-    // }
-
-    dialog.addEventListener("cancel", evt => {
-      this.#active = null;
+    dialog.addEventListener("cancel", ({ target }) => {
+      if (this.#active === target) {
+        this.#active = null;
+      }
     });
-  }
-
-  /**
-   * @param {HTMLDialogElement} dialog - The overlay's DOM element.
-   * @returns {Promise} A promise that is resolved when the overlay has been
-   *                    unregistered.
-   */
-  async unregister(dialog) {
-    if (!this.#overlays.has(dialog)) {
-      throw new Error("The overlay does not exist.");
-    } else if (this.#active === dialog) {
-      throw new Error("The overlay cannot be removed while it is active.");
-    }
-    this.#overlays.delete(dialog);
   }
 
   /**
@@ -81,6 +60,7 @@ class OverlayManager {
    *                    opened.
    */
   async open(dialog) {
+    if (this.#closing) await this.#closing;
     if (!this.#overlays.has(dialog)) {
       throw new Error("The overlay does not exist.");
     } else if (this.#active) {
@@ -95,6 +75,13 @@ class OverlayManager {
     this.#active = dialog;
     // NOTE
     dialog.classList.add("dialog--open")
+    this.#mobileSheet = openPdfMobileOverlay(dialog, () => {
+      if (this.#active === dialog) {
+        this.#active = null;
+        this.#mobileSheet = null;
+      }
+    });
+    // dialog.showModal();
   }
 
   /**
@@ -111,8 +98,29 @@ class OverlayManager {
       throw new Error("Another overlay is currently active.");
     }
     // NOTE
-    dialog.classList.remove("dialog--open")
+    if (this.#mobileSheet) {
+      if (this.#closing) return this.#closing;
+      const sheet = this.#mobileSheet;
+      this.#closing = sheet.closed;
+      sheet.dialog.destroy();
+      await sheet.closed;
+      this.#closing = null;
+    } else {
+      dialog.classList.remove("dialog--open")
+    }
+    // dialog.close();
     this.#active = null;
+  }
+
+  /**
+   * @param {HTMLDialogElement} dialog - The overlay's DOM element.
+   * @returns {Promise} A promise that is resolved when the overlay has been
+   *                    closed.
+   */
+  async closeIfActive(dialog) {
+    if (this.#active === dialog) {
+      await this.close(dialog);
+    }
   }
 }
 

@@ -1,11 +1,12 @@
 {
 	"ID": "20211226121332-irgblss",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226121332-irgblss",
 		"title": "資料文件圖庫",
-		"updated": "20230630142403"
+		"type": "doc",
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -18,222 +19,21 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源提供了雲端圖庫服務，主要用於將文檔帶資源文件複製到微信公眾號、知乎和語雀等平台，這些平台的編輯器在貼上時會自動拉取資源文件到它們的平台上。"
+					"Data": "想把帶圖片的筆記發布到微信公眾號、知乎或語雀，可以先把資源檔案上傳到圖床。貼上文件時，平臺的編輯器會從圖床取得這些檔案。"
 				}
 			]
 		},
 		{
-			"ID": "20211226121407-ka3cqan",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226121407-ka3cqan",
-				"updated": "20211226010854"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20211226121407-iocuon0",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20211226121407-iocuon0",
-				"updated": "20230630142403"
-			},
-			"Children": [
-				{
-					"ID": "20220407085934-xbaj5uv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220407085934-xbaj5uv",
-						"updated": "20220407090016"
-					},
-					"Children": [
-						{
-							"ID": "20220407085934-94nitto",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220407085934-94nitto",
-								"updated": "20220407090016"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文檔右上角 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "..."
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 更多菜單中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "上傳資料檔到雲端"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121407-yacgq1d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20211226121407-yacgq1d"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-ewnyach",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-ewnyach"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "模式切換"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導出預覽"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121407-7vd7fyn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20211226121407-7vd7fyn"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-fdf0unn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-fdf0unn"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "點擊 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到公眾號"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到知乎"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到語雀"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121407-z8sg3s7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20211226121407-z8sg3s7",
-						"updated": "20230630142403"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-z2zq7g9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-z2zq7g9",
-								"updated": "20230630142403"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "到目標平台編輯器上貼上"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220407085826-xy79zah",
+			"ID": "20261128154110-sefxoqg",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220407085826-xy79zah",
-				"updated": "20220408193132"
+				"id": "20261128154110-sefxoqg",
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要刪除雲端圖庫中的資源文件，請到 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://ld246.com/settings/file?type=3",
-					"TextMarkTextContent": "鏈滴 - 設置 - 文件 - 筆記端"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 操作。刪除後該文件佔用的雲端存儲空間會立即釋放，但是 CDN 快取清理可能無法及時生效，這會導致該文件 URL 依然可以訪問，直到 CDN 快取 30 天以後自動過期。"
+					"Data": "只上傳可以對外分享的檔案。圖床不提供加密備份，刪除圖床上的檔案也無法撤回其他平臺已儲存的副本。"
 				}
 			]
 		},
@@ -243,7 +43,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121407-sebgp4q",
-				"updated": "20211226010854"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -259,7 +59,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226121407-vggperb",
-				"updated": "20211228140125"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -284,7 +84,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "請勿直接在其他平台使用雲端圖庫提供的外連位址，這個位址不穩定，可能會因為換域名而影響可用性"
+									"Data": "圖床網域可能變更，請勿把圖床地址直接用作長期外鏈"
 								}
 							]
 						}
@@ -312,11 +112,195 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "請勿上傳違法違規或敏感資料文件，上傳的資料文件會通過第三方提供的服務進行審核（色情、暴恐、敏感人物等）。如果發現使用者上傳違規資料文件，使用者賬號會被永久封禁，並承擔相應的法律責任"
+									"Data": "請勿上傳違法違規或敏感檔案。上傳的檔案會由第三方服務稽核。違規上傳會導致帳號被永久封禁，上傳者還需承擔相應的法律責任"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20211226121407-ka3cqan",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226121407-ka3cqan",
+				"updated": "20250115151323"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用方式"
+				}
+			]
+		},
+		{
+			"ID": "20211226121407-iocuon0",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20211226121407-iocuon0",
+				"updated": "20250115151323"
+			},
+			"Children": [
+				{
+					"ID": "20220407085934-xbaj5uv",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20220407085934-xbaj5uv",
+						"updated": "20250115151323"
+					},
+					"Children": [
+						{
+							"ID": "20220407085934-94nitto",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220407085934-94nitto",
+								"updated": "20250115151323"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在文件右上角的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "︙"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 選單中選擇 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "上傳資料檔到圖床"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121407-yacgq1d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20211226121407-yacgq1d"
+					},
+					"Children": [
+						{
+							"ID": "20211226121407-ewnyach",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121407-ewnyach"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在同一個選單中選擇 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "切換為匯出預覽模式"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121407-7vd7fyn",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20211226121407-7vd7fyn"
+					},
+					"Children": [
+						{
+							"ID": "20211226121407-fdf0unn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121407-fdf0unn"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選擇 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "複製到公眾號"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "複製到知乎"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 或 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "複製到語雀"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，再貼上到對應平臺的編輯器裡"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20220407085826-xy79zah",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220407085826-xy79zah",
+				"updated": "20220408193132"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以在"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://ld246.com/settings/file?type=3",
+					"TextMarkTextContent": "鏈滴 - 設定 - 文件 - 筆記端"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "刪除檔案。空間會立即釋放，但原連結可能仍能存取，直到 CDN 快取在 30 天後過期。"
 				}
 			]
 		}

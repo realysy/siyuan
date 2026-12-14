@@ -1,12 +1,13 @@
 {
 	"ID": "20211226115043-afhev0g",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f50f",
 		"id": "20211226115043-afhev0g",
 		"title": "資料安全",
-		"updated": "20230422123349"
+		"type": "doc",
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-regsto0",
-				"updated": "20211225214451"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +30,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-pjw3jlt",
-				"updated": "20211228141106"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "資料安全主要分為兩方面："
+					"Data": "想保護好筆記，先考慮兩個問題。"
 				}
 			]
 		},
@@ -44,7 +45,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115155-2bnjxep",
-				"updated": "20230422123349"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -68,15 +69,19 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "如果誤刪筆記或裝置損壞，能從哪裡"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230422120236-58nari9",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "可用性"
+									"TextMarkTextContent": "找回資料"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：資料不遺失，保持資料的完整和一致"
+									"Data": "？"
 								}
 							]
 						}
@@ -91,7 +96,7 @@
 					},
 					"Properties": {
 						"id": "20211226115155-0r6gtqb",
-						"updated": "20211228141111"
+						"updated": "20261024161440"
 					},
 					"Children": [
 						{
@@ -99,30 +104,16 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226115155-tqfo7hf",
-								"updated": "20211228141111"
+								"updated": "20261024161440"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "機密性：資料不被泄漏、不被篡改"
+									"Data": "誰能看到或修改筆記？"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20211226115155-kznvu4y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226115155-kznvu4y",
-				"updated": "20211228141118"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源對這兩方面都進行了一定支援，下面是關於資料安全方面的說明。"
 				}
 			]
 		},
@@ -132,12 +123,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-ckjrbi2",
-				"updated": "20211225214451"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "明文存儲"
+					"Data": "普通筆記本的本地儲存"
 				}
 			]
 		},
@@ -146,79 +137,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-1b2wvyo",
-				"updated": "20211228141121"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源使用明文方式將資料存儲在本地文件系統上，這意味著："
+					"Data": "一般筆記本的文件和資源檔案以明文儲存在本機。有權讀取這些檔案的人和軟體都能看到內容。磁碟損壞時，儲存在同一磁碟上的筆記和備份可能一起遺失。"
 				}
 			]
 		},
 		{
-			"ID": "20211226115155-nyex7qa",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261016111431-vhkhhjf",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226115155-nyex7qa",
-				"updated": "20211228141131"
+				"id": "20261016111431-vhkhhjf",
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
-					"ID": "20211226115155-6ukijuv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226115155-6ukijuv",
-						"updated": "20211228141126"
-					},
-					"Children": [
-						{
-							"ID": "20211226115155-g95jxwm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226115155-g95jxwm",
-								"updated": "20211228141126"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "任何能夠使用作業系統的人或軟體都讀取其中的資料"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "加密筆記本",
+					"TextMarkBlockRefID": "20260907120000-crytw01",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
-					"ID": "20211226115155-kn5bnm5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226115155-kn5bnm5",
-						"updated": "20211228141131"
-					},
-					"Children": [
-						{
-							"ID": "20211226115155-9wsafkf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226115155-9wsafkf",
-								"updated": "20211228141131"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "資料的可用性依賴於硬體磁碟和作業系統的可用性"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "會加密儲存文件、資源檔案、資料庫定義和索引，保護範圍僅限於這個筆記本。解鎖後，記憶體和暫存檔中可能留有明文。剪貼簿、匯出的檔案和部分後設資料也需要另行保護。"
 				}
 			]
 		},
@@ -228,7 +173,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-jq28hup",
-				"updated": "20211225214451"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
@@ -242,12 +187,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-04oj3rp",
-				"updated": "20220703223003"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源雲端同步使用"
+					"Data": "雲端同步的快照採用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -258,7 +203,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，密碼在本地通過內置密鑰加密保存，除使用者之外的任何第三方均無法在雲端獲得明文資料。"
+					"Data": "。資料倉庫金鑰以 Base64 編碼儲存在本機的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "工作空間/conf/conf.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。任何能讀取這個檔案的人都可以還原金鑰，請保護好裝置和設定檔。倉庫金鑰與加密筆記本的主密碼和金鑰備份各有用途，不能互相替代。"
 				}
 			]
 		},
@@ -268,12 +222,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-b3gy3p8",
-				"updated": "20211225214451"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建議"
+					"Data": "怎樣保管備份和金鑰？"
 				}
 			]
 		},
@@ -283,7 +237,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115155-z39qt19",
-				"updated": "20220703223919"
+				"updated": "20261016111431"
 			},
 			"Children": [
 				{
@@ -308,7 +262,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "定期備份資料，參考 321 備份原則（至少 3 個副本、2 種介質和 1 個異地存儲）"
+									"Data": "定期備份，至少保留 3 份資料，分放在兩種儲存媒體上，其中 1 份儲存在異地"
 								}
 							]
 						}
@@ -323,7 +277,7 @@
 					},
 					"Properties": {
 						"id": "20211226115155-80w2cr0",
-						"updated": "20211228124700"
+						"updated": "20261016111431"
 					},
 					"Children": [
 						{
@@ -331,12 +285,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226115155-6y3o6jb",
-								"updated": "20211228124700"
+								"updated": "20261016111431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重要密碼、密鑰或者Kernel機密等建議使用專用軟體、設備或者離線保存"
+									"Data": "重要的密碼和金鑰可以存入密碼管理員，也可以離線保管"
 								}
 							]
 						}
@@ -350,26 +304,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220626214021-in5zyhv",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "威脅模型"
+					"Data": "同步時怎樣保護資料？"
 				}
 			]
 		},
 		{
-			"ID": "20220626214021-6tofzu0",
+			"ID": "20261122184916-frdx8hp",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220626214021-6tofzu0",
-				"updated": "20220626214021"
+				"id": "20261122184916-frdx8hp",
+				"updated": "20261122184916"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主要針對本地資料安全和思源雲端存儲安全進行評估。"
+					"Data": "請選擇可信的 WebDAV 服務，並用 HTTPS 連線。明文 HTTP 無法驗證伺服器身分，也無法保證傳輸內容未被改動。如果同步清單遭到篡改，本機筆記可能被誤刪。"
 				}
 			]
 		},
@@ -384,7 +338,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "前提假設"
+					"Data": "加密保護有哪些前提？"
 				}
 			]
 		},
@@ -419,102 +373,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "本地操作系統是完全受信任的環境。這是資料安全最基礎的前提，基於該前提才能保證"
-								}
-							]
-						},
-						{
-							"ID": "20220626214021-vlffl2a",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20220626214021-vlffl2a",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"ID": "20220626214021-dsnclyw",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626214021-dsnclyw",
-										"updated": "20220626214021"
-									},
-									"Children": [
-										{
-											"ID": "20220626214021-1n601ag",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626214021-1n601ag",
-												"updated": "20220626214021"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "原始資料的可用性"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220626214021-w7t53bu",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626214021-w7t53bu",
-										"updated": "20220626214021"
-									},
-									"Children": [
-										{
-											"ID": "20220626214021-ahy7fhq",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626214021-ahy7fhq",
-												"updated": "20220626214021"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "原始資料不被洩漏"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220626214021-y8k9lz5",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626214021-y8k9lz5",
-										"updated": "20220626214021"
-									},
-									"Children": [
-										{
-											"ID": "20220626214021-h2gyyuo",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626214021-h2gyyuo",
-												"updated": "20220626214021"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "密鑰的安全性"
-												}
-											]
-										}
-									]
+									"Data": "儲存原文和金鑰的裝置及作業系統可信"
 								}
 							]
 						}
@@ -542,7 +401,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "用戶不洩漏密鑰給攻擊者"
+									"Data": "只有你或你授權的人能拿到金鑰"
 								}
 							]
 						}
@@ -570,7 +429,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "雲端存儲中的資料不被刪除"
+									"Data": "要從雲端復原資料，雲端副本還必須完整可用"
 								}
 							]
 						}
@@ -598,35 +457,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "AES-GCM 加密算法未被攻破"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-axp1ikp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-axp1ikp",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-jdn7lut",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-jdn7lut",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "攻擊者無法提供暴力破解所需算力"
+									"Data": "AES-GCM 演算法仍然安全，金鑰也沒有被猜中或破解"
 								}
 							]
 						}
@@ -645,7 +476,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "雲端存儲能夠保證"
+					"Data": "雲端的加密資料能被讀取或改動嗎？"
 				}
 			]
 		},
@@ -680,7 +511,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "只有通過正確的密鑰才能解密資料"
+									"Data": "還原筆記正文需要正確的資料倉庫金鑰"
 								}
 							]
 						}
@@ -708,7 +539,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "資料被篡改後無法解密"
+									"Data": "加密資料一旦被篡改，就無法正常解密"
 								}
 							]
 						}
@@ -722,12 +553,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214021-k0l9w1q",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正常示例"
+					"Data": "別人還能看到哪些資訊？"
 				}
 			]
 		},
@@ -736,93 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214021-h6pm7s8",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "基於上述假設和保證，下面是攻擊者能夠達成的目標示例。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-n88bvde",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-n88bvde",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果攻擊者對雲端存儲具有隻讀權限，那麼他能夠："
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-bu1nuv1",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-bu1nuv1",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-3i7p5ux",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-3i7p5ux",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-u08ygc7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-u08ygc7",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "獲取到已經加密的資料，嘗試暴力破解"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-udnvdb5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-udnvdb5",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-v3l2lpa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-v3l2lpa",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通過索引信息推斷出資料大小"
-								}
-							]
-						}
-					]
+					"Data": "有讀取權限的人可以複製雲端的加密檔案，也可能透過索引和網路流量推測出資料量。沒有金鑰，仍然無法直接讀出筆記正文。"
 				}
 			]
 		},
@@ -836,102 +586,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果攻擊者能夠劫持網絡，那麼他能夠："
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-o83u6yc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-o83u6yc",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-ly7r5qb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-ly7r5qb",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-3utkkjt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-3utkkjt",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "篡改資料造成資料不可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-lr58bwm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-lr58bwm",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-qmq9vxb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-qmq9vxb",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "獲得用戶 ID 信息"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-i53soj1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-i53soj1",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-8nqmuhl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-8nqmuhl",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通過流量推斷出資料大小"
-								}
-							]
-						}
-					]
+					"Data": "網路連線被劫持時，使用者 ID 等資訊可能洩露，傳輸的資料也可能遭到破壞，導致同步失敗。"
 				}
 			]
 		},
@@ -941,12 +596,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214021-v89v1l5",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "異常示例"
+					"Data": "裝置遭人控制或雲端副本遭刪除時"
 				}
 			]
 		},
@@ -955,121 +610,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214021-07gbtjr",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果違反了上述假設或保證，下面是攻擊者能夠達成的目標和示例。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-5mz1301",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-5mz1301",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果攻擊者能夠入侵本地操作系統，那麼他能夠："
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-57coq7j",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-57coq7j",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-m7n7mzh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-m7n7mzh",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-j7hqbfp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-j7hqbfp",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "修改或刪除原始資料，造成原始資料不可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-2b6ovit",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-2b6ovit",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-giszicf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-giszicf",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "獲得原始資料"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-54puka1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-54puka1",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-mcxeo69",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-mcxeo69",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "獲得密鑰"
-								}
-							]
-						}
-					]
+					"Data": "一旦他人控制了存放筆記的裝置，就可能讀到原文、拿到金鑰，也可能修改或刪除本機資料。"
 				}
 			]
 		},
@@ -1083,46 +629,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果攻擊者對雲端存儲具有寫入權限，那麼他能夠："
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-8dj1v35",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-8dj1v35",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-i8s5ai0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-i8s5ai0",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-ye9pf1i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-ye9pf1i",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "修改或刪除雲端存儲，造成雲端存儲資料不可用"
-								}
-							]
-						}
-					]
+					"Data": "有雲端寫入權限的人也可能改動或刪除雲端副本。請在其他裝置或儲存媒體上另留一份備份。"
 				}
 			]
 		}

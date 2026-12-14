@@ -1,11 +1,12 @@
 {
 	"ID": "20211010212318-3wx2kqb",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211010212318-3wx2kqb",
 		"title": "Virtual reference",
-		"updated": "20240228164101"
+		"type": "doc",
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010212319-jz4ue2g",
-				"updated": "20211010212319"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
@@ -28,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010212319-b0948bh",
-				"updated": "20211010212551"
+				"updated": "20261024161440"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Virtual reference is a kind of \"block ref\" that is automatically detected based on the anchor text of the existing block ref or the name of the block, but it is not actually linked to the block, but only marked in the editor, and supports floating window preview ."
+					"Data": "Suppose you name a block “Project plan”. When you type “Project plan” elsewhere, SiYuan can point you to that block without inserting a reference."
 				}
 			]
 		},
@@ -43,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010212319-glx3lpn",
-				"updated": "20211010212319"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -57,7 +58,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010212319-bnndiez",
-				"updated": "20211010212456"
+				"updated": "20261016111305"
 			},
 			"Children": [
 				{
@@ -85,6 +86,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Virtual Reference"
 				},
 				{
@@ -94,12 +104,37 @@
 			]
 		},
 		{
+			"ID": "20261201155052-zb3ltc5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zb3ltc5",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Look for text with a dashed underline. On desktop, hover to preview matching blocks. On mobile, tap to open a matching block. To keep a link in your note, follow the steps in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Reference content blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20211010212319-oy401ib",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010212319-oy401ib",
-				"updated": "20211010212319"
+				"updated": "20261024163013"
 			},
 			"Children": [
 				{
@@ -118,7 +153,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Search based on the anchor text/definition block text of the existing block ref, the name and alias of the block as keywords. If these keywords are searched on the plain text element of the current content block, it will be used as a virtual reference."
+					"Data": "SiYuan looks for matches in plain text. Keywords can come from existing reference text, the contents of referenced blocks, or block names and aliases."
 				}
 			]
 		},
@@ -127,7 +162,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240228164044-aohxrm3",
-				"updated": "20240228164101"
+				"updated": "20261024163013"
 			},
 			"Children": [
 				{
@@ -141,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -150,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -159,7 +194,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122110827-lndiiil",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122110827-lndiiil",
+				"updated": "20261122110827"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the published view, virtual references only link to blocks you can access. A match based on anchor text also requires access to the document containing the reference."
 				}
 			]
 		},
@@ -169,7 +218,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221003214846-p9q1wvx",
-				"updated": "20221003214853"
+				"updated": "20261016202856"
 			},
 			"Children": [
 				{
@@ -185,7 +234,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20221003214937-bqvm7yz",
-				"updated": "20221003214948"
+				"updated": "20261016202856"
 			},
 			"Children": [
 				{
@@ -197,7 +246,7 @@
 					},
 					"Properties": {
 						"id": "20221003214937-hfdshei",
-						"updated": "20221003214948"
+						"updated": "20261016202856"
 					},
 					"Children": [
 						{
@@ -205,21 +254,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20221003214937-w913xwl",
-								"updated": "20221003214948"
+								"updated": "20261016202856"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "For performance reasons, virtual references do not take effect immediately. If they are not displayed, you can try to refresh the current document via "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "F5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Virtual references are not updated immediately. Wait for the search index to finish, then refresh or reopen the document. Rebuild the index only when the keywords still do not update"
 								}
 							]
 						}

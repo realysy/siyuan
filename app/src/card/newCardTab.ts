@@ -1,112 +1,108 @@
 import {Tab} from "../layout/Tab";
 import {Custom} from "../layout/dock/Custom";
-import {bindCardEvent, genCardHTML} from "./openCard";
-import {fetchPost} from "../util/fetch";
-import {Protyle} from "../protyle";
 import {setPanelFocus} from "../layout/util";
-import {App} from "../index";
+import type {App} from "../index";
 import {clearOBG} from "../layout/dock/util";
+import {ensureFlashcardV2} from "./flashcardV2";
+import {openFlashcardV2ReviewSession} from "./flashcardV2Session";
+import type {IFlashcardSessionMount} from "./flashcardV2Session";
+import {normalizeFlashcardTabData, type IFlashcardTabData} from "./flashcardTab";
+import {fetchPost} from "../util/fetch";
+import {showMessage} from "../dialog/message";
+import {takeFlashcardSurfaceTransfer} from "./flashcardV2SurfaceTransfer";
+import {receiveFlashcardReviewInWindow} from "./flashcardV2WindowTransfer";
 
 export const newCardModel = (options: {
     app: App,
     tab: Tab,
-    data: {
-        cardType: TCardType,
-        id: string,
-        title?: string
-        cardsData?: ICardData,
-        index?: number,
-    }
+    data: IFlashcardTabData,
 }) => {
-    let editor: Protyle;
+    const controller = new AbortController();
+    const resumeSessionID = options.data.review?.resumeSessionID;
+    const review = options.data.review && {...options.data.review};
+    if (review) { delete review.resumeSessionID; }
     const customObj = new Custom({
         app: options.app,
         type: "siyuan-card",
         tab: options.tab,
-        data: options.data,
-        async init() {
-            if (options.data.cardsData) {
-                for (let i = 0; i < options.app.plugins.length; i++) {
-                    options.data.cardsData = await options.app.plugins[i].updateCards(options.data.cardsData);
+        data: {
+            cardType: options.data.cardType,
+            id: options.data.id,
+            title: options.data.title,
+            reviewSetID: options.data.reviewSetID,
+            review,
+        },
+        init() {
+            this.element.classList.add("fn__flex-column");
+            const mount: IFlashcardSessionMount = {
+                element: this.element as HTMLElement,
+                signal: controller.signal,
+                close: () => this.tab.parent.removeTab(this.tab.id),
+                registerEditor: editor => {
+                    this.editors.push(editor);
+                    return () => { this.editors = this.editors.filter(item => item !== editor); };
+                },
+            };
+            if (options.data.transferID) {
+                if (!takeFlashcardSurfaceTransfer(options.data.transferID)?.(mount)) {
+                    queueMicrotask(mount.close);
                 }
-                this.element.innerHTML = genCardHTML({
-                    id: this.data.id,
-                    cardType: this.data.cardType,
-                    cardsData: options.data.cardsData,
-                    isTab: true,
-                });
-
-                editor = await bindCardEvent({
-                    app: options.app,
-                    element: this.element,
-                    id: this.data.id,
-                    title: this.data.title,
-                    cardType: this.data.cardType,
-                    cardsData: options.data.cardsData,
-                    index: options.data.index,
-                });
-                this.data.editor = editor;
-                // https://github.com/siyuan-note/siyuan/issues/9561#issuecomment-1794473512
-                delete options.data.cardsData;
-                delete options.data.index;
-            } else {
-                fetchPost(this.data.cardType === "all" ? "/api/riff/getRiffDueCards" :
-                    (this.data.cardType === "doc" ? "/api/riff/getTreeRiffDueCards" : "/api/riff/getNotebookRiffDueCards"), {
-                    rootID: this.data.id,
-                    deckID: this.data.id,
-                    notebook: this.data.id,
-                }, async (response) => {
-                    let cardsData: ICardData = response.data;
-                    for (let i = 0; i < options.app.plugins.length; i++) {
-                        cardsData = await options.app.plugins[i].updateCards(response.data);
-                    }
-                    this.element.innerHTML = genCardHTML({
-                        id: this.data.id,
-                        cardType: this.data.cardType,
-                        cardsData,
-                        isTab: true,
-                    });
-
-                    editor = await bindCardEvent({
-                        app: options.app,
-                        element: this.element,
-                        id: this.data.id,
-                        title: this.data.title,
-                        cardType: this.data.cardType,
-                        cardsData,
-                    });
-                    customObj.data.editor = editor;
-                });
+                return;
             }
+            if (options.data.windowTransferID) {
+                const title = this.data.title || window.siyuan.languages.riffCard;
+                receiveFlashcardReviewInWindow(options.data.windowTransferID, controller.signal,
+                    state => openFlashcardV2ReviewSession(options.app, this.data.reviewSetID || "", title,
+                        this.data.review, mount, undefined, state), () => {
+                        showMessage(window.siyuan.languages.flashcardLoadFailed);
+                        mount.close();
+                    });
+                return;
+            }
+            ensureFlashcardV2(() => {
+                const open = (reviewSetID?: string) => {
+                    if (controller.signal.aborted) {
+                        return;
+                    }
+                    this.data = normalizeFlashcardTabData(this.data, reviewSetID);
+                    openFlashcardV2ReviewSession(options.app, this.data.reviewSetID || "", this.data.title || window.siyuan.languages.riffCard,
+                        resumeSessionID ? {...this.data.review, resumeSessionID} : this.data.review, mount);
+                };
+                if (!this.data.review && this.data.cardType === "all" && this.data.id) {
+                    const loadDeck = (offset: number) => {
+                        if (controller.signal.aborted) {
+                            return;
+                        }
+                        void fetchPost("/api/flashcard/listEntities", {
+                            entityType: "reviewSet", options: {offset, limit: 1000},
+                        }, (response) => {
+                            if (controller.signal.aborted) {
+                                return;
+                            }
+                            const sets = response.data.entities as Array<{entityID: string, payload: {legacyDeckID?: string}}>;
+                            const set = sets.find((item) => item.payload.legacyDeckID === this.data.id || item.entityID === this.data.id);
+                            if (set) {
+                                open(set.entityID);
+                            } else if (sets.length === 1000) {
+                                loadDeck(offset + sets.length);
+                            } else {
+                                showMessage(window.siyuan.languages.emptyContent);
+                            }
+                        });
+                    };
+                    loadDeck(0);
+                } else {
+                    open();
+                }
+            });
         },
         destroy() {
-            if (editor) {
-                editor.destroy();
-            }
+            controller.abort();
         },
         resize() {
-            if (editor) {
-                editor.resize();
-            }
         },
         update() {
-            fetchPost(this.data.cardType === "all" ? "/api/riff/getRiffDueCards" :
-                (this.data.cardType === "doc" ? "/api/riff/getTreeRiffDueCards" : "/api/riff/getNotebookRiffDueCards"), {
-                rootID: this.data.id,
-                deckID: this.data.id,
-                notebook: this.data.id,
-            }, async (response) => {
-                for (let i = 0; i < options.app.plugins.length; i++) {
-                    options.data.cardsData = await options.app.plugins[i].updateCards(options.data.cardsData);
-                }
-                this.element.innerHTML = genCardHTML({
-                    id: this.data.id,
-                    cardType: this.data.cardType,
-                    cardsData: response.data,
-                    isTab: true,
-                });
-            });
-        }
+        },
     });
     customObj.element.addEventListener("click", () => {
         clearOBG();

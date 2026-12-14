@@ -1,11 +1,12 @@
 {
 	"ID": "20211226120247-63nd8y5",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226120247-63nd8y5",
-		"title": "引用内容塊",
-		"updated": "20230820102920"
+		"title": "引用內容區塊",
+		"type": "doc",
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20211225232221"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -28,7 +29,117 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200737-sx458du",
-				"updated": "20230630093355"
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在專案計畫裡引用一項會議決議，點選引用就能回到會議紀錄的原文。引用中可以點選的文字叫「錨文字」。在電腦上，把滑鼠移到這段文字上就能預覽原文。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-iaf0onu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-iaf0onu",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果引用的區塊藏在摺疊的內容裡，思源會單獨顯示這個區塊。如果引用的是摺疊後仍可見的標題、清單項或清單項目的首段，就會直接跳到原文所在的位置。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-9fltrh3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-9fltrh3",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插入引用"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261024163828-qflzhzm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-qflzhzm",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在專案計畫中輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再輸入會議決定裡的幾個關鍵詞，從候選列表中選取對應的段落。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-mhnx5fd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-mhnx5fd",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "以後修改會議記錄時，引用仍然指向原來的段落。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-b4usmnr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-b4usmnr",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "內容區塊/引用"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-f2xfhww",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-f2xfhww",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新增文件並引用"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260927091603-savpene",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927091603-savpene",
+				"updated": "20260927183214"
 			},
 			"Children": [
 				{
@@ -42,16 +153,54 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 後將觸發內容塊引用搜索，繼續輸入作為搜索關鍵字，在搜索結果中使用上下鍵選定後Enter就可以完成內容塊的引用了。建立好內容塊引用後，鼠標懸浮在錨文字上後將彈出預覽浮層，展現被引用的內容塊（定義塊）。"
+					"Data": " 或 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "內容塊/引用"
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[["
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "，再輸入標題。用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "選擇位置新增文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定筆記本或父文件，思源會新增文件並插入引用。所選位置只對本次生效。綁定資料庫條目時也可這樣新增文件，建立成功後才會更改綁定。"
+				}
+			]
+		},
+		{
+			"ID": "20261123123905-jun9eys",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261123123905-jun9eys",
+				"updated": "20261128041434"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "刪除或剪下前檢查"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261123123905-85b2ofr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261123123905-85b2ofr",
+				"updated": "20261128041434"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在編輯器設定中開啟「刪除或剪下前檢查區塊引用」後，如果要刪除或剪下的區塊已被引用或綁定到資料庫，思源會先提醒你。檢查期間點「取消」可中止這次操作。預設不檢查。"
 				}
 			]
 		},
@@ -61,7 +210,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-nfx8mlg",
-				"updated": "20230630092034"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
@@ -76,7 +225,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120337-vc0412c",
-				"updated": "20211226153324"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
@@ -96,12 +245,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120337-97ez2pg",
-								"updated": "20211226153322"
+								"updated": "20260730184353"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "正向連結（Forwardlink），即當前內容塊使用了哪些其他內容塊"
+									"Data": "從專案計畫看，指向會議紀錄的引用是正向連結（Forwardlink）"
 								}
 							]
 						}
@@ -116,7 +265,7 @@
 					},
 					"Properties": {
 						"id": "20211226120337-y5w0fua",
-						"updated": "20211226153324"
+						"updated": "20261024163828"
 					},
 					"Children": [
 						{
@@ -124,12 +273,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120337-1ss1org",
-								"updated": "20211226153324"
+								"updated": "20261024163828"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "反向連結（Backlink），即當前內容塊被那些其他內容塊使用了"
+									"Data": "從會議紀錄看，專案計畫裡的這條引用就是反向連結（Backlink）"
 								}
 							]
 						}
@@ -142,12 +291,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120337-toyoo9f",
-				"updated": "20211228131019"
+				"updated": "20261024163828"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正向連結包含在當前塊的內容中，我們可以很直觀的看到。反向連結需要在其他文檔中搜索才能知道，而恰恰是這些訊息對我們比較有價值。我們可以通過以下兩種方式來幫助我們更好的掌握知識點或者發散思路："
+					"Data": "想知道一段話和哪些筆記有關，可以從兩個地方檢視。"
 				}
 			]
 		},
@@ -177,9 +326,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120337-eq78a5a",
-								"updated": "20211227210417"
+								"updated": "20260730184353"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在"
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -189,7 +342,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：瀏覽內容塊之間的正向和反向連結關系"
+									"Data": "中檢視區塊之間的連結和方向"
 								}
 							]
 						}
@@ -212,9 +365,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120337-ajml6vu",
-								"updated": "20211227210423"
+								"updated": "20260730184353"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在"
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -224,7 +381,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：以文本列表的方式展現當前內容塊的反向連結"
+									"Data": "面板中檢視哪些地方引用了目前區塊"
 								}
 							]
 						}
@@ -238,7 +395,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623200754-u00gfsg",
-				"updated": "20230630092343"
+				"updated": "20250311195912"
 			},
 			"Children": [
 				{
@@ -257,7 +414,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "錨文字即渲染引用時看到的文字，分為靜態錨文字和動態錨文字："
+					"Data": "原文改了，引用上顯示的文字要不要跟著變？這取決於錨文字的類型。"
 				}
 			]
 		},
@@ -287,12 +444,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220623200754-c8pnbo0",
-								"updated": "20220623200754"
+								"updated": "20260730184353"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "靜態錨文字：不會跟隨定義塊內容變化，即固定展現指定的內容"
+									"Data": "靜態錨文字始終顯示你指定的文字"
 								}
 							]
 						}
@@ -315,17 +472,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220623200754-4srcm5t",
-								"updated": "20220623200754"
+								"updated": "20260730184353"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "動態錨文字：跟隨定義塊內容變化，最大長度可在 "
+									"Data": "動態錨文字會隨原文更新。可在 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設置"
+									"TextMarkTextContent": "設定"
 								},
 								{
 									"Type": "NodeText",
@@ -343,11 +500,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "塊引動態錨文字最大長度"
+									"TextMarkTextContent": "區塊引用動態錨文字最大長度"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中設置，最長支持 "
+									"Data": " 中限制顯示長度，最多 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -356,7 +513,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 個字符"
+									"Data": " 個字元"
 								}
 							]
 						}
@@ -374,7 +531,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "修改錨文字的方式如下："
+					"Data": "已經插入的引用也可以調整。"
 				}
 			]
 		},
@@ -409,23 +566,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將游標插入符移入"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "元素，直接修改內容，這樣會將該"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "的錨文字設置為靜態錨文字"
+									"Data": "直接編輯引用中的文字，就會改用靜態錨文字"
 								}
 							]
 						}
@@ -453,15 +594,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "右鍵單擊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "元素後在彈出的菜單中修改錨文字，這樣得到的錨文字也是靜態錨文字"
+									"Data": "也可以右鍵點選引用，在選單中指定固定的文字"
 								}
 							]
 						}
@@ -489,15 +622,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "右鍵單擊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "元素後在彈出的菜單中清空錨文字，這樣將使用動態錨文字"
+									"Data": "要讓引用重新跟隨原文，在右鍵選單裡清空錨文字"
 								}
 							]
 						}
@@ -524,7 +649,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 搜索結果列表中："
+					"Data": "​ 搜尋結果列表中："
 				}
 			]
 		},
@@ -534,7 +659,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185856-fpkt2wv",
-				"updated": "20230420190022"
+				"updated": "20250311195912"
 			},
 			"Children": [
 				{
@@ -546,7 +671,7 @@
 					},
 					"Properties": {
 						"id": "20230420185856-4v3g6nz",
-						"updated": "20230420190021"
+						"updated": "20250311195908"
 					},
 					"Children": [
 						{
@@ -554,7 +679,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185856-tnhsmet",
-								"updated": "20230420190021"
+								"updated": "20250311195908"
 							},
 							"Children": [
 								{
@@ -564,7 +689,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "回車"
 								},
 								{
 									"Type": "NodeText",
@@ -573,7 +698,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Click"
+									"TextMarkTextContent": "點擊"
 								},
 								{
 									"Type": "NodeText",
@@ -592,7 +717,7 @@
 					},
 					"Properties": {
 						"id": "20230420185856-jg6anpy",
-						"updated": "20230420190022"
+						"updated": "20250311195912"
 					},
 					"Children": [
 						{
@@ -600,7 +725,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185856-nh72xao",
-								"updated": "20230420190022"
+								"updated": "20250311195912"
 							},
 							"Children": [
 								{
@@ -610,7 +735,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+Enter"
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "回車"
 								},
 								{
 									"Type": "NodeText",
@@ -619,7 +753,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+Click"
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "點擊"
 								},
 								{
 									"Type": "NodeText",
@@ -632,12 +775,176 @@
 			]
 		},
 		{
+			"ID": "20261128142011-dda0ilr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-dda0ilr",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用設定與語法參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024163828-4cro9g3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-4cro9g3",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動閉合與補全"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261014130425-brzvwem",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-brzvwem",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動閉合 [[ 或 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，輸入 [[ 或 【【 時會自動補上右括號。繼續輸入兩個右括號可完成引用，按 Enter 也能選取候選項。括號裡沒有內容時，按退格鍵可一起刪除左右括號。此功能預設關閉。"
+				}
+			]
+		},
+		{
+			"ID": "20261014130425-eewkoer",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-eewkoer",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入 ]] 或 】】 完成引用時，思源先按標題精確查詢文件，再忽略大小寫查詢，最後查詢相符的日記。如果都沒找到，就會在預設位置新增文件。行內程式碼、程式碼區塊和行內公式中不會觸發此操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-ng7mw26",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-ng7mw26",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依資料庫欄位篩選反向連結"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-9qfgdrg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-9qfgdrg",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在側欄或文件底部的反向連結面板開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選反向連結來源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。選取資料庫後，只會看到已繫結至該資料庫的來源區塊。還可以依欄位篩選。篩選結果不影響資料庫檢視或提及。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-ws4lowq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-ws4lowq",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在資料庫選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
+				}
+			]
+		},
+		{
 			"ID": "20230420123224-22gd6st",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420123224-22gd6st",
-				"updated": "20230420123224"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -651,7 +958,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230518100654-6zhp6jh",
-				"updated": "20230518100713"
+				"updated": "20261024163013"
 			},
 			"Children": [
 				{
@@ -661,11 +968,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設置"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ - "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -674,12 +981,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 中啟用 "
+					"Data": " 中啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "[[ 僅搜索文檔"
+					"TextMarkTextContent": "[[ 僅搜尋文件"
 				},
 				{
 					"Type": "NodeText",
@@ -713,7 +1020,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420123224-fo6o8dw",
-								"updated": "20230820102844"
+								"updated": "20260730184353"
 							},
 							"Children": [
 								{
@@ -734,11 +1041,11 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120147-ib6yy3i",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "所有類型的塊"
+									"TextMarkTextContent": "所有類型的區塊"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "中進行搜索"
+									"Data": "中進行搜尋"
 								}
 							]
 						}
@@ -761,7 +1068,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420123224-okegooe",
-								"updated": "20230820102920"
+								"updated": "20260730184353"
 							},
 							"Children": [
 								{
@@ -775,14 +1082,14 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 僅搜索"
+									"Data": "​ 僅搜尋"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120227-ub34qwj",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "文檔塊"
+									"TextMarkTextContent": "文件區塊"
 								}
 							]
 						}
@@ -793,10 +1100,10 @@
 		{
 			"ID": "20220623200754-kdtvxt1",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623200754-kdtvxt1",
-				"updated": "20220623200754"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -824,7 +1131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 觸發引用搜索外，也可以直接使用語法 "
+					"Data": " 觸發引用搜尋外，也可以直接使用語法 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -868,7 +1175,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 "
+									"Data": "用雙引號 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -877,7 +1184,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 包裹錨文為靜態錨文字"
+									"Data": " 括起靜態錨文字"
 								}
 							]
 						}
@@ -905,16 +1212,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 "
+									"Data": "用單引號 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "\u0026apos;"
+									"TextMarkTextContent": "&apos;"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 包裹錨文字為動態錨文字，會在重建索引時自動重寫"
+									"Data": " 括起動態錨文字。重建索引時，思源會自動更新這段文字"
 								}
 							]
 						}
@@ -932,7 +1239,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "直接使用語法的主要場景是通過外部工具或者 API 建立引用，大部分情況下我們主要還是直接使用 "
+					"Data": "這套語法主要供外部工具和 API 使用。在編輯器裡，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -941,7 +1248,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 觸發引用搜索來建立引用。"
+					"Data": " 搜尋就夠了。"
 				}
 			]
 		}

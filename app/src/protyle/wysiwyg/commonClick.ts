@@ -5,11 +5,28 @@ import {openGlobalSearch} from "../../search/util";
 /// #endif
 import {isMobile} from "../../util/functions";
 import {isOnlyMeta} from "../util/compatibility";
+import {hasClosestBlock} from "../util/hasClosest";
+import {zoomOut} from "../../menus/protyle";
+/// #if MOBILE
+import {openMobileBacklinks} from "../../mobile/util/openBacklinks";
+/// #endif
 
 export const commonClick = (event: MouseEvent & {
     target: HTMLElement
-}, protyle: IProtyle, data?: IObject) => {
+}, protyle: IProtyle, data?: Record<string, string>) => {
     const isM = isMobile();
+    /// #if MOBILE
+    const attrRefCountElement = hasClosestByClassName(event.target, "protyle-attr--refcount");
+    if (isM && attrRefCountElement) {
+        const blockId = attrRefCountElement.parentElement.parentElement.getAttribute("data-node-id");
+        if (blockId) {
+            openMobileBacklinks(protyle, blockId);
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+    }
+    /// #endif
     const attrBookmarkElement = hasClosestByClassName(event.target, "protyle-attr--bookmark");
     if (attrBookmarkElement) {
         if (!isM && isOnlyMeta(event)) {
@@ -46,10 +63,39 @@ export const commonClick = (event: MouseEvent & {
 
     const avElement = hasClosestByClassName(event.target, "protyle-attr--av");
     if (avElement) {
-        if (data) {
-            openFileAttr(data, "av", protyle);
+        const avIDElement = event.target.closest("[data-av-id]") as HTMLElement;
+        const avID = avIDElement && avElement.contains(avIDElement) ? avIDElement.dataset.avId : "";
+        const databaseAttributePanel = window.siyuan.config.editor.databaseAttrShow &&
+            window.siyuan.config.editor.databaseAttrClickMode === 0 &&
+            protyle.databaseAttributePanel;
+        if (!databaseAttributePanel) {
+            if (data) {
+                openFileAttr(data, "av", protyle);
+            } else {
+                openAttr(avElement.parentElement.parentElement, "av", protyle);
+            }
+        } else if (data) {
+            if (avID) {
+                databaseAttributePanel.expand(avID, true);
+            } else {
+                databaseAttributePanel.toggle();
+            }
         } else {
-            openAttr(avElement.parentElement.parentElement, "av", protyle);
+            const blockElement = hasClosestBlock(avElement);
+            const blockID = blockElement ? blockElement.getAttribute("data-node-id") : "";
+            if (blockID && protyle.block.showAll && blockID === protyle.block.id) {
+                if (avID) {
+                    databaseAttributePanel.expand(avID, true);
+                } else {
+                    databaseAttributePanel.toggle();
+                }
+            } else if (blockID) {
+                zoomOut({
+                    protyle,
+                    id: blockID,
+                    callback: avID ? () => databaseAttributePanel.expand(avID, true) : undefined,
+                });
+            }
         }
         event.stopPropagation();
         return true;
@@ -85,6 +131,17 @@ export const commonClick = (event: MouseEvent & {
                 openAttr(attrMemoElement.parentElement.parentElement, "memo", protyle);
             }
         }
+        event.stopPropagation();
+        return true;
+    }
+    const titleElement = event.target.closest<HTMLElement>('[data-document-title="true"]');
+    if (titleElement) {
+        const id = titleElement.dataset.nodeId;
+        if (id) {
+            void import("../header/documentTitleDialog").then(({openDocumentTitleDialog}) =>
+                openDocumentTitleDialog({id, app: protyle.app}));
+        }
+        event.preventDefault();
         event.stopPropagation();
         return true;
     }

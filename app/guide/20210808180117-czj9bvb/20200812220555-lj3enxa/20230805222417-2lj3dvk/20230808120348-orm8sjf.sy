@@ -1,12 +1,13 @@
 {
 	"ID": "20230808120348-orm8sjf",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f308",
 		"id": "20230808120348-orm8sjf",
 		"title": "云端服务",
-		"updated": "20230828112142"
+		"type": "doc",
+		"updated": "20240508000309"
 	},
 	"Children": [
 		{
@@ -19,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "会员云端服务包括："
+					"Data": "订阅后可以使用以下云端服务。"
 				}
 			]
 		},
@@ -29,9 +30,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230808120348-al8ydr7",
-				"updated": "20230828112127"
+				"updated": "20240508000309"
 			},
 			"Children": [
+				{
+					"ID": "20240508000308-no5cx7n",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20240508000308-no5cx7n",
+						"updated": "20240508000309"
+					},
+					"Children": [
+						{
+							"ID": "20240508000308-joowsf3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240508000308-joowsf3",
+								"updated": "20240508000309"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230808120347-pzvmkik",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "存储空间"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230808120348-tmqhiv2",
 					"Type": "NodeListItem",
@@ -198,17 +230,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​​：云端服务相关"
+					"Data": "，订阅前请先了解各项服务的"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,7 +261,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "会员云端服务需要付费订阅后才能使用："
+					"Data": "选择所在地区，查看价格和订阅方式。"
 				}
 			]
 		},

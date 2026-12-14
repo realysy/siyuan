@@ -1,11 +1,12 @@
 {
 	"ID": "20210824201257-cy7icrc",
-	"Spec": "1",
+	"Spec": "2",
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
-		"updated": "20230820184200"
+		"type": "doc",
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -14,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-apdkqps",
-				"updated": "20210824201352"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -28,46 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-z3731rx",
-				"updated": "20230512170805"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件是思源内核伺服的静态网页，它通过 API 存取数据，通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\u0026lt;iframe\u0026gt;"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 进行渲染展现。"
-				}
-			]
-		},
-		{
-			"ID": "20230512170809-69w37zm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512170809-69w37zm",
-				"updated": "20230512194517"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "相较于"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506210010-houyyvy",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "插件"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "而言，挂件是一种内容块，遵循块的索引和渲染规则，挂件主要面向内容块扩展，不面向程序功能扩展。"
+					"Data": "挂件是可以插入笔记的小工具，插入后以内容块的形式显示。挂件可通过 API 读取或修改数据。"
 				}
 			]
 		},
@@ -77,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-9vey615",
-				"updated": "20210824202222"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -91,31 +58,135 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-xhr1kmi",
-				"updated": "20230506210708"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件通过挂件集市安装，安装后挂件将被放置到 "
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "挂件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中安装挂件，然后在空段落输入 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/widgets/"
+					"TextMarkTextContent": "/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 文件夹下。在编辑器中使用斜杆菜单触发调用搜索，选择需要的挂件后该挂件就会以挂件块的形式插入到文档中。"
+					"Data": "，搜索并选择挂件。"
+				}
+			]
+		},
+		{
+			"ID": "20261002002136-lrwocp1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002002136-lrwocp1",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动挂件边缘或右下角可调整大小。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-5h86j2d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-5h86j2d",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开发参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-wnd840t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-wnd840t",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "挂件安装在工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/widgets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录下。思源内核提供挂件文件，编辑器通过 iframe 显示挂件。"
+				}
+			]
+		},
+		{
+			"ID": "20230512170809-69w37zm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230512170809-69w37zm",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果想给思源添加菜单命令或侧栏面板，请参阅《"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506210010-houyyvy",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "插件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》。"
 				}
 			]
 		},
 		{
 			"ID": "20211222095016-3jjm95h",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211222095016-3jjm95h",
-				"updated": "20211222095023"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -129,7 +200,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221114172636-pirwdpa",
-				"updated": "20230820184200"
+				"updated": "20260809232000"
 			},
 			"Children": [
 				{
@@ -139,7 +210,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://b3log.org/siyuan/community.html",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
 					"TextMarkTextContent": "社区集市仓库"
 				},
 				{
