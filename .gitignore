@@ -56,3 +56,6 @@ muslbin/
 /.cache/ocr/
 /app/stage/ocr/models/
 /app/stage/ocr/runtime/
+
+# 本地测试用文件替换包 (apply-update.sh + 构建产物), 不进版本库
+/app/update-package/
