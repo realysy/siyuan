@@ -12,7 +12,7 @@
 #   3. 替换内核、主进程、前端构建产物、lute、appearance
 #   4. 同步 app/package.json 版本并生成复原脚本
 #
-# 复原: bash scripts/dev-restore-3.9.0.sh 或生成的 restore-3.9.0.sh
+# 复原: bash scripts/dev-restore-udpate.sh 或生成的 restore-3.9.0.sh
 
 set -euo pipefail
 
