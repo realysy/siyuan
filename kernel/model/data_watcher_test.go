@@ -5,9 +5,13 @@
 package model
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
+	"sort"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -318,5 +322,164 @@ func TestDataWatchStateRoundTrip(t *testing.T) {
 	}
 	if closed, ok := restored.boxes[boxID]; !ok || closed {
 		t.Fatalf("notebook state not restored: %#v", restored.boxes)
+	}
+}
+
+// dataWatchTestNotifier 记录监听增删，供事件队列和监听范围测试使用。
+type dataWatchTestNotifier struct {
+	eventCh chan fsnotify.Event
+	errCh   chan error
+
+	mu    sync.Mutex
+	added []string
+}
+
+func newDataWatchTestNotifier(buffer int) *dataWatchTestNotifier {
+	return &dataWatchTestNotifier{eventCh: make(chan fsnotify.Event, buffer), errCh: make(chan error, 1)}
+}
+
+func (n *dataWatchTestNotifier) add(path string) error {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	n.added = append(n.added, path)
+	return nil
+}
+
+func (n *dataWatchTestNotifier) remove(path string) error { return nil }
+
+func (n *dataWatchTestNotifier) close() error { return nil }
+
+func (n *dataWatchTestNotifier) events() <-chan fsnotify.Event { return n.eventCh }
+
+func (n *dataWatchTestNotifier) errors() <-chan error { return n.errCh }
+
+func (n *dataWatchTestNotifier) addedPaths() []string {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return append([]string(nil), n.added...)
+}
+
+// blockingDataWatchNotifier 模拟 Windows 后端：Add 需要事件读取协程应答，
+// 事件通道满且无人消费时会一直阻塞。
+type blockingDataWatchNotifier struct {
+	*dataWatchTestNotifier
+}
+
+func (n *blockingDataWatchNotifier) add(path string) error {
+	deadline := time.Now().Add(2 * time.Second)
+	for len(n.eventCh) == cap(n.eventCh) {
+		if time.Now().After(deadline) {
+			return errors.New("events were not consumed while adding watch")
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	return n.dataWatchTestNotifier.add(path)
+}
+
+func TestDataWatcherConsumesEventsWhileAddingWatches(t *testing.T) {
+	oldDataDir := util.DataDir
+	util.DataDir = filepath.Join(t.TempDir(), "data")
+	defer func() { util.DataDir = oldDataDir }()
+
+	boxID := "20231116220919-s0vnv7y"
+	boxDir := filepath.Join(util.DataDir, boxID)
+	subDir := filepath.Join(boxDir, "20231116222315-6qifl14")
+	if err := os.MkdirAll(subDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	notifier := &blockingDataWatchNotifier{dataWatchTestNotifier: newDataWatchTestNotifier(50)}
+	docName := filepath.Join(boxDir, "20231116221400-93ebpks.sy")
+	for i := 0; i < cap(notifier.eventCh); i++ {
+		notifier.eventCh <- fsnotify.Event{Name: docName, Op: fsnotify.Write}
+	}
+	watcher := &dataWatcher{
+		notifier:     notifier,
+		watchedDirs:  map[string]struct{}{},
+		pendingFiles: map[string]struct{}{},
+		pendingDirs:  map[string]struct{}{},
+		eventNotify:  make(chan struct{}, 1),
+	}
+	stop := make(chan struct{})
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		watcher.pumpEvents(stop)
+	}()
+
+	// 事件通道已满时添加监听仍必须完成，否则主循环会被 Windows 后端的 Add 阻塞。
+	addErr := watcher.addWatchesRecursive(boxDir)
+	close(stop)
+	<-done
+	if nil != addErr {
+		t.Fatalf("add watches blocked while events channel is full: %v", addErr)
+	}
+
+	files := watcher.takePendingFiles()
+	if _, ok := files[docName]; !ok {
+		t.Fatalf("events must be queued while adding watches: %#v", files)
+	}
+	select {
+	case <-watcher.eventNotify:
+	default:
+		t.Fatal("queued events must notify the run loop")
+	}
+	if added := notifier.addedPaths(); !reflect.DeepEqual([]string{boxDir, subDir}, added) {
+		t.Fatalf("unexpected watched dirs: %#v", added)
+	}
+}
+
+func TestDataWatcherWatchesNotebookConf(t *testing.T) {
+	oldDataDir := util.DataDir
+	util.DataDir = filepath.Join(t.TempDir(), "data")
+	defer func() { util.DataDir = oldDataDir }()
+
+	boxID := "20231116220919-s0vnv7y"
+	boxDir := filepath.Join(util.DataDir, boxID)
+	confDir := filepath.Join(boxDir, ".siyuan")
+	historyDir := filepath.Join(confDir, "history")
+	subDir := filepath.Join(boxDir, "20231116222315-6qifl14")
+	for _, dir := range []string{historyDir, subDir} {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	notifier := newDataWatchTestNotifier(4)
+	watcher := &dataWatcher{notifier: notifier, watchedDirs: map[string]struct{}{}}
+	watcher.ensureBoxWatches(boxID)
+	watcher.ensureBoxWatches(boxID)
+
+	got := notifier.addedPaths()
+	sort.Strings(got)
+	want := []string{boxDir, confDir, subDir}
+	sort.Strings(want)
+	if !reflect.DeepEqual(want, got) {
+		t.Fatalf("notebook conf dir must be watched without its subdirs: want %#v got %#v", want, got)
+	}
+	if _, ok := watcher.watchedDirs[confDir]; !ok {
+		t.Fatalf("notebook conf dir must be tracked: %#v", watcher.watchedDirs)
+	}
+	if _, ok := watcher.watchedDirs[historyDir]; ok {
+		t.Fatalf("notebook history dir must not be watched: %#v", watcher.watchedDirs)
+	}
+}
+
+func TestMarkDueBoxCheck(t *testing.T) {
+	now := time.Unix(1700000000, 0)
+	boxID := "20231116220919-s0vnv7y"
+	watcher := &dataWatcher{boxesMissingSince: map[string]time.Time{}}
+	if watcher.markDueBoxCheck(now) || watcher.boxCheckPending {
+		t.Fatal("no missing notebook must not trigger a notebook check")
+	}
+
+	watcher.boxesMissingSince[boxID] = now.Add(-dataWatchBoxRemoveGrace + time.Second)
+	if watcher.markDueBoxCheck(now) || watcher.boxCheckPending {
+		t.Fatal("missing notebook inside grace must not trigger a notebook check")
+	}
+
+	watcher.boxesMissingSince[boxID] = now.Add(-dataWatchBoxRemoveGrace)
+	if !watcher.markDueBoxCheck(now) || !watcher.boxCheckPending {
+		t.Fatal("expired missing notebook must trigger a notebook check")
 	}
 }

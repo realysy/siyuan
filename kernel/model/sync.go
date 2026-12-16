@@ -565,7 +565,17 @@ func removeIndexesWithoutStatus(removeFilePaths []string) (removeRootIDs []strin
 	return removeIndexesWithStatus(removeFilePaths, false)
 }
 
+// removeIndexesWithoutStatusAtPath 只移除块树仍位于指定笔记本和路径的文档。
+// 外部跨笔记本移动文档时目标位置可能已完成索引，需要按笔记本和路径约束，避免误删目标索引。
+func removeIndexesWithoutStatusAtPath(removeFilePaths []string) (removeRootIDs []string) {
+	return removeIndexesInternal(removeFilePaths, false, true)
+}
+
 func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeRootIDs []string) {
+	return removeIndexesInternal(removeFilePaths, showStatus, false)
+}
+
+func removeIndexesInternal(removeFilePaths []string, showStatus, matchPath bool) (removeRootIDs []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	var bootProgressPart int32
@@ -578,6 +588,10 @@ func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeR
 		}
 
 		rootID := util.GetTreeID(removeFile)
+		block := treenode.GetBlockTree(rootID)
+		if matchPath && !blockTreeMatchesDocumentPath(block, removeFile) {
+			continue
+		}
 		removeRootIDs = append(removeRootIDs, rootID)
 
 		if showStatus {
@@ -588,7 +602,6 @@ func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeR
 		}
 
 		cache.RemoveTreeData(rootID)
-		block := treenode.GetBlockTree(rootID)
 		boxID := ""
 		if nil != block {
 			boxID = block.BoxID
@@ -606,6 +619,15 @@ func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeR
 		removeRootIDs = []string{}
 	}
 	return
+}
+
+// blockTreeMatchesDocumentPath 校验块树仍位于文档路径对应的笔记本和相对路径。
+func blockTreeMatchesDocumentPath(block *treenode.BlockTree, documentPath string) bool {
+	if nil == block {
+		return false
+	}
+	boxID, rel, ok := parseDataWatchKey(strings.TrimPrefix(filepath.ToSlash(documentPath), "/"))
+	return ok && block.BoxID == boxID && block.Path == rel
 }
 
 func upsertIndexes(upsertFilePaths []string) (upsertRootIDs []string) {

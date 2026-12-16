@@ -89,12 +89,18 @@ type dataWatcher struct {
 	dirty          bool
 	lastStateSaved time.Time
 
-	notifier        dataWatchNotifier
-	watchedDirs     map[string]struct{}
-	pendingFiles    map[string]struct{}
-	pendingDirs     map[string]struct{}
-	boxCheckPending bool
-	polling         bool
+	notifier    dataWatchNotifier
+	watchedDirs map[string]struct{}
+	polling     bool
+
+	// mu 保护事件队列，事件消费协程与主循环会并发访问这些字段。
+	mu                 sync.Mutex
+	pendingFiles       map[string]struct{}
+	pendingDirs        map[string]struct{}
+	boxCheckPending    bool
+	watchErrorsPending []error
+	eventNotify        chan struct{}
+	watchErrorNotify   chan struct{}
 }
 
 // WatchData 开始监听 data 目录中的外部文档变更。
@@ -124,6 +130,8 @@ func WatchData() {
 		watchedDirs:       map[string]struct{}{},
 		pendingFiles:      map[string]struct{}{},
 		pendingDirs:       map[string]struct{}{},
+		eventNotify:       make(chan struct{}, 1),
+		watchErrorNotify:  make(chan struct{}, 1),
 	}
 	go func() {
 		defer close(done)
@@ -205,6 +213,7 @@ func (w *dataWatcher) startNotifier() (err error) {
 			w.polling = true
 			return nil
 		}
+		w.watchBoxConf(box.ID)
 	}
 	return nil
 }
@@ -244,6 +253,17 @@ func (w *dataWatcher) runLoop() {
 	pollTicker := time.NewTicker(dataWatchPollInterval)
 	defer pollTicker.Stop()
 
+	pumpStop := make(chan struct{})
+	pumpDone := make(chan struct{})
+	go func() {
+		defer close(pumpDone)
+		w.pumpEvents(pumpStop)
+	}()
+	defer func() {
+		close(pumpStop)
+		<-pumpDone
+	}()
+
 	burst := false
 	flush := func() {
 		burst = false
@@ -256,36 +276,31 @@ func (w *dataWatcher) runLoop() {
 		case <-w.stop:
 			w.saveState(true)
 			return
-		case event, ok := <-w.events():
-			if !ok {
-				w.saveState(true)
-				return
-			}
-			if !w.enqueueEvent(event) {
-				continue
-			}
+		case <-pumpDone:
+			w.saveState(true)
+			return
+		case <-w.eventNotify:
 			if !burst {
 				burst = true
 				maxDelay.Reset(dataWatchEventMaxDelay)
 			}
 			debounce.Reset(dataWatchEventDebounce)
-		case err, ok := <-w.watchErrors():
-			if !ok {
-				w.saveState(true)
-				return
+		case <-w.watchErrorNotify:
+			for _, err := range w.takeWatchErrors() {
+				logging.LogErrorf("watch data directory failed: %s", err)
+				if errors.Is(err, fsnotify.ErrEventOverflow) {
+					// 事件溢出时丢弃队列并全量比对，避免漏掉变更。
+					w.safeScanFull()
+					w.rebuildWatches()
+				}
+				w.polling = true
 			}
-			logging.LogErrorf("watch data directory failed: %s", err)
-			if errors.Is(err, fsnotify.ErrEventOverflow) {
-				// 事件溢出时丢弃队列并全量比对，避免漏掉变更。
-				w.safeScanFull()
-				w.rebuildWatches()
-			}
-			w.polling = true
 		case <-debounce.C:
 			flush()
 		case <-maxDelay.C:
 			flush()
 		case <-retryTicker.C:
+			w.markDueBoxCheck(time.Now())
 			if !burst {
 				w.safeFlush()
 			}
@@ -295,6 +310,63 @@ func (w *dataWatcher) runLoop() {
 			}
 		}
 	}
+}
+
+// pumpEvents 持续消费文件事件和错误通道。
+// 主循环在索引、增删监听时可能阻塞，Windows 上 fsnotify 的 Add/Remove 需要事件读取协程应答，
+// 事件通道满时会与主循环互相等待，因此事件读取必须独立于主循环。
+func (w *dataWatcher) pumpEvents(stop <-chan struct{}) {
+	events := w.events()
+	errs := w.watchErrors()
+	for {
+		select {
+		case <-stop:
+			return
+		case event, ok := <-events:
+			if !ok {
+				return
+			}
+			if w.enqueueEvent(event) {
+				w.notifyEvent()
+			}
+		case err, ok := <-errs:
+			if !ok {
+				return
+			}
+			w.queueWatchError(err)
+		}
+	}
+}
+
+func (w *dataWatcher) notifyEvent() {
+	if nil == w.eventNotify {
+		return
+	}
+	select {
+	case w.eventNotify <- struct{}{}:
+	default:
+	}
+}
+
+func (w *dataWatcher) queueWatchError(err error) {
+	w.mu.Lock()
+	w.watchErrorsPending = append(w.watchErrorsPending, err)
+	w.mu.Unlock()
+	if nil == w.watchErrorNotify {
+		return
+	}
+	select {
+	case w.watchErrorNotify <- struct{}{}:
+	default:
+	}
+}
+
+func (w *dataWatcher) takeWatchErrors() (ret []error) {
+	w.mu.Lock()
+	ret = w.watchErrorsPending
+	w.watchErrorsPending = nil
+	w.mu.Unlock()
+	return
 }
 
 func (w *dataWatcher) stopped() bool {
@@ -328,6 +400,9 @@ func (w *dataWatcher) safeFlush() {
 
 // enqueueEvent 过滤 data 目录事件，只保留文档源、目录和笔记本配置变更。
 func (w *dataWatcher) enqueueEvent(event fsnotify.Event) bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+
 	name := filepath.Clean(event.Name)
 	rel, err := filepath.Rel(util.DataDir, name)
 	if nil != err {
@@ -403,8 +478,7 @@ func (w *dataWatcher) flushPending() {
 	var upsertRootIDs, removeRootIDs []string
 	changed := false
 
-	if w.boxCheckPending {
-		w.boxCheckPending = false
+	if w.takeBoxCheckPending() {
 		if w.scanBoxes() {
 			changed = true
 		}
@@ -435,7 +509,9 @@ func (w *dataWatcher) flushPending() {
 		}
 		boxID := util.BoxIDFromDataPath(dir)
 		if "" == boxID {
+			w.mu.Lock()
 			w.boxCheckPending = true
+			w.mu.Unlock()
 			continue
 		}
 		if closed, known := w.boxes[boxID]; !known || closed {
@@ -473,7 +549,17 @@ func (w *dataWatcher) flushPending() {
 	}
 }
 
+func (w *dataWatcher) takeBoxCheckPending() bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	check := w.boxCheckPending
+	w.boxCheckPending = false
+	return check
+}
+
 func (w *dataWatcher) takePendingFiles() map[string]struct{} {
+	w.mu.Lock()
+	defer w.mu.Unlock()
 	if 0 == len(w.pendingFiles) {
 		return nil
 	}
@@ -483,6 +569,8 @@ func (w *dataWatcher) takePendingFiles() map[string]struct{} {
 }
 
 func (w *dataWatcher) takePendingDirs() map[string]struct{} {
+	w.mu.Lock()
+	defer w.mu.Unlock()
 	if 0 == len(w.pendingDirs) {
 		return nil
 	}
@@ -674,7 +762,7 @@ func (w *dataWatcher) removeDataFiles(keys []string, now time.Time) (removeRootI
 		if 0 == len(removable) {
 			continue
 		}
-		removeRootIDs = append(removeRootIDs, removeIndexesWithoutStatus(filterRemovedDataFiles(paths))...)
+		removeRootIDs = append(removeRootIDs, removeIndexesWithoutStatusAtPath(filterRemovedDataFiles(paths))...)
 		for _, key := range removable {
 			delete(w.stamps, key)
 			delete(w.missingSince, key)
@@ -787,6 +875,12 @@ func (w *dataWatcher) scanFull() (done bool) {
 	if isSyncing.Load() || isBootSyncing.Load() || isFlushing.Load() {
 		return false
 	}
+	// 扫描开始前清空排队事件：扫描期间到达的事件留在队列中，等下一轮处理，避免丢失。
+	w.mu.Lock()
+	w.pendingFiles = map[string]struct{}{}
+	w.pendingDirs = map[string]struct{}{}
+	w.boxCheckPending = false
+	w.mu.Unlock()
 	w.scanBoxes()
 
 	now := time.Now()
@@ -817,11 +911,6 @@ func (w *dataWatcher) scanFull() (done bool) {
 		removeRootIDs = append(removeRootIDs, removes...)
 	}
 
-	// 全量扫描已经覆盖所有排队事件。
-	w.pendingFiles = map[string]struct{}{}
-	w.pendingDirs = map[string]struct{}{}
-	w.boxCheckPending = false
-
 	if 0 < len(upsertRootIDs)+len(removeRootIDs) {
 		sql.FlushQueue()
 		// 与同步流程保持一致：先触发文档树重载，再复用同步后的前端刷新事件，重载受影响的编辑器、大纲和反链。
@@ -830,6 +919,27 @@ func (w *dataWatcher) scanFull() (done bool) {
 		logging.LogInfof("indexed external document changes [upsert=%d, remove=%d]", len(upsertRootIDs), len(removeRootIDs))
 		w.dirty = true
 	}
+	return true
+}
+
+// markDueBoxCheck 在待确认删除的笔记本过了宽限期后安排复查。
+// 事件模式下没有周期全量扫描，笔记本目录消失后需要主动触发一次笔记本列表比对。
+func (w *dataWatcher) markDueBoxCheck(now time.Time) (due bool) {
+	if 0 == len(w.boxesMissingSince) {
+		return false
+	}
+	for _, since := range w.boxesMissingSince {
+		if now.Sub(since) >= dataWatchBoxRemoveGrace {
+			due = true
+			break
+		}
+	}
+	if !due {
+		return false
+	}
+	w.mu.Lock()
+	w.boxCheckPending = true
+	w.mu.Unlock()
 	return true
 }
 
@@ -853,6 +963,8 @@ func (w *dataWatcher) scanBoxes() (changed bool) {
 			if !closed {
 				w.seedBoxes[boxID] = true
 				w.ensureBoxWatches(boxID)
+			} else {
+				w.watchBoxConf(boxID)
 			}
 		}
 	} else {
@@ -872,19 +984,45 @@ func (w *dataWatcher) scanBoxes() (changed bool) {
 						w.ensureBoxWatches(boxID)
 					}
 				}
+				if box.Closed {
+					w.watchBoxConf(boxID)
+				}
 				continue
 			}
 			if prevClosed && !box.Closed {
 				// 笔记本可能由外部工具从不可用变为可用，确保已完成挂载和索引后再建立基线。
+				existed := hasIndexedDocuments(boxID)
 				if indexErr := ensureBoxIndexed(boxID); nil != indexErr {
 					logging.LogWarnf("index externally opened notebook [%s] failed: %s", boxID, indexErr)
 				} else {
 					w.seedBoxes[boxID] = true
+					if openedBox := Conf.Box(boxID); nil != openedBox {
+						evt := util.NewCmdResult("mount", 0, util.PushModeBroadcast)
+						evt.Data = map[string]any{"box": openedBox, "existed": existed}
+						util.PushEvent(evt)
+						logging.LogInfof("detected externally opened notebook [%s]", boxID)
+						changed = true
+					}
 				}
 				w.ensureBoxWatches(boxID)
 			}
 			if !prevClosed && box.Closed {
+				// 外部关闭与界面关闭保持一致：先落盘待写入事务，再清理索引、监听并通知前端。
+				FlushTxQueue()
 				w.dropBox(boxID)
+				databaseIndexDataLock.Lock()
+				unindex(boxID)
+				databaseIndexDataLock.Unlock()
+				sql.FlushQueue()
+				evt := util.NewCmdResult("closeBox", 0, util.PushModeBroadcast)
+				evt.Data = map[string]any{"box": boxID}
+				util.PushEvent(evt)
+				logging.LogInfof("detected externally closed notebook [%s]", boxID)
+				changed = true
+			}
+			if box.Closed {
+				// 关闭的笔记本保留配置目录监听，外部重新打开时才能立即发现。
+				w.watchBoxConf(boxID)
 			}
 			w.boxes[boxID] = box.Closed
 			delete(w.boxesMissingSince, boxID)
@@ -1080,7 +1218,30 @@ func (w *dataWatcher) ensureBoxWatches(boxID string) {
 	if err := w.addWatchesRecursive(filepath.Join(util.DataDir, boxID)); nil != err {
 		logging.LogWarnf("watch notebook [%s] failed, fall back to periodic scanning: %s", boxID, err)
 		w.polling = true
+		return
 	}
+	w.watchBoxConf(boxID)
+}
+
+// watchBoxConf 单独监听笔记本配置目录。
+// 文档目录的递归监听会跳过保留目录，外部修改 conf.json 的 closed 状态依赖这里触发笔记本检查。
+func (w *dataWatcher) watchBoxConf(boxID string) {
+	if nil == w.notifier {
+		return
+	}
+	dir := filepath.Join(util.DataDir, boxID, ".siyuan")
+	if _, ok := w.watchedDirs[dir]; ok {
+		return
+	}
+	if !gulu.File.IsDir(dir) {
+		return
+	}
+	if err := w.notifier.add(dir); nil != err {
+		logging.LogWarnf("watch notebook config [%s] failed, fall back to periodic scanning: %s", dir, err)
+		w.polling = true
+		return
+	}
+	w.watchedDirs[dir] = struct{}{}
 }
 
 // rebuildWatches 在事件溢出或大量目录变化后重建监听。
@@ -1111,9 +1272,9 @@ func filterRemovedDataFiles(keys []string) (ret []string) {
 			continue
 		}
 		rootID := util.GetTreeID(rel)
-		bt := treenode.GetBlockTreeInBox(rootID, boxID)
-		if nil == bt || bt.Path != rel {
-			// 索引中已不存在或已指向新路径，无需重复移除。
+		bt := treenode.GetBlockTreeInExactBox(rootID, boxID)
+		if nil == bt || bt.BoxID != boxID || bt.Path != rel {
+			// 索引中已不存在或已指向其他笔记本或新路径，无需重复移除。
 			continue
 		}
 		ret = append(ret, "/"+key)
