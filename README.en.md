@@ -41,6 +41,8 @@ This is a modified version based on the official [SiYuan](https://github.com/siy
 
 ### v3.9.1-alpha.12-watch-preview
 
+A pull request was submitted upstream: [siyuan-note/siyuan#22118](https://github.com/siyuan-note/siyuan/pull/22118), but it was not accepted or merged by the official project.
+
 - Automatically watch external `.sy` documents and notebooks in the workspace `data` directory and index changes incrementally in the background
 - Refresh the document tree, editor, outline, and backlinks after external document additions, modifications, deletions, or notebook open/close changes
 - Detect changes by file size and modification time, including same-size content edits, and reindex them
