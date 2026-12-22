@@ -10,6 +10,16 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 - Serialize shared updates. Re-fetch before integration, reconcile advances and prefer fast-forward. Verify local `dev` and the pushed remote separately.
 - Stop only task-owned processes. Remove unused task resources once their work is integrated or preserved. Delete remote branches only if their tips still match the verified commits.
 
+## Fork development and update workflow
+
+This repository is an independent fork of `siyuan-note/siyuan`.
+
+- Develop and commit on `dev`, then push to `origin`.
+- After development and verification, build the changed artifacts and refresh the build package under `app/update-package/`. Package `update-package/` and its `apply-update.sh`, restore script and platform artifacts when distributing an update.
+- The update package provides `apply-update.sh` to replace files in an installed SiYuan. The user runs this script manually; do not run it or stop the user's active SiYuan instance as part of implementation.
+- The apply script backs up the previous installation to `.backup-3.9.0` and copies `restore-3.9.0.sh` there. The user runs the restore script manually to restore the upstream official version.
+- Keep build logs, temporary update archives and release notes out of commits.
+
 ## Implementation and compatibility
 
 - Check existing behavior against the user's goal. Prefer the smallest compatible solution, including existing settings, extensions or documentation. Consult the user on scope changes and consequential product or compatibility decisions. Flag material blockers.
@@ -114,9 +124,3 @@ Use the user's language in chat. Make published messages stand alone with verifi
 - Reply in Chinese and include the discussion language if it differs. When replying in both English and Chinese, put English first and Chinese second. Include relevant conclusions and evidence.
 - Include labels when authorized and supported. Submission completes label-only requests. For title, body, state or base changes, read back the item and verify its identity and requested values. Verify text and whitespace after normalizing line endings. Check remote state before retrying a failed write.
 - For non-ASCII writes on Windows or when encoding is uncertain, use a unique temporary UTF-8 JSON file with `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification. Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. Use `--jq` for reads of one text field and trim only the final newline.
-
-### LD246
-
-- Use `User-Agent: SiYuan-Coding-Agent` with `ld246.com`. Get details with `GET /api/v2/article/{articleId}?p=1` from `data.article`, incrementing `p` for replies. Get Markdown with `GET /article/raw/{articleId}`.
-- Create comments with `POST /api/v2/comment`, passing `articleId` and `commentContent`. Add `commentOriginalCommentId` to reply to a comment. Update your own comments with `PUT /api/v2/comment/{commentId}` and `commentContent`. Use `commentContentType: "markdown"` for Markdown and omit `commentVisible` to preserve visibility.
-- Authenticate with `Authorization: token <LD_TOKEN>` from the environment. On Windows check process, user and machine scopes in order. Keep credentials out of output. Check HTTP status and JSON `code` (`0` is success), then read back changes.
