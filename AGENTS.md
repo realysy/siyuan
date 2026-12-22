@@ -14,6 +14,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 This repository is an independent fork of `siyuan-note/siyuan`.
 
+- Keep the `upstream` remote and the upstream PR note in `README.md`; upstream updates may be merged into this fork later.
 - Develop and commit on `dev`, then push to `origin`.
 - After development and verification, build the changed artifacts and refresh the build package under `app/update-package/`. Package `update-package/` and its `apply-update.sh`, restore script and platform artifacts when distributing an update.
 - The update package provides `apply-update.sh` to replace files in an installed SiYuan. The user runs this script manually; do not run it or stop the user's active SiYuan instance as part of implementation.
