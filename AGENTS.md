@@ -5,8 +5,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 ## Worktrees and Git
 
 - Verify the repository, branch, worktree, commit and local changes. Fetch relevant branch tips or honor pinned revisions. Choose a conflict-free checkout, respect reservations and coordinate writes. Preserve staged, unstaged and untracked work. Keep read-only tasks non-mutating.
-- Base development and ordinary PRs on `dev`. Verify the task branch as the PR head. Fork contributors branch from upstream `dev` and push to their fork. Reserve `master` for [authorized releases](docs/RELEASE-VERIFICATION.zh-CN.md).
-- For maintainers, authorized implementation includes review, validation, signed commit, local `dev` integration, push, remote verification and cleanup within the user's scope. PR or head-push permission covers only that action. Merge commits need separate authorization.
+- Base development on `dev` and push to `origin`. Verify the task branch before pushing. Keep `master` for releases if it is used.
 - Check the branch before committing and the signature and destination before pushing. Preserve identity, signing and published history. Commit only task changes. Use an English gitmoji subject and append the full URL of any related issue or PR.
 - Serialize shared updates. Re-fetch before integration, reconcile advances and prefer fast-forward. Verify local `dev` and the pushed remote separately.
 - Stop only task-owned processes. Remove unused task resources once their work is integrated or preserved. Delete remote branches only if their tips still match the verified commits.
@@ -69,24 +68,22 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 - Use `applyPlatformClasses()` for frontend OS classes. Reserve `body--win32` and `body--win32-browser` for existing third-party themes.
 - Use root `data-frontend` for UI form in CSS. Reserve `data-backend` for third-party JavaScript. Identify the frontend OS independently of the kernel host.
 
-### Generated artifacts and companion repositories
+### Generated artifacts and build outputs
 
-- Regenerate artifacts from source, including bundled binaries, build outputs and generated declarations. Build `lute.min.js` with GopherJS in the verified `88250/lute` checkout and copy it to `app/stage/protyle/js/lute/`.
-- Verify companion repositories, paths, branches, baselines and local changes under their own rules. Get authorization before creating or downloading missing checkouts. Complete independent work when blocked.
+- Regenerate artifacts from source, including bundled binaries, build outputs and generated declarations.
 - Exclude temporary `kernel/go.mod` replacements for local testing from commits. Preserve permanent replacements.
-- Sync `app/src/types/` and other plugin-public TypeScript declarations or constants with Petal in the same task. Add an unreleased `petal/CHANGELOG.md` entry before committing Petal changes. Keep Petal's README to its title and `plugin-sample` link, API behavior and lifecycle in declarations and examples in `plugin-sample`.
 
 ### API contracts
 
 - Follow [API contracts](docs/API-CONTRACTS.md). Bind each kernel HTTP API route to a typed `kernel/apicontract/` contract via `contractHandler`. Remove both together. Never bypass typing with `any` or assertions. Preserve compatibility, response variants, authorization and encrypted notebook leases with regressions.
-- Document behavior, defaults, constraints and compatibility in contract and Petal comments. Update affected existing entries in the English, Chinese and Japanese API references. Add new entries only on explicit request.
-- For contracts and attribute-view capabilities, follow [generation and verification](docs/API-CONTRACTS.md#generation-and-verification), including Petal synchronization, frontend lint, `go test ./apicontract/...` in `kernel/` and applicable route and compatibility tests. Ensure test discovery covers regressions.
+- Document behavior, defaults, constraints and compatibility in contract comments. Update affected existing entries in the API references when behavior changes.
+- For contracts and attribute-view capabilities, follow [generation and verification](docs/API-CONTRACTS.md#generation-and-verification), including frontend lint, `go test ./apicontract/...` in `kernel/` and applicable route and compatibility tests. Ensure test discovery covers regressions.
 
 ### Source headers
 
 Follow [the header definitions and scope](scripts/license-header.mjs) for adding and removing SiYuan headers. Preserve third-party licenses and separate Go build constraints with blank lines. Run `node scripts/check-license-headers.mjs` before committing header changes.
 
-## Language, guides and changelogs
+## Language and guides
 
 ### Localization and writing
 
@@ -106,21 +103,14 @@ Follow [the header definitions and scope](scripts/license-header.mjs) for adding
 - Punctuate guide prose naturally and omit final periods from list items. Keep natural punctuation in headings, labels, standalone links and technical syntax.
 - Use one `NodeTextMark` with `TextMarkType: "kbd"` per UI path level and `NodeText` for separators. Use one ASCII space between paths and adjacent prose except at block boundaries, after full-width punctuation or before punctuation.
 
-### Changelogs
-
-Generate issue and PR lists with tooling and align unreleased prose with the code. Revise released notes only on explicit request, updating translations and published copies together.
-
 ## External communication
 
 Use the user's language in chat. Make published messages stand alone with verified links and references.
 
 ### GitHub
 
-- Security reviews and vulnerability reports must follow the scope, exclusions, exceptions, and disclosure process in the [security policy](.github/SECURITY.md).
-- Use `gh` or `gh api` for GitHub operations. Exclude GitHub connectors. Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
-- File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
+- Use `gh` or `gh api` for GitHub operations. Exclude GitHub connectors. Verify issue and PR destinations independently. Follow other repositories' own templates.
 - Use plain English for issue and PR titles. State bug symptoms objectively and describe the final change in PR titles. Prefer `Improve ...` for improvements and `Support ...` for new capabilities.
-- For maintainer issues in SiYuan, start the body with a Chinese title and explain the problem, evidence, compatibility decisions and acceptance criteria in Chinese. When renaming an issue, prepend its old title and a blank line to the body.
 - Reply in Chinese and include the discussion language if it differs. When replying in both English and Chinese, put English first and Chinese second. Include relevant conclusions and evidence.
 - Include labels when authorized and supported. Submission completes label-only requests. For title, body, state or base changes, read back the item and verify its identity and requested values. Verify text and whitespace after normalizing line endings. Check remote state before retrying a failed write.
 - For non-ASCII writes on Windows or when encoding is uncertain, use a unique temporary UTF-8 JSON file with `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification. Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. Use `--jq` for reads of one text field and trim only the final newline.
