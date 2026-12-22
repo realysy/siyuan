@@ -53,6 +53,10 @@
 - 未新增配置开关，升级后默认启用；首次升级后需要手动重建一次索引
 - 提供 Windows/Linux 文件替换更新包和开发用更新、恢复脚本（`scripts/dev-apply-update.sh`、`scripts/dev-restore-udpate.sh`）
 
+### 笔记仓库同步注意
+
+监听器会在工作空间 `conf/data-watch.json` 保存文档大小和修改时间快照，用于跨启动比较外部变更。该文件属于设备本地运行时状态，不同设备的文件修改时间不同，不应提交到 Git 或在多设备间同步。使用 Git 管理笔记仓库时，请将 `/conf/data-watch.json` 加入 `.gitignore`。删除该文件后内核会在下次启动时重新建立快照，不影响笔记内容。
+
 ## 🚀 下载安装
 
 请从 [Releases](https://github.com/realysy/siyuan/releases) 下载最新更新包。
