@@ -224,6 +224,29 @@ func LoadTreeByBlockIDWithReindex(id string) (ret *parse.Tree, err error) {
 	return LoadTreeByBlockIDWithReindexInBox(id, "")
 }
 
+const (
+	dataWatchTransientLoadAttempts      = 10
+	dataWatchTransientLoadRetryInterval = 50 * time.Millisecond
+)
+
+// loadTreeWithTransientDataWatchRetry 在外部文件事件刚到达时重试短暂缺失的文档源。
+// Git 等工具替换文件期间会短暂删除旧文件，直接返回缺失错误会让前端弹出 open ... 失败。
+func loadTreeWithTransientDataWatchRetry(load func() (*parse.Tree, bool, error)) (ret *parse.Tree, needFix bool, err error) {
+	for attempt := 0; attempt < dataWatchTransientLoadAttempts; attempt++ {
+		if 0 < attempt {
+			if !dataWatchRecentlyActive(dataWatchTransientReadWindow) {
+				return
+			}
+			time.Sleep(dataWatchTransientLoadRetryInterval)
+		}
+		ret, needFix, err = load()
+		if nil == err || !errors.Is(err, os.ErrNotExist) || !dataWatchRecentlyActive(dataWatchTransientReadWindow) {
+			return
+		}
+	}
+	return
+}
+
 // LoadTreeByBlockIDWithReindexInBox 与 LoadTreeByBlockIDWithReindex 一致，但按 boxID 路由 blocktree 查询。
 func LoadTreeByBlockIDWithReindexInBox(id, boxID string) (ret *parse.Tree, err error) {
 	if "" == id {
@@ -259,7 +282,10 @@ func LoadTreeByBlockIDWithReindexInBox(id, boxID string) (ret *parse.Tree, err e
 	}
 
 	luteEngine := util.NewLute()
-	ret, err = filesys.LoadTree(bt.BoxID, bt.Path, luteEngine)
+	ret, _, err = loadTreeWithTransientDataWatchRetry(func() (*parse.Tree, bool, error) {
+		tree, loadErr := filesys.LoadTree(bt.BoxID, bt.Path, luteEngine)
+		return tree, false, loadErr
+	})
 	return
 }
 
@@ -288,7 +314,9 @@ func loadTreeByBlockTree(bt *treenode.BlockTree) (ret *parse.Tree, err error) {
 		return nil, ErrTreeNotFound
 	}
 	luteEngine := util.NewLute()
-	ret, needFix, err := filesys.LoadTreeWithFix(bt.BoxID, bt.Path, luteEngine)
+	ret, needFix, err := loadTreeWithTransientDataWatchRetry(func() (*parse.Tree, bool, error) {
+		return filesys.LoadTreeWithFix(bt.BoxID, bt.Path, luteEngine)
+	})
 	if nil != err {
 		return
 	}

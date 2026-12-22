@@ -184,6 +184,8 @@ func TestParseDataWatchKey(t *testing.T) {
 }
 
 func TestEnqueueDataWatchEvent(t *testing.T) {
+	oldActivity := dataWatchLastEventUnixNano.Swap(0)
+	t.Cleanup(func() { dataWatchLastEventUnixNano.Store(oldActivity) })
 	oldDataDir := util.DataDir
 	util.DataDir = filepath.Join(t.TempDir(), "data")
 	defer func() { util.DataDir = oldDataDir }()
@@ -200,6 +202,9 @@ func TestEnqueueDataWatchEvent(t *testing.T) {
 
 	if !event(boxID+"/20231116221400-93ebpks.sy", fsnotify.Write) {
 		t.Fatal("document write event must be queued")
+	}
+	if !dataWatchRecentlyActive(time.Second) {
+		t.Fatal("document event must mark watch activity")
 	}
 	if _, ok := watcher.pendingFiles[filepath.Join(boxPath, "20231116221400-93ebpks.sy")]; !ok {
 		t.Fatalf("document event must be queued: %#v", watcher.pendingFiles)

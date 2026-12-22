@@ -14,6 +14,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/88250/gulu"
@@ -54,7 +55,23 @@ var (
 	dataWatchMu   sync.Mutex
 	dataWatchStop chan struct{}
 	dataWatchDone chan struct{}
+
+	// dataWatchLastEventUnixNano 记录监听器最近一次收到相关文件事件的时间。
+	// 外部工具（例如 git 签出）会逐个替换文档源，读取端可据此短暂重试瞬时缺失。
+	dataWatchLastEventUnixNano atomic.Int64
 )
+
+// dataWatchTransientReadWindow 是读取端判断外部文件事件仍可能进行中的时间窗口。
+const dataWatchTransientReadWindow = 2 * time.Second
+
+func markDataWatchActivity() {
+	dataWatchLastEventUnixNano.Store(time.Now().UnixNano())
+}
+
+func dataWatchRecentlyActive(window time.Duration) bool {
+	at := dataWatchLastEventUnixNano.Load()
+	return 0 != at && time.Since(time.Unix(0, at)) <= window
+}
 
 // dataWatchNotifier 抽象文件事件通知，便于在不受支持的平台退回周期扫描。
 type dataWatchNotifier interface {
@@ -421,6 +438,7 @@ func (w *dataWatcher) enqueueEvent(event fsnotify.Event) bool {
 	if 1 == len(parts) {
 		if 0 != event.Op&(fsnotify.Create|fsnotify.Rename|fsnotify.Remove) {
 			w.boxCheckPending = true
+			markDataWatchActivity()
 			return true
 		}
 		return false
@@ -428,6 +446,7 @@ func (w *dataWatcher) enqueueEvent(event fsnotify.Event) bool {
 	if ".siyuan" == parts[1] {
 		if 3 == len(parts) && "conf.json" == parts[2] {
 			w.boxCheckPending = true
+			markDataWatchActivity()
 			return true
 		}
 		return false
@@ -440,10 +459,12 @@ func (w *dataWatcher) enqueueEvent(event fsnotify.Event) bool {
 
 	if strings.HasSuffix(name, ".sy") {
 		w.pendingFiles[name] = struct{}{}
+		markDataWatchActivity()
 		return true
 	}
 	if 0 != event.Op&(fsnotify.Create|fsnotify.Rename|fsnotify.Remove) {
 		w.pendingDirs[name] = struct{}{}
+		markDataWatchActivity()
 		return true
 	}
 	return false
