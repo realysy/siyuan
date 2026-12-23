@@ -223,9 +223,10 @@ jobs:
         continue-on-error: true
         uses: actions/checkout@v7
         with:
-          repository: siyuan-note/siyuan-testing
+          repository: ${{ vars.SIYUAN_TESTING_REPO || 'siyuan-note/siyuan-testing' }}
           ref: main
           path: ${{ github.workspace }}/siyuan-testing
+          token: ${{ secrets.FORK_REPO_PAT || github.token }}
 
       - name: Install End-to-End Test Dependencies
         id: install_end_to_end_test_dependencies

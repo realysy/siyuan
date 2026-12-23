@@ -579,7 +579,7 @@ def verify_appimage_zsync(path, version):
         sha1 = hashlib.file_digest(stream, "sha1").hexdigest()
     length = image.stat().st_size
     expected = {"Filename": image.name, "Length": str(length), "SHA-1": sha1,
-                "URL": f"https://github.com/siyuan-note/siyuan/releases/download/v{version}/{image.name}"}
+                "URL": f"https://github.com/realysy/siyuan/releases/download/v{version}/{image.name}"}
     for key, value in expected.items():
         if fields.get(key) != value:
             raise VerificationError(f"zsync {key} 与 {image.name} 不匹配")

@@ -27,10 +27,10 @@ for (const [arch, suffix, machine] of [[Arch.x64, "", "x86_64"], [Arch.arm64, "-
             const packager = new LinuxPackager({config, projectDir: project, metadata, framework: {name: "electron"}});
             const target = new AppImageTarget("AppImage", packager, new LinuxTargetHelper(packager), project);
             const info = configureAppImage(target, packager.appInfo, arch);
-            assert.equal(info, `gh-releases-zsync|siyuan-note|siyuan|${channel}|siyuan-*-linux${suffix}.AppImage.zsync`);
+            assert.equal(info, `gh-releases-zsync|realysy|siyuan|${channel}|siyuan-*-linux${suffix}.AppImage.zsync`);
             const lines = (await target.desktopEntry.value).split("\n");
-            for (const field of ["Name=SiYuan", "Homepage=https://github.com/siyuan-note/siyuan",
-                "UpdateURL=https://github.com/siyuan-note/siyuan", "Arch=" + machine, "Version=" + version]) {
+            for (const field of ["Name=SiYuan", "Homepage=https://github.com/realysy/siyuan",
+                "UpdateURL=https://github.com/realysy/siyuan", "Arch=" + machine, "Version=" + version]) {
                 assert.ok(lines.includes("X-AppImage-" + field), field);
             }
             assert.ok(lines.includes("Exec=AppRun --no-sandbox %U"));

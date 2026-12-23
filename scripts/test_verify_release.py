@@ -113,7 +113,7 @@ class WorkflowAssetsTests(unittest.TestCase):
                 image.write_bytes(b"a" * 2049)
                 path = image.with_suffix(".AppImage.zsync")
                 sha1 = release.hashlib.sha1(image.read_bytes()).hexdigest()
-                url = f"https://github.com/siyuan-note/siyuan/releases/download/v{version}/{image.name}"
+                url = f"https://github.com/realysy/siyuan/releases/download/v{version}/{image.name}"
                 header = (f"zsync: 0.6.2\nFilename: {image.name}\nBlocksize: 2048\nLength: 2049\n"
                           f"Hash-Lengths: 2,2,4\nURL: {url}\nSHA-1: {sha1}\n\n")
                 data = header.encode() + bytes(12)

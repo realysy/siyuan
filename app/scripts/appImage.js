@@ -4,7 +4,7 @@ const {createRequire} = require("node:module");
 const path = require("node:path");
 const {Arch} = require("electron-builder");
 
-const repository = "https://github.com/siyuan-note/siyuan";
+const repository = "https://github.com/realysy/siyuan";
 
 function updateInfo(version, arch) {
     if (arch !== Arch.x64 && arch !== Arch.arm64) {
@@ -12,7 +12,7 @@ function updateInfo(version, arch) {
     }
     const channel = version.split("+")[0].includes("-") ? "latest-pre" : "latest";
     const suffix = arch === Arch.arm64 ? "-arm64" : "";
-    return `gh-releases-zsync|siyuan-note|siyuan|${channel}|siyuan-*-linux${suffix}.AppImage.zsync`;
+    return `gh-releases-zsync|realysy|siyuan|${channel}|siyuan-*-linux${suffix}.AppImage.zsync`;
 }
 
 // 只填充运行时为更新信息预留的 ELF 节，保持 SquashFS 偏移不变。readelf 可在 x64 主机读取 ARM64 文件。
