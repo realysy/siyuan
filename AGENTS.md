@@ -21,6 +21,17 @@ This repository is an independent fork of `siyuan-note/siyuan`.
 - The apply script backs up the previous installation to `.backup-3.9.0` and copies `restore-3.9.0.sh` there. The user runs the restore script manually to restore the upstream official version.
 - Keep build logs, temporary update archives and release notes out of commits.
 
+### Lightweight builds and manual updates
+
+- Prefer the smallest build for the changed artifacts. For a kernel-only change, rebuild only the affected platform and architecture kernel and refresh its artifact under `app/update-package/`. Do not run `pnpm install`, `pnpm run build`, Electron packaging or the other architectures unless frontend or Electron files changed. For a frontend change, build only the affected target.
+- Reuse the Go build cache. From `kernel/`, a warm kernel link takes seconds.
+- Linux amd64 kernel (`app/update-package/kernel-linux/SiYuan-Kernel`):
+  `GO111MODULE=on CGO_ENABLED=1 GOOS=linux GOARCH=amd64 go build -tags "fts5" -o ../app/update-package/kernel-linux/SiYuan-Kernel -ldflags "-s -w" .`
+- Windows amd64 kernel (`app/update-package/kernel-windows/SiYuan-Kernel.exe`, same flags, Windows OS and artifact path):
+  `GO111MODULE=on CGO_ENABLED=1 GOOS=windows GOARCH=amd64 go build -tags "fts5" -o ../app/update-package/kernel-windows/SiYuan-Kernel.exe -ldflags "-s -w" .`
+- Prefer targeted tests such as `go test -tags "fts5" ./model -run '...'` for the changed packages over the full kernel suite.
+- The user runs the apply and restore scripts manually after the build. Linux: `sudo bash scripts/dev-apply-update.sh` (default `/opt/SiYuan/resources`) or the package `apply-update.sh`. Windows: the package `apply-update.sh` in MSYS2 bash (default `/e/siyuan/SiYuan/resources`). Restore from the generated `.backup-3.9.0/restore-3.9.0.sh` or `scripts/dev-restore-udpate.sh`. Do not run these scripts or stop the user's SiYuan instance as part of implementation.
+
 ## Implementation and compatibility
 
 - Check existing behavior against the user's goal. Prefer the smallest compatible solution, including existing settings, extensions or documentation. Consult the user on scope changes and consequential product or compatibility decisions. Flag material blockers.
